@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VAYOMER | הטיפוס השבועי להר סיני</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #f4b41a;
+      --gold-bright: #fde047;
+      --navy-glass: rgba(11, 18, 40, 0.87);
+      --navy-border: rgba(244, 180, 26, 0.36);
+      --hud-bg: rgba(10, 16, 36, 0.8);
+      --text-main: #f8fafc;
+    }
+
+    /* Kids Mode Cheerful Bright Theme Overrides */
+    body.kids-mode {
+      --navy-glass: rgba(255, 252, 240, 0.93);
+      --navy-border: rgba(245, 158, 11, 0.65);
+      --hud-bg: rgba(255, 251, 235, 0.9);
+      --text-main: #1e293b;
+      background-color: #38bdf8;
+      color: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #0b1026;
+      color: var(--text-main);
+      font-family: 'Heebo', sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: background-color 0.35s ease;
+    }
+
+    /* Biblical Serif Font EXCLUSIVELY for quoted verses */
+    .font-verse {
+      font-family: 'Frank Ruhl Libre', serif;
+    }
+
+    /* Full-Screen Crisp 32-Bit Mount Sinai Canvas */
+    #sinai-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Top Header Bar */
+    .glass-hud {
+      background: var(--hud-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(244, 180, 26, 0.3);
+    }
+
+    /* Floating Bottom Card Container */
+    .glass-card {
+      background: var(--navy-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--navy-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+    }
+    body.kids-mode .glass-card {
+      box-shadow: 0 12px 30px rgba(14, 116, 144, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      border-width: 2px;
+    }
+
+    /* Bottom Dock: Natural page flow so cards scroll smoothly without clipping */
+    #bottom-dock {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 40vh 12px 28px 12px;
+      pointer-events: none;
+    }
+
+    #card-shell {
+      width: 100%;
+      max-width: 490px;
+      pointer-events: auto;
+    }
+
+    /* Slim Vertical Altitude Meter ("מד גובה") */
+    #altitude-meter {
+      position: fixed;
+      left: 8px;
+      top: 74px;
+      height: 212px;
+      z-index: 15;
+      background: rgba(10, 16, 36, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(244, 180, 26, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      border-radius: 16px;
+      padding: 8px 9px;
+      pointer-events: none;
+      user-select: none;
+    }
+    body.kids-mode #altitude-meter {
+      background: rgba(255, 251, 235, 0.88);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #1e293b;
+    }
+
+    /* Parchment/Gold Verse Callout */
+    .verse-box {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.14) 0%, rgba(217, 119, 6, 0.12) 100%);
+      border: 1.5px solid rgba(244, 180, 26, 0.52);
+      border-right: 4px solid #f4b41a;
+      border-radius: 14px;
+    }
+    body.kids-mode .verse-box {
+      background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+      border-color: #f59e0b;
+    }
+
+    /* Kids mode text utility helpers */
+    body.kids-mode .kids-dark-text { color: #0f172a !important; }
+    body.kids-mode .kids-muted-text { color: #475569 !important; }
+    body.kids-mode .kids-surface {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
+      color: #0f172a !important;
+    }
+
+    /* Primary Gold Button */
+    .btn-primary {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #0f172a;
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+      border-radius: 14px;
+      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.kids-mode .btn-primary {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fde68a;
+      color: #0f172a;
+    }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Option / Choice Button */
+    .btn-option {
+      background: rgba(30, 41, 75, 0.86);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      color: #f8fafc;
+      border-radius: 14px;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.kids-mode .btn-option {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(45, 58, 102, 0.94);
+      border-color: rgba(244, 180, 26, 0.65);
+    }
+    body.kids-mode .btn-option:hover:not(:disabled) {
+      background: #fef9c3;
+      border-color: #f59e0b;
+    }
+    .btn-option:active:not(:disabled) { transform: scale(0.985); }
+
+    .btn-option-selected {
+      background: rgba(244, 180, 26, 0.24) !important;
+      border-color: #f4b41a !important;
+    }
+    body.kids-mode .btn-option-selected {
+      background: #fef08a !important;
+      border-color: #d97706 !important;
+      color: #0f172a !important;
+    }
+
+    .btn-option-wrong {
+      background: rgba(225, 29, 72, 0.28) !important;
+      border-color: #fb7185 !important;
+      color: #fda4af !important;
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+    body.kids-mode .btn-option-wrong {
+      background: #ffe4e6 !important;
+      border-color: #e11d48 !important;
+      color: #be123c !important;
+    }
+
+    .btn-option-correct {
+      background: rgba(16, 185, 129, 0.3) !important;
+      border-color: #34d399 !important;
+      color: #d1fae5 !important;
+    }
+    body.kids-mode .btn-option-correct {
+      background: #d1fae5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+
+    /* ========================================================= */
+    /* TORAH SCROLL ARCHIVE STYLING (Sephardic Tik & Ashkenazi)  */
+    /* ========================================================= */
+    .torah-frame-sephardic {
+      background: linear-gradient(180deg, #5c2d16 0%, #3b1a0b 100%);
+      border: 2.5px solid #d97706;
+      border-radius: 26px;
+      padding: 10px 6px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65), 0 8px 24px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .torah-frame-sephardic::before,
+    .torah-frame-sephardic::after {
+      content: '';
+      display: block;
+      height: 6px;
+      margin: 0 16px;
+      background: linear-gradient(90deg, #b45309, #fde047, #d97706, #fde047, #b45309);
+      border-radius: 99px;
+    }
+    .torah-frame-sephardic::before { margin-bottom: 8px; }
+    .torah-frame-sephardic::after { margin-top: 8px; }
+
+    .torah-frame-ashkenazi {
+      background: linear-gradient(180deg, #1e1b4b 0%, #172554 100%);
+      border: 2px solid #f4b41a;
+      border-radius: 16px;
+      padding: 10px 8px;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+    .torah-roller {
+      width: 14px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #78350f, #d97706, #fef08a, #92400e);
+      border: 1px solid #f59e0b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .torah-parchment-track {
+      background: linear-gradient(180deg, #f6e7c1 0%, #efe0b4 50%, #e5cf99 100%);
+      border-top: 2px solid #b45309;
+      border-bottom: 2px solid #b45309;
+      box-shadow: inset 12px 0 18px -10px rgba(92, 45, 22, 0.55), inset -12px 0 18px -10px rgba(92, 45, 22, 0.55);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      scrollbar-width: none;
+    }
+    .torah-parchment-track::-webkit-scrollbar { display: none; }
+
+    .torah-column {
+      min-width: 215px;
+      scroll-snap-align: center;
+      background: rgba(255, 250, 235, 0.65);
+      border: 1.5px solid rgba(146, 64, 14, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      color: #291508;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(120, 53, 15, 0.12);
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake { animation: shakeX 0.34s ease-in-out; }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: slideUpFade 0.22s ease-out forwards; }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast-box.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- FULL-SCREEN 32-BIT MOUNT SINAI & DESERT CANVAS            -->
+  <!-- ========================================================= -->
+  <canvas id="sinai-canvas"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- TOP HEADER HUD BAR (Shown during active game / archive)   -->
+  <!-- ========================================================= -->
+  <header id="top-hud" class="hidden fixed top-0 inset-x-0 z-30 glass-hud px-3 py-2">
+    <div class="max-w-[500px] mx-auto flex items-center justify-between gap-2">
+      <!-- Unified SVG Logo Slot + Home Button -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="returnHome()" title="חזרה למסך הראשי" class="cursor-pointer bg-transparent border-0 p-0">
+          <div id="header-logo-slot" style="width: 108px;"></div>
+        </button>
+        <span id="hud-q-badge" class="bg-amber-400/20 border border-amber-400/50 text-amber-300 kids-dark-text text-xs font-bold px-2.5 py-0.5 rounded-full tabular-nums">
+          1/7
+        </span>
+      </div>
+
+      <!-- Mode Pill, Total Steps & Mute Toggle -->
+      <div class="flex items-center gap-1.5">
+        <span id="hud-mode-tag" class="hidden bg-sky-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+          🌟 ילדים
+        </span>
+        <div class="bg-slate-900/80 kids-surface border border-amber-400/40 px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-bold text-amber-300">
+          <span>👣</span>
+          <span id="hud-steps-val" class="tabular-nums">0</span>
+          <span class="text-slate-400 font-normal">/700</span>
+        </div>
+        <button id="btn-mute" type="button" onclick="toggleMute()" aria-label="השתק או הפעל שמע"
+          class="w-8 h-8 rounded-full bg-slate-800/85 kids-surface border border-slate-600/60 flex items-center justify-center text-sm hover:border-amber-400/60 transition cursor-pointer">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- 30-Second Countdown Timer Bar (Active only on Question screen) -->
+    <div id="hud-timer-row" class="hidden max-w-[500px] mx-auto mt-1.5 flex items-center gap-2">
+      <div class="flex-1 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-slate-700/80">
+        <div id="hud-timer-bar" class="h-full bg-emerald-400 transition-all duration-100 rounded-full" style="width: 100%;"></div>
+      </div>
+      <span id="hud-timer-text" class="text-xs font-extrabold w-8 text-left tabular-nums text-emerald-300">30s</span>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- SLIM VERTICAL ALTITUDE METER ("מד גובה")                  -->
+  <!-- ========================================================= -->
+  <aside id="altitude-meter" class="hidden flex flex-col items-center gap-1.5">
+    <div class="text-[10px] font-extrabold text-amber-400 leading-none">מד גובה</div>
+    <div class="text-[10px] font-bold tabular-nums leading-none">
+      <span id="alt-steps-text">0</span><span class="opacity-65"> / 700 צעדים</span>
+    </div>
+
+    <div class="flex-1 flex items-stretch gap-2 w-full pt-0.5">
+      <div class="relative w-2 bg-slate-900/80 rounded-full border border-slate-700/80">
+        <div id="alt-fill" class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-amber-600 via-amber-400 to-yellow-200 rounded-full transition-all duration-300" style="height: 0%;"></div>
+        <div id="alt-dot" class="absolute left-1/2 -translate-x-1/2 translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-300 border-2 border-slate-950 shadow-[0_0_10px_#f4b41a] transition-all duration-300" style="bottom: 0%;"></div>
+      </div>
+
+      <div class="flex flex-col justify-between text-[9px] font-bold text-right leading-tight">
+        <div id="alt-st-4" class="text-slate-400 transition-colors">✨ הפסגה</div>
+        <div id="alt-st-3" class="text-slate-400 transition-colors">🔥 הענן והאש</div>
+        <div id="alt-st-2" class="text-slate-400 transition-colors">⛰️ יהושע</div>
+        <div id="alt-st-1" class="text-slate-400 transition-colors">💎 אהרן והזקנים</div>
+        <div id="alt-st-0" class="text-amber-400 transition-colors">⛺ מחנה ישראל</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM CARD DOCK (Upper ~40% stays open for Mount Sinai)  -->
+  <!-- ========================================================= -->
+  <div id="bottom-dock">
+    <div id="card-shell">
+
+      <!-- ===================================== -->
+      <!-- SCREEN 1: START SCREEN                -->
+      <!-- ===================================== -->
+      <section id="screen-start" class="glass-card p-5 flex flex-col gap-3 text-center fade-up">
+        <!-- Main Mode vs Kids Mode Switcher -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-900/75 kids-surface p-1 rounded-xl border border-slate-700/60">
+          <button id="mode-btn-adults" type="button" onclick="setGameMode('adults')"
+            class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow">
+            🏔️ הטיפוס השבועי
+          </button>
+          <button id="mode-btn-kids" type="button" onclick="setGameMode('kids')"
+            class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white">
+            🌟 מצב ילדים
+          </button>
+        </div>
+
+        <!-- Unified Hero SVG Logo Slot -->
+        <div class="flex flex-col items-center">
+          <div id="start-logo-slot" class="w-full" style="max-width: 265px;"></div>
+          <p id="start-subtitle" class="text-slate-200 kids-dark-text font-bold text-sm -mt-1">
+            הטיפוס השבועי להר סיני
+          </p>
+        </div>
+
+        <!-- Player Profile Bar (Nickname + Streak + Best) -->
+        <div id="profile-display-bar" class="hidden bg-slate-900/70 kids-surface border border-slate-700/60 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-1.5 font-bold">
+            <span>👤</span>
+            <span id="profile-name-label" class="text-amber-300 kids-dark-text"></span>
+            <button type="button" onclick="openNicknameEdit()" class="text-[11px] opacity-70 hover:opacity-100 underline mr-1 cursor-pointer">
+              ערוך
+            </button>
+          </div>
+          <div class="flex items-center gap-2.5 font-bold">
+            <span title="רצף שבועי">🔥 <span id="profile-streak-val" class="tabular-nums">0</span></span>
+            <span title="שיא אישי">🏆 <span id="profile-best-val" class="tabular-nums">0</span></span>
+          </div>
+        </div>
+
+        <!-- Quick Nickname Input (Zero friction on first entry or edit) -->
+        <div id="profile-input-box" class="bg-slate-900/75 kids-surface border border-amber-400/40 rounded-xl p-2.5 flex items-center gap-2">
+          <input id="nickname-input" type="text" maxlength="18" placeholder="איך לקרוא לך? (למשל: דניאל)"
+            class="flex-1 bg-transparent outline-none text-sm font-bold px-2 py-1 text-white kids-dark-text placeholder:text-slate-400" />
+          <button type="button" onclick="saveNickname()" class="btn-primary px-3 py-1.5 text-xs font-extrabold shrink-0">
+            שמור
+          </button>
+        </div>
+
+        <!-- Current Week Parsha Highlight -->
+        <div class="bg-slate-900/65 kids-surface border border-amber-400/35 rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+              📜 פרשת השבוע
+            </span>
+            <span id="start-official-status" class="text-[11px] font-bold text-emerald-300 kids-muted-text">
+              ניסיון רשמי פתוח
+            </span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <h1 id="start-parsha-title" class="text-xl font-extrabold text-white kids-dark-text">פרשת ויגש</h1>
+            <span class="text-xs font-bold text-slate-300 kids-muted-text">7 שאלות • עד 700 צעדים</span>
+          </div>
+          <button id="btn-start-main" type="button" onclick="startParsha(CURRENT_PARSHA_ID)" class="btn-primary w-full py-3 text-base font-extrabold flex items-center justify-center gap-2">
+            <span>התחלת הטיפוס</span>
+            <span>◀</span>
+          </button>
+        </div>
+
+        <!-- Archive Button -->
+        <button type="button" onclick="openArchive()" class="btn-option w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
+          <span>📜</span>
+          <span>ארכיון הפרשות</span>
+        </button>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SCREEN 2: TORAH SCROLL ARCHIVE        -->
+      <!-- ===================================== -->
+      <section id="screen-archive" class="hidden glass-card p-4 sm:p-5 flex flex-col gap-3 fade-up">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-amber-300 kids-dark-text flex items-center gap-1.5">
+            <span>📜</span>
+            <span>ארכיון הפרשות</span>
+          </h2>
+          <button type="button" onclick="returnHome()" class="btn-option px-3 py-1.5 text-xs font-bold">
+            חזרה ↩
+          </button>
+        </div>
+
+        <!-- Scrollable Torah Container -->
+        <div id="torah-frame" class="torah-frame-sephardic">
+          <div class="flex items-stretch gap-1.5">
+            <div id="torah-track" class="torah-parchment-track flex-1">
+              <!-- Parsha columns injected here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Controls Hint -->
+        <div class="flex items-center justify-between text-xs font-bold text-slate-300 kids-muted-text px-1">
+          <button type="button" onclick="scrollTorah(220)" class="btn-option px-3 py-1 text-xs">◀ גלול ימינה</button>
+          <span>גללו לפרשה הרצויה</span>
+          <button type="button" onclick="scrollTorah(-220)" class="btn-option px-3 py-1 text-xs">גלול שמאלה ▶</button>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SCREEN 3: QUESTION SCREEN             -->
+      <!-- ===================================== -->
+      <section id="screen-question" class="hidden glass-card p-4 sm:p-5 flex flex-col gap-3 fade-up">
+        <div class="flex items-center justify-between gap-2">
+          <span id="q-type-badge" class="border text-xs font-bold px-2.5 py-0.5 rounded-full">
+            אמריקאית
+          </span>
+          <span id="q-steps-hint" class="text-xs font-bold text-amber-300 kids-dark-text">
+            100 צעדים
+          </span>
+        </div>
+
+        <h2 id="q-text" class="text-base sm:text-lg font-extrabold leading-snug text-white kids-dark-text">
+          <!-- Question text -->
+        </h2>
+
+        <!-- Dynamic Answer Interaction Container -->
+        <div id="q-interaction" class="flex flex-col gap-2">
+          <!-- Populated for mcq / numeric / order / tf / match / fill -->
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SCREEN 4: LEARNING SCREEN (No Timer)  -->
+      <!-- ===================================== -->
+      <section id="screen-learn" class="hidden glass-card p-4 sm:p-5 flex flex-col gap-3 fade-up">
+        <div id="learn-banner" class="rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2">
+          <!-- Steps earned badge -->
+        </div>
+
+        <div class="bg-slate-900/75 kids-surface border border-slate-700/60 rounded-xl p-3 flex flex-col gap-1 text-sm">
+          <div class="text-xs font-bold text-slate-400 kids-muted-text">השאלה:</div>
+          <div id="learn-q-recap" class="font-bold text-slate-100 kids-dark-text leading-snug"></div>
+          <div class="border-t border-slate-700/50 pt-1.5 mt-1">
+            <span class="text-xs font-bold text-emerald-500">התשובה הנכונה: </span>
+            <div id="learn-correct-ans" class="font-bold text-white kids-dark-text mt-0.5"></div>
+            <div id="learn-user-note" class="text-xs text-amber-400 kids-muted-text font-bold mt-1 hidden"></div>
+          </div>
+        </div>
+
+        <!-- Biblical Verse Box (Frank Ruhl Libre ONLY here) -->
+        <div class="verse-box p-3 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs font-bold text-amber-300 kids-dark-text">
+            <span>📜 מתוך הפרשה</span>
+            <span id="learn-verse-source" class="opacity-85"></span>
+          </div>
+          <blockquote id="learn-verse" class="font-verse text-lg sm:text-xl font-bold leading-relaxed text-amber-50 kids-dark-text">
+            <!-- Quoted Biblical verse -->
+          </blockquote>
+          <p id="learn-explanation" class="text-sm text-slate-200 kids-dark-text leading-relaxed border-t border-amber-400/25 pt-2">
+            <!-- Brief explanation in Heebo -->
+          </p>
+        </div>
+
+        <button id="btn-next-q" type="button" onclick="nextQuestion()" class="btn-primary w-full py-3.5 text-base font-extrabold flex items-center justify-center gap-2">
+          <span>לשאלה הבאה ←</span>
+        </button>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SCREEN 5: SUMMARY & LEADERBOARD       -->
+      <!-- ===================================== -->
+      <section id="screen-summary" class="hidden glass-card p-4 sm:p-5 flex flex-col gap-3 text-center fade-up">
+        <div class="flex flex-col items-center gap-1">
+          <div class="flex items-center gap-2">
+            <span id="sum-parsha-label" class="text-xs font-bold text-slate-300 kids-muted-text">פרשת ויגש</span>
+            <span id="sum-run-type" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              ניסיון רשמי
+            </span>
+          </div>
+          <div id="sum-station-badge" class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text font-extrabold text-sm px-4 py-1 rounded-full mt-0.5">
+            ✨ פסגת הר סיני
+          </div>
+          <div class="flex items-baseline justify-center gap-1.5 mt-0.5">
+            <span id="sum-total-steps" class="text-4xl font-extrabold text-amber-400 tabular-nums">0</span>
+            <span class="text-base font-bold text-slate-400 kids-muted-text">/ 700 צעדים</span>
+          </div>
+        </div>
+
+        <!-- Option B: Player Percentile & Distribution Summary -->
+        <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3 py-2 text-xs font-extrabold text-amber-200 kids-dark-text">
+          📊 <span id="sum-percentile-text">טיפסת גבוה יותר מ-80% מהשחקנים השבוע!</span>
+        </div>
+
+        <!-- 7-Question Visual Breakdown -->
+        <div class="bg-slate-900/75 kids-surface border border-slate-700/60 rounded-xl p-2.5 flex flex-col gap-1.5">
+          <div class="text-xs font-bold text-slate-300 kids-muted-text">פירוט הצעדים לפי שאלה</div>
+          <div id="sum-breakdown" class="grid grid-cols-7 gap-1.5">
+            <!-- 7 tiles -->
+          </div>
+        </div>
+
+        <!-- Weekly Leaderboard -->
+        <div class="bg-slate-900/75 kids-surface border border-slate-700/60 rounded-xl p-3 flex flex-col gap-2 text-right">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="text-amber-300 kids-dark-text">🏆 טבלת המובילים השבועית</span>
+            <span id="sum-lb-mode" class="text-[10px] text-slate-400">הטיפוס השבועי</span>
+          </div>
+          <div id="sum-leaderboard" class="flex flex-col gap-1.5 text-xs">
+            <!-- Leaderboard rows -->
+          </div>
+        </div>
+
+        <!-- Share, Replay & Archive -->
+        <div class="flex flex-col gap-2">
+          <button type="button" onclick="shareWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+            <span>📲</span>
+            <span>שתף תוצאה בוואטסאפ</span>
+          </button>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="copyShareText()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1">
+              <span>📋</span><span>העתק</span>
+            </button>
+            <button type="button" onclick="openArchive()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1">
+              <span>📜</span><span>ארכיון</span>
+            </button>
+            <button type="button" onclick="startParsha(state.activeParshaId)" class="btn-primary py-2.5 text-xs font-extrabold flex items-center justify-center gap-1">
+              <span>🔄</span><span>אימון</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xl border border-emerald-200">
+    התוצאה הועתקה!
+  </div>
+
+  <!-- Firebase Live Cloud Integration (Leaderboard & Stats) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-nyczSy-L-vXy4S0u8gUw8ItAKkfhaU0",
+      authDomain: "vayomer-86a2b.firebaseapp.com",
+      projectId: "vayomer-86a2b",
+      storageBucket: "vayomer-86a2b.firebasestorage.app",
+      messagingSenderId: "576208677559",
+      appId: "1:576208677559:web:2dbd723b66a7188888bb32"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      window.vayomerCloud = {
+        ready: true,
+        async saveScore(parshaId, mode, name, steps) {
+          try {
+            await addDoc(collection(db, "scores"), {
+              parshaId,
+              mode,
+              name: (name || "אורח").slice(0, 18),
+              steps: Number(steps) || 0,
+              createdAt: Date.now()
+            });
+          } catch (e) {
+            console.warn("Cloud save skipped:", e);
+          }
+        },
+        async fetchLeaderboard(parshaId, mode) {
+          try {
+            const snap = await getDocs(collection(db, "scores"));
+            const items = [];
+            snap.forEach(doc => {
+              const d = doc.data();
+              if (d && d.parshaId === parshaId && d.mode === mode) {
+                items.push({ name: d.name || "אורח", steps: Number(d.steps) || 0 });
+              }
+            });
+            return items;
+          } catch (e) {
+            console.warn("Cloud fetch skipped:", e);
+            return [];
+          }
+        }
+      };
+    } catch (e) {
+      console.warn("Firebase init failed:", e);
+    }
+  </script>
+
+  <script>
+    /* =========================================================================
+       1. UNIFIED REUSABLE SVG LOGO (Injected into BOTH Start Screen & Header)
+       ========================================================================= */
+    function createVayomerLogoSVG() {
+      return `
+        <svg viewBox="0 0 560 145" preserveAspectRatio="xMidYMid meet" dir="ltr"
+             style="width:100%; height:auto; display:block; overflow:visible;" aria-label="VAYOMER:">
+          <g fill="#f4b41a" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="92" text-anchor="middle">
+            <text x="52" y="92">V</text>
+            <text x="122" y="92">A</text>
+            <text x="192" y="92">Y</text>
+            <text x="268" y="92">O</text>
+            <text x="356" y="92">M</text>
+            <text x="434" y="92">E</text>
+            <text x="496" y="92">R</text>
+            <rect x="34" y="106" width="36" height="7" rx="1" fill="#f4b41a"/>
+            <polyline points="184,104 201,117 184,130" fill="none" stroke="#f4b41a" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+            <circle cx="305" cy="22" r="7" fill="#f4b41a"/>
+            <circle cx="346" cy="110" r="6" fill="#f4b41a"/>
+            <circle cx="366" cy="110" r="6" fill="#f4b41a"/>
+            <circle cx="356" cy="126" r="6" fill="#f4b41a"/>
+            <circle cx="536" cy="54" r="7.5" fill="#f4b41a"/>
+            <circle cx="536" cy="84" r="7.5" fill="#f4b41a"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       2. MULTI-PARSHA ARCHIVE DATABASE (Adults & Kids Tracks, 6 Question Types)
+          All scoring strictly uniform: 100 / 75 / 50 / 25 / 0
+       ========================================================================= */
+    const CURRENT_PARSHA_ID = "vayigash";
+
+    const PARSHIOT_DB = [
+      {
+        id: "vayigash",
+        name: "ויגש",
+        hebrewDate: "פרשת השבוע • בראשית מ״ד–מ״ז",
+        isCurrent: true,
+        mockLeaderboard: {
+          adults: [
+            { name: "דוד כהן", steps: 700 },
+            { name: "נועה לוי", steps: 675 },
+            { name: "אביחי", steps: 625 },
+            { name: "משפחת שפירא", steps: 550 },
+            { name: "תמר מ.", steps: 475 }
+          ],
+          kids: [
+            { name: "איתי הגיבור", steps: 700 },
+            { name: "יעל הקטנה", steps: 650 },
+            { name: "עומר", steps: 575 },
+            { name: "שירה", steps: 500 }
+          ]
+        },
+        tracks: {
+          adults: [
+            {
+              type: "mcq",
+              question: "מי מהאחים ניגש אל יוסף ומתחנן להישאר עבד במקומו של בנימין?",
+              options: ["ראובן", "יהודה", "לוי", "שמעון"],
+              correctIndex: 1,
+              verse: "וַיִּגַּשׁ אֵלָיו יְהוּדָה וַיֹּאמֶר בִּי אֲדֹנִי יְדַבֶּר נָא עַבְדְּךָ דָבָר בְּאָזְנֵי אֲדֹנִי",
+              source: "בראשית מ״ד, י״ח",
+              explanation: "יהודה ערב אישית בפני יעקב להחזיר את בנימין, ולכן הוא מתייצב מול שליט מצרים ומוכן להקריב את חירותו כדי להציל את אחיו."
+            },
+            {
+              type: "numeric",
+              question: "כמה נפשות מנתה משפחת יעקב בסך הכול בבואה למצרים?",
+              answer: 70,
+              closeRange: 10,
+              midRange: 25,
+              verse: "כָּל הַנֶּפֶשׁ לְבֵית יַעֲקֹב הַבָּאָה מִצְרַיְמָה שִׁבְעִים",
+              source: "בראשית מ״ו, כ״ז",
+              explanation: "התורה מפרטת את שמות צאצאי יעקב שירדו למצרים ומסכמת את המניין ב-70 נפש (כולל יוסף ושני בניו)."
+            },
+            {
+              type: "tf",
+              question: "נכון או לא נכון? סמנו על כל אחד מ-4 ההיגדים בפרשת ויגש:",
+              statements: [
+                { text: "יוסף שלח לאביו יעקב עגלות כסימן שהוא חי", isTrue: true },
+                { text: "בני ישראל התיישבו בבירת מצרים ליד ארמון פרעה", isTrue: false },
+                { text: "יעקב ברך את פרעה כשנכנס לפניו", isTrue: true },
+                { text: "יוסף גבה מס של עשירית (10%) מיבול המצרים", isTrue: false }
+              ],
+              verse: "וַיְבָרֶךְ יַעֲקֹב אֶת פַּרְעֹה וַיֵּצֵא מִלִּפְנֵי פַּרְעֹה",
+              source: "בראשית מ״ז, י׳",
+              explanation: "יוסף שלח עגלות, יעקב בירך את פרעה, המשפחה התיישבה בארץ גושן (ולא ליד הארמון), והמס שקבע יוסף היה חמישית (20%)."
+            },
+            {
+              type: "match",
+              question: "התאימו כל דמות בפרשה לפעולה או לתפקיד שלה:",
+              pairs: [
+                { right: "יהודה", left: "נשלח לפני יעקב להורות גושנה" },
+                { right: "יוסף", left: "קנה את אדמות מצרים לפרעה" },
+                { right: "בנימין", left: "קיבל חמש חליפות שמלות" },
+                { right: "יעקב", left: "השיב לפרעה כי הוא בן 130" }
+              ],
+              verse: "וְאֶת יְהוּדָה שָׁלַח לְפָנָיו אֶל יוֹסֵף לְהוֹרֹת לְפָנָיו גֹּשְׁנָה",
+              source: "בראשית מ״ו, כ״ח",
+              explanation: "יהודה נשלח להכין את מקום המגורים בגושן, בנימין קיבל 300 כסף וחמש חליפות שמלות, ויעקב התייצב לפני פרעה בגיל 130."
+            },
+            {
+              type: "fill",
+              question: "השלימו את המילה החסרה בפסוק המפורסם של יוסף לאחיו:",
+              verseTemplate: "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף _____ אָבִי חָי",
+              options: ["הַאִם", "הַעוֹד", "מָתַי", "אַיֵּה"],
+              correctIndex: 1,
+              verse: "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף הַעוֹד אָבִי חָי",
+              source: "בראשית מ״ה, ג׳",
+              explanation: "זהו רגע השיא של הפרשה — האחים נבהלים מפניו ואינם מסוגלים לענות כשהוא חושף את זהותו האמיתית."
+            },
+            {
+              type: "order",
+              question: "סדרו את האירועים בפרשת ויגש מהראשון (1) לאחרון (4) לפי סדר הלחיצה:",
+              items: [
+                "יהודה נושא את נאום התחנונים שלו",
+                "יוסף מתוודע לאחיו ואומר 'אני יוסף'",
+                "יעקב ומשפחתו יורדים למצרים",
+                "יוסף מושיב את משפחתו בארץ גושן"
+              ],
+              verse: "בְּמֵיטַב הָאָרֶץ הוֹשֵׁב אֶת אָבִיךָ וְאֶת אַחֶיךָ יֵשְׁבוּ בְּאֶרֶץ גֹּשֶׁן",
+              source: "בראשית מ״ז, ו׳",
+              explanation: "נאומו של יהודה פותח את ההתגלות של יוסף, לאחריה יורדת כל המשפחה למצרים ומתיישבת בארץ גושן."
+            },
+            {
+              type: "numeric",
+              question: "בן כמה היה יעקב כשעמד לפני פרעה ונשאל 'כמה ימי שני חייך'?",
+              answer: 130,
+              closeRange: 15,
+              midRange: 30,
+              verse: "וַיֹּאמֶר יַעֲקֹב אֶל פַּרְעֹה יְמֵי שְׁנֵי מְגוּרַי שְׁלֹשִׁים וּמְאַת שָׁנָה",
+              source: "בראשית מ״ז, ט׳",
+              explanation: "יעקב עונה לפרעה שהוא בן 130 שנה ומציין שימי חייו היו מלאי תלאות לעומת אבותיו."
+            }
+          ],
+          kids: [
+            {
+              type: "mcq",
+              question: "מי מהאחים עמד באומץ מול יוסף כדי להגן על בנימין?",
+              options: ["יהודה", "דן", "אשר", "זבולון"],
+              correctIndex: 0,
+              verse: "וַיִּגַּשׁ אֵלָיו יְהוּדָה",
+              source: "בראשית מ״ד, י״ח",
+              explanation: "יהודה הבטיח לאבא יעקב לשמור על בנימין, ולכן הוא ניגש באומץ וביקש להישאר במקומו."
+            },
+            {
+              type: "fill",
+              question: "השלימו את המשפט המרגש שאמר יוסף לאחיו:",
+              verseTemplate: "אֲנִי יוֹסֵף, הַעוֹד _____ חָי?",
+              options: ["אֲחִי", "אָבִי", "בְּנִי", "דּוֹדִי"],
+              correctIndex: 1,
+              verse: "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף הַעוֹד אָבִי חָי",
+              source: "בראשית מ״ה, ג׳",
+              explanation: "הדבר הראשון שיוסף רצה לדעת אחרי שגילה לאחיו מי הוא — האם אבא יעקב עדיין חי ובריא."
+            },
+            {
+              type: "mcq",
+              question: "מה שלח יוסף לאבא יעקב כדי שישמח ויאמין שהוא באמת חי?",
+              options: ["עגלות גדולות", "ספינה", "ארמון זהב", "חליל"],
+              correctIndex: 0,
+              verse: "וַיַּרְא אֶת הָעֲגָלוֹת אֲשֶׁר שָׁלַח יוֹסֵף",
+              source: "בראשית מ״ה, כ״ז",
+              explanation: "כשיעקב ראה את העגלות ששלח יוסף, הוא התרגש מאוד וידע שבנו האהוב באמת חי במצרים."
+            },
+            {
+              type: "tf",
+              question: "נכון או לא נכון על פרשת ויגש?",
+              statements: [
+                { text: "יוסף חיבק ובכה מהתרגשות כשפגש את אחיו", isTrue: true },
+                { text: "יעקב סירב לרדת למצרים לפגוש את יוסף", isTrue: false },
+                { text: "יוסף ואבא יעקב נפגשו ובכו משמחה", isTrue: true },
+                { text: "האחים היו דייגים בים", isTrue: false }
+              ],
+              verse: "וַיִּפֹּל עַל צַוָּארָיו וַיֵּבְךְּ עַל צַוָּארָיו עוֹד",
+              source: "בראשית מ״ו, כ״ט",
+              explanation: "המפגש בין יוסף לאחיו ולאביו יעקב היה מרגש מאוד, והאחים היו רועי צאן בארץ גושן."
+            },
+            {
+              type: "numeric",
+              question: "כמה אנשים היו במשפחת יעקב כשבאו למצרים?",
+              answer: 70,
+              closeRange: 15,
+              midRange: 30,
+              verse: "כָּל הַנֶּפֶשׁ לְבֵית יַעֲקֹב הַבָּאָה מִצְרַיְמָה שִׁבְעִים",
+              source: "בראשית מ״ו, כ״ז",
+              explanation: "כל משפחת יעקב יחד מנתה 70 אנשים כשהגיעו לגור במצרים."
+            },
+            {
+              type: "match",
+              question: "חברו בין הדמות למה ששייך לה:",
+              pairs: [
+                { right: "יוסף", left: "השליט של מצרים" },
+                { right: "יעקב", left: "אבא של כל האחים" },
+                { right: "ארץ גושן", left: "המקום שבו גרו בני ישראל" },
+                { right: "פרעה", left: "מלך מצרים" }
+              ],
+              verse: "וַיֹּשֶׁב יוֹסֵף אֶת אָבִיו וְאֶת אֶחָיו בְּאֶרֶץ גֹּשֶׁן",
+              source: "בראשית מ״ז, י״א",
+              explanation: "פרעה המלך ויוסף השליט דאגו לאבא יעקב ולכל המשפחה לבית טוב ורחב בארץ גושן."
+            },
+            {
+              type: "order",
+              question: "סדרו את הסיפור מההתחלה (1) ועד הסוף (4):",
+              items: [
+                "יהודה מבקש לשחרר את בנימין",
+                "יוסף מגלה לאחים שהוא אחיהם",
+                "יעקב רואה את העגלות ושמח",
+                "כל המשפחה עוברת לגור בארץ גושן"
+              ],
+              verse: "וַיֵּשֶׁב יִשְׂרָאֵל בְּאֶרֶץ מִצְרַיִם בְּאֶרֶץ גֹּשֶׁן",
+              source: "בראשית מ״ז, כ״ז",
+              explanation: "כך נגמרת הפרידה הארוכה וכל משפחת יעקב מתאחדת מחדש בארץ גושן."
+            }
+          ]
+        }
+      },
+      {
+        id: "miketz",
+        name: "מקץ",
+        hebrewDate: "ארכיון • בראשית מ״א–מ״ד",
+        isCurrent: false,
+        mockLeaderboard: {
+          adults: [
+            { name: "יונתן", steps: 675 },
+            { name: "מיכל א.", steps: 625 },
+            { name: "רועי", steps: 550 },
+            { name: "הדס", steps: 475 }
+          ],
+          kids: [
+            { name: "נועם", steps: 650 },
+            { name: "מאיה", steps: 600 },
+            { name: "אורי", steps: 525 }
+          ]
+        },
+        tracks: {
+          adults: [
+            {
+              type: "numeric",
+              question: "כמה שנים של רעב וכמה שנים של שובע יחד ניבא יוסף בפתרון חלומות פרעה?",
+              answer: 14,
+              closeRange: 3,
+              midRange: 6,
+              verse: "שֶׁבַע שְׁנֵי שָׂבָע ... וְקָמוּ שֶׁבַע שְׁנֵי רָעָב אַחֲרֵיהֶן",
+              source: "בראשית מ״א, כ״ט–ל׳",
+              explanation: "שבע שנים של שובע גדול ושבע שנים של רעב כבד — 14 שנים בסך הכול."
+            },
+            {
+              type: "mcq",
+              question: "מה היה שמו המצרי שנתן פרעה ליוסף לאחר שמינה אותו למשנה למלך?",
+              options: ["פוטיפרע", "צפנת פענח", "אברך", "רעמסס"],
+              correctIndex: 1,
+              verse: "וַיִּקְרָא פַרְעֹה שֵׁם יוֹסֵף צָפְנַת פַּעְנֵחַ",
+              source: "בראשית מ״א, מ״ה",
+              explanation: "צפנת פענח — שפירושו לפי רש״י 'מפרש הצפונות', על שם חוכמתו בפתרון חלומות."
+            },
+            {
+              type: "tf",
+              question: "נכון או לא נכון על פרשת מקץ?",
+              statements: [
+                { text: "פרעה חלם על 7 פרות ועל 7 שיבולים", isTrue: true },
+                { text: "יוסף קרא לבנו הבכור אפרים ולשני מנשה", isTrue: false },
+                { text: "שמעון נאסר במצרים עד שהאחים יביאו את בנימין", isTrue: true },
+                { text: "גביע הכסף של יוסף נמצא באמתחתו של יהודה", isTrue: false }
+              ],
+              verse: "וַיִּקְרָא יוֹסֵף אֶת שֵׁם הַבְּכוֹר מְנַשֶּׁה ... וְאֵת שֵׁם הַשֵּׁנִי קָרָא אֶפְרָיִם",
+              source: "בראשית מ״א, נ״א–נ״ב",
+              explanation: "מנשה היה הבכור ואפרים השני, וגביע הכסף הוטמן באמתחתו של בנימין."
+            },
+            {
+              type: "match",
+              question: "התאימו בין החפץ או הדמות למשמעותם בפרשת מקץ:",
+              pairs: [
+                { right: "גביע הכסף", left: "הוטמן בשק של בנימין" },
+                { right: "שמעון", left: "נשאר כבן ערובה במצרים" },
+                { right: "מנשה", left: "בנו הבכור של יוסף" },
+                { right: "שר המשקים", left: "נזכר ביוסף אחרי שנתיים" }
+              ],
+              verse: "וַיְדַבֵּר שַׂר הַמַּשְׁקִים אֶת פַּרְעֹה לֵאמֹר אֶת חֲטָאַי אֲנִי מַזְכִּיר הַיּוֹם",
+              source: "בראשית מ״א, ט׳",
+              explanation: "שר המשקים נזכר ביוסף לאחר שנתיים מלאות ופתח את הדרך לעלייתו לגדולה."
+            },
+            {
+              type: "numeric",
+              question: "בן כמה היה יוסף כשעמד לפני פרעה ומונה למשנה למלך מצרים?",
+              answer: 30,
+              closeRange: 5,
+              midRange: 12,
+              verse: "וְיוֹסֵף בֶּן שְׁלֹשִׁים שָׁנָה בְּעָמְדוֹ לִפְנֵי פַּרְעֹה מֶלֶךְ מִצְרָיִם",
+              source: "בראשית מ״א, מ״ו",
+              explanation: "יוסף נמכר בגיל 17, ולאחר 13 שנות עבדות ומאסר עלה לגדולה בדיוק בגיל 30."
+            },
+            {
+              type: "order",
+              question: "סדרו את האירועים בפרשת מקץ מהראשון (1) לאחרון (4):",
+              items: [
+                "פרעה חולם על הפרות והשיבולים",
+                "יוסף ממונה למשנה למלך מצרים",
+                "האחים יורדים למצרים לשבור אוכל",
+                "גביע הכסף נמצא בשק של בנימין"
+              ],
+              verse: "וַיִּמָּצֵא הַגָּבִיעַ בְּאַמְתַּחַת בִּנְיָמִן",
+              source: "בראשית מ״ד, י״ב",
+              explanation: "פתרון החלומות מוביל למינוי יוסף, הרעב מביא את האחים למצרים, והפרשה מסתיימת במתח של גביע הכסף."
+            },
+            {
+              type: "mcq",
+              question: "פי כמה גדולה הייתה מנת האוכל שנתן יוסף לבנימין בסעודה לעומת אחיו?",
+              options: ["פי שניים", "פי שלושה", "פי חמישה", "פי שבעה"],
+              correctIndex: 2,
+              verse: "וַתֵּרֶב מַשְׂאַת בִּנְיָמִן מִמַּשְׂאֹת כֻּלָּם חָמֵשׁ יָדוֹת",
+              source: "בראשית מ״ג, ל״ד",
+              explanation: "יוסף העניק לבנימין מנה גדולה פי חמישה כדי לבחון האם האחים מקנאים בו כפי שקינאו ביוסף."
+            }
+          ],
+          kids: [
+            {
+              type: "mcq",
+              question: "על אילו בעלי חיים חלם פרעה בחלום הראשון שלו?",
+              options: ["פרות", "אריות", "גמלים", "סוסים"],
+              correctIndex: 0,
+              verse: "וְהִנֵּה מִן הַיְאֹר עֹלֹת שֶׁבַע פָּרוֹת",
+              source: "בראשית מ״א, ב׳",
+              explanation: "פרעה חלם על שבע פרות שמנות ויפות ואחריהן שבע פרות רזות שבלעו אותן."
+            },
+            {
+              type: "numeric",
+              question: "כמה פרות שמנות וכמה פרות רזות ראה פרעה בכל קבוצה?",
+              answer: 7,
+              closeRange: 2,
+              midRange: 4,
+              verse: "שֶׁבַע פָּרוֹת יְפוֹת מַרְאֶה וּבְרִיאֹת בָּשָׂר",
+              source: "בראשית מ״א, ב׳",
+              explanation: "המספר 7 חזר גם בפרות וגם בשיבולים וסימל שבע שנות שובע ושבע שנות רעב."
+            },
+            {
+              type: "tf",
+              question: "נכון או לא נכון על יוסף ופרעה?",
+              statements: [
+                { text: "יוסף הצליח לפתור את החלומות של פרעה", isTrue: true },
+                { text: "פרעה מינה את יוסף לשליט על מצרים", isTrue: true },
+                { text: "האחים זיהו את יוסף מיד כשראו אותו", isTrue: false },
+                { text: "יוסף שם את גביע הכסף בשק של בנימין", isTrue: true }
+              ],
+              verse: "וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ",
+              source: "בראשית מ״ב, ח׳",
+              explanation: "יוסף זיהה מיד את אחיו, אבל הם לא זיהו אותו כי הוא כבר גדל והתלבש כמו שליט מצרים."
+            },
+            {
+              type: "mcq",
+              question: "מה החביא יוסף בתוך השק של אחיו הקטן בנימין?",
+              options: ["גביע כסף", "כתר זהב", "חרב", "מטבע נחושת"],
+              correctIndex: 0,
+              verse: "וְאֶת גְּבִיעִי גְּבִיעַ הַכֶּסֶף תָּשִׂים בְּפִי אַמְתַּחַת הַקָּטֹן",
+              source: "בראשית מ״ד, ב׳",
+              explanation: "יוסף רצה לבדוק אם האחים ישמרו על בנימין ולא יעזבו אותו בצרה."
+            },
+            {
+              type: "match",
+              question: "חברו בין הדבר למשמעות שלו בחלום:",
+              pairs: [
+                { right: "7 פרות שמנות", left: "שבע שנים עם הרבה אוכל" },
+                { right: "7 פרות רזות", left: "שבע שנים של רעב" },
+                { right: "יוסף", left: "פותר החלומות החכם" },
+                { right: "בנימין", left: "האח הצעיר ביותר" }
+              ],
+              verse: "וַיֹּאמֶר יוֹסֵף אֶל פַּרְעֹה חֲלוֹם פַּרְעֹה אֶחָד הוּא",
+              source: "בראשית מ״א, כ״ה",
+              explanation: "שני החלומות של פרעה העבירו את אותו המסר החשוב כדי שיתכוננו לרעב."
+            },
+            {
+              type: "order",
+              question: "סדרו את סיפור פרשת מקץ (1 עד 4):",
+              items: [
+                "פרעה חולם שני חלומות מוזרים",
+                "יוסף פותר את החלומות",
+                "יוסף אוסף הרבה תבואה לאסמים",
+                "האחים מגיעים למצרים לקנות אוכל"
+              ],
+              verse: "וַיִּצְבֹּר יוֹסֵף בָּר כְּחוֹל הַיָּם",
+              source: "בראשית מ״א, מ״ט",
+              explanation: "בזכות ההכנה החכמה של יוסף היה אוכל במצרים גם לכל הארצות מסביב."
+            },
+            {
+              type: "mcq",
+              question: "מה שם פרעה על האצבע של יוסף כשמינה אותו לשליט?",
+              options: ["את הטבעת שלו", "צמיד עץ", "חוט כחול", "מפתח"],
+              correctIndex: 0,
+              verse: "וַיָּסַר פַּרְעֹה אֶת טַבַּעְתּוֹ מֵעַל יָדוֹ וַיִּתֵּן אֹתָהּ עַל יַד יוֹסֵף",
+              source: "בראשית מ״א, מ״ב",
+              explanation: "טבעת המלך הייתה סימן הכבוד והסמכות של המשנה למלך מצרים."
+            }
+          ]
+        }
+      },
+      {
+        id: "vayeshev",
+        name: "וישב",
+        hebrewDate: "ארכיון • בראשית ל״ז–מ׳",
+        isCurrent: false,
+        mockLeaderboard: {
+          adults: [
+            { name: "עידן", steps: 700 },
+            { name: "שירלי", steps: 600 },
+            { name: "גיא", steps: 525 }
+          ],
+          kids: [
+            { name: "ליה", steps: 675 },
+            { name: "אריאל", steps: 550 }
+          ]
+        },
+        tracks: {
+          adults: [
+            {
+              type: "numeric",
+              question: "כמה כוכבים ראה יוסף משתחווים לו בחלומו השני (יחד עם השמש והירח)?",
+              answer: 11,
+              closeRange: 2,
+              midRange: 4,
+              verse: "וְהִנֵּה הַשֶּׁמֶשׁ וְהַיָּרֵחַ וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי",
+              source: "בראשית ל״ז, ט׳",
+              explanation: "11 הכוכבים סימלו את אחד עשר אחיו של יוסף."
+            },
+            {
+              type: "mcq",
+              question: "מי מהאחים הציע להשליך את יוסף לבור במטרה להציל אותו ולהשיבו לאביו?",
+              options: ["יהודה", "ראובן", "שמעון", "גד"],
+              correctIndex: 1,
+              verse: "וַיִּשְׁמַע רְאוּבֵן וַיַּצִּלֵהוּ מִיָּדָם ... לְמַעַן הַצִּיל אֹתוֹ מִיָּדָם לַהֲשִׁיבוֹ אֶל אָבִיו",
+              source: "בראשית ל״ז, כ״א–כ״ב",
+              explanation: "ראובן הבכור תכנן לחזור בסתר ולהוציא את יוסף מהבור."
+            },
+            {
+              type: "numeric",
+              question: "בכמה מטבעות כסף נמכר יוסף לישמעאלים?",
+              answer: 20,
+              closeRange: 5,
+              midRange: 10,
+              verse: "וַיִּמְכְּרוּ אֶת יוֹסֵף לַיִּשְׁמְעֵאלִים בְּעֶשְׂרִים כָּסֶף",
+              source: "בראשית ל״ז, כ״ח",
+              explanation: "האחים מכרו את יוסף ב-20 כסף והישמעאלים הורידו אותו למצרים."
+            },
+            {
+              type: "tf",
+              question: "נכון או לא נכון על פרשת וישב?",
+              statements: [
+                { text: "יוסף היה בן 17 בתחילת הפרשה", isTrue: true },
+                { text: "יעקב הכין ליוסף כתונת פסים", isTrue: true },
+                { text: "שר האופים חלם על גפן עם שלושה שריגים", isTrue: false },
+                { text: "שר המשקים זכר את יוסף מיד כשיצא מהכלא", isTrue: false }
+              ],
+              verse: "וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ",
+              source: "בראשית מ׳, כ״ג",
+              explanation: "שר המשקים חלם על הגפן (ושר האופים על סלי הלחם), והוא שכח את יוסף למשך שנתיים."
+            },
+            {
+              type: "match",
+              question: "התאימו בין הדמות לסיפור שלה בפרשת וישב:",
+              pairs: [
+                { right: "שר המשקים", left: "חלם על גפן וענבים" },
+                { right: "שר האופים", left: "חלם על 3 סלי לחם" },
+                { right: "פוטיפר", left: "שר הטבחים שקנה את יוסף" },
+                { right: "ראובן", left: "ביקש לא לשפוך דם" }
+              ],
+              verse: "וַיֹּאמֶר אֲלֵהֶם יוֹסֵף הֲלוֹא לֵאלֹהִים פִּתְרֹנִים סַפְּרוּ נָא לִי",
+              source: "בראשית מ׳, ח׳",
+              explanation: "גם בבית הסוהר יוסף שם לב לפני השרים העצובים ופתר את חלומותיהם."
+            },
+            {
+              type: "order",
+              question: "סדרו את האירועים בפרשת וישב (1 עד 4):",
+              items: [
+                "יעקב נותן ליוסף כתונת פסים",
+                "יוסף חולם על האלומות והכוכבים",
+                "האחים משליכים את יוסף לבור",
+                "יוסף פותר את חלומות השרים בכלא"
+              ],
+              verse: "וַיְהִי ה׳ אֶת יוֹסֵף וַיְהִי אִישׁ מַצְלִיחַ",
+              source: "בראשית ל״ט, ב׳",
+              explanation: "למרות הירידה מבית אביו אל הבור והכלא, ההשגחה מלווה את יוסף בכל שלב."
+            },
+            {
+              type: "mcq",
+              question: "באיזה מקום מצא יוסף לבסוף את אחיו רועים את הצאן?",
+              options: ["חברון", "שכם", "דותן", "באר שבע"],
+              correctIndex: 2,
+              verse: "וַיֵּלֶךְ יוֹסֵף אַחַר אֶחָיו וַיִּמְצָאֵם בְּדֹתָן",
+              source: "בראשית ל״ז, י״ז",
+              explanation: "יוסף חיפש אותם בשכם, ואיש שפגש בדרך סיפר לו שהם המשיכו לדותן."
+            }
+          ],
+          kids: [
+            {
+              type: "mcq",
+              question: "איזו מתנה מיוחדת נתן אבא יעקב ליוסף?",
+              options: ["כתונת פסים צבעונית", "נעלי זהב", "אוהל גדול", "כובע מלכותי"],
+              correctIndex: 0,
+              verse: "וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים",
+              source: "בראשית ל״ז, ג׳",
+              explanation: "יעקב אהב מאוד את יוסף והכין לו בגד מיוחד וצבעוני — כתונת פסים."
+            },
+            {
+              type: "numeric",
+              question: "כמה כוכבים ראה יוסף בחלום השני שלו?",
+              answer: 11,
+              closeRange: 2,
+              midRange: 4,
+              verse: "וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי",
+              source: "בראשית ל״ז, ט׳",
+              explanation: "11 הכוכבים בחלום סימלו את 11 האחים של יוסף."
+            },
+            {
+              type: "tf",
+              question: "נכון או לא נכון על פרשת וישב?",
+              statements: [
+                { text: "יוסף חלם חלומות על אלומות ועל כוכבים", isTrue: true },
+                { text: "הבור שהאחים שמו בו את יוסף היה מלא מים", isTrue: false },
+                { text: "יוסף הגיע לארץ מצרים", isTrue: true },
+                { text: "יוסף פתר את החלומות של שני שרים", isTrue: true }
+              ],
+              verse: "וְהַבּוֹר רֵק אֵין בּוֹ מָיִם",
+              source: "בראשית ל״ז, כ״ד",
+              explanation: "התורה מציינת שהבור היה ריק ממים, ובהמשך יוסף הגיע למצרים ופתר שם את חלומות השרים."
+            },
+            {
+              type: "mcq",
+              question: "מה חלם שר המשקים שצמח וגדל מול עיניו?",
+              options: ["גפן עם ענבים", "עץ תפוחים", "שדה חמניות", "דקל תמרים"],
+              correctIndex: 0,
+              verse: "וַיְסַפֵּר שַׂר הַמַּשְׁקִים אֶת חֲלֹמוֹ לְיוֹסֵף ... וְהִנֵּה גֶפֶן לְפָנָי",
+              source: "בראשית מ׳, ט׳",
+              explanation: "שר המשקים חלם שהוא סוחט ענבים מגפן לתוך הכוס של פרעה."
+            },
+            {
+              type: "match",
+              question: "חברו בין הדמות לסימן שלה:",
+              pairs: [
+                { right: "יוסף", left: "כתונת הפסים" },
+                { right: "11 כוכבים", left: "אחיו של יוסף" },
+                { right: "שר המשקים", left: "גפן וענבים" },
+                { right: "שר האופים", left: "סלים של לחם" }
+              ],
+              verse: "וַיַּחֲלֹם יוֹסֵף חֲלוֹם וַיַּגֵּד לְאֶחָיו",
+              source: "בראשית ל״ז, ה׳",
+              explanation: "כל חלום בפרשה רמז על מה שעומד לקרות בעתיד."
+            },
+            {
+              type: "order",
+              question: "סדרו את סיפור יוסף (1 עד 4):",
+              items: [
+                "יעקב נותן ליוסף כתונת פסים",
+                "יוסף מספר לאחים על החלומות",
+                "יוסף מגיע למצרים",
+                "יוסף פותר את חלום שר המשקים"
+              ],
+              verse: "וַיְהִי ה׳ אֶת יוֹסֵף",
+              source: "בראשית ל״ט, ב׳",
+              explanation: "למרות הדרך הקשה, יוסף תמיד שמר על אמונה ועזר לאחרים."
+            },
+            {
+              type: "mcq",
+              question: "על מה חלם יוסף בחלום הראשון שלו בשדה?",
+              options: ["אלומות חיטה", "דגים בים", "ציפורים בשמיים", "הרים גבוהים"],
+              correctIndex: 0,
+              verse: "וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים בְּתוֹךְ הַשָּׂדֶה",
+              source: "בראשית ל״ז, ז׳",
+              explanation: "יוסף חלם שאלומת החיטה שלו נעמדת ישר ואלומות האחים משתחווות לה."
+            }
+          ]
+        }
+      }
+    ];
+
+    function getParshaById(id) {
+      return PARSHIOT_DB.find(p => p.id === id) || PARSHIOT_DB[0];
+    }
+
+    /* =========================================================================
+       3. LOCAL STORAGE PLAYER PROFILE, STREAK & OFFICIAL RECORDS
+       ========================================================================= */
+    const STORAGE_KEY = 'vayomer_profile_v1';
+    let playerProfile = {
+      name: '',
+      streak: 0,
+      bestSteps: 0,
+      torahStyle: 'sephardic', // 'sephardic' | 'ashkenazi'
+      mode: 'adults',          // 'adults' | 'kids'
+      records: {}              // key: `${parshaId}_${mode}` -> { steps, date }
+    };
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          playerProfile = { ...playerProfile, ...parsed, records: parsed.records || {} };
+        }
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(playerProfile));
+      } catch (e) {}
+    }
+
+    function renderProfileUI() {
+      const hasName = playerProfile.name.trim().length > 0;
+      document.getElementById('profile-display-bar').classList.toggle('hidden', !hasName);
+      document.getElementById('profile-input-box').classList.toggle('hidden', hasName);
+
+      if (hasName) {
+        document.getElementById('profile-name-label').textContent = playerProfile.name;
+        document.getElementById('profile-streak-val').textContent = playerProfile.streak;
+        document.getElementById('profile-best-val').textContent = playerProfile.bestSteps;
+      }
+
+      // Update current Parsha official status badge
+      const recKey = `${CURRENT_PARSHA_ID}_${playerProfile.mode}`;
+      const rec = playerProfile.records[recKey];
+      const statusEl = document.getElementById('start-official-status');
+      const startBtn = document.getElementById('btn-start-main');
+      const curParsha = getParshaById(CURRENT_PARSHA_ID);
+      document.getElementById('start-parsha-title').textContent = `פרשת ${curParsha.name}`;
+
+      if (rec) {
+        statusEl.textContent = `✓ רשמי: ${rec.steps}/700 צעדים`;
+        startBtn.innerHTML = `<span>שחק שוב (מצב אימון)</span><span>🔄</span>`;
+      } else {
+        statusEl.textContent = 'ניסיון רשמי פתוח';
+        startBtn.innerHTML = `<span>התחלת הטיפוס</span><span>◀</span>`;
+      }
+    }
+
+    function saveNickname() {
+      const inp = document.getElementById('nickname-input');
+      const val = inp.value.trim();
+      if (!val) {
+        inp.classList.add('animate-shake');
+        setTimeout(() => inp.classList.remove('animate-shake'), 350);
+        return;
+      }
+      SFX.click();
+      playerProfile.name = val;
+      saveProfile();
+      renderProfileUI();
+      showToast(`שלום ${val}! מוכנים לטיפוס`);
+    }
+
+    function openNicknameEdit() {
+      document.getElementById('profile-display-bar').classList.add('hidden');
+      document.getElementById('profile-input-box').classList.remove('hidden');
+      const inp = document.getElementById('nickname-input');
+      inp.value = playerProfile.name;
+      inp.focus();
+    }
+
+    /* =========================================================================
+       4. MODE SWITCHER (Main "הטיפוס השבועי" vs Kids "מצב ילדים")
+       ========================================================================= */
+    function setGameMode(mode) {
+      SFX.click();
+      playerProfile.mode = mode;
+      saveProfile();
+      applyModeUI();
+    }
+
+    function applyModeUI() {
+      const isKids = playerProfile.mode === 'kids';
+      document.body.classList.toggle('kids-mode', isKids);
+
+      const btnAdults = document.getElementById('mode-btn-adults');
+      const btnKids = document.getElementById('mode-btn-kids');
+      if (isKids) {
+        btnKids.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-sky-500 text-white shadow';
+        btnAdults.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        document.getElementById('start-subtitle').textContent = '🌟 מצב ילדים • הרפתקה צבעונית בהר סיני!';
+      } else {
+        btnAdults.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow';
+        btnKids.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
+        document.getElementById('start-subtitle').textContent = 'הטיפוס השבועי להר סיני';
+      }
+
+      document.getElementById('hud-mode-tag').classList.toggle('hidden', !isKids);
+      renderProfileUI();
+    }
+
+    /* =========================================================================
+       5. RETRO WEB AUDIO API SOUND ENGINE
+       ========================================================================= */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration, type = 'square', volume = 0.06, delay = 0) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      click: () => playTone(520, 0.045, 'triangle', 0.06),
+      step: (boost = 0, slow = false) =>
+        playTone(slow ? 190 + boost * 6 : 280 + boost * 14, slow ? 0.055 : 0.04, 'triangle', slow ? 0.038 : 0.045),
+      charge: () => {
+        [260, 310, 370, 440, 520, 620, 740].forEach((f, i) => playTone(f, 0.14, 'triangle', 0.045, i * 0.22));
+      },
+      chargePurple: () => {
+        [330, 392, 466, 523].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.04, i * 0.18));
+      },
+      chargeBlue: () => {
+        playTone(293.66, 0.14, 'sine', 0.035, 0);
+        playTone(349.23, 0.16, 'sine', 0.035, 0.15);
+      },
+      burst: () => {
+        playTone(587.33, 0.08, 'square', 0.065, 0);
+        playTone(880, 0.14, 'square', 0.07, 0.06);
+      },
+      stuck: () => {
+        playTone(260, 0.06, 'triangle', 0.045, 0.05);
+        playTone(290, 0.06, 'triangle', 0.045, 0.16);
+        playTone(240, 0.09, 'sawtooth', 0.05, 0.52);
+        playTone(175, 0.14, 'sawtooth', 0.05, 0.62);
+        playTone(135, 0.18, 'sawtooth', 0.045, 0.75);
+      },
+      wrong: () => {
+        playTone(210, 0.11, 'sawtooth', 0.055, 0);
+        playTone(155, 0.15, 'sawtooth', 0.055, 0.09);
+      },
+      correct: () => {
+        playTone(523.25, 0.08, 'square', 0.05, 0);
+        playTone(659.25, 0.1, 'square', 0.05, 0.08);
+      },
+      fanfare: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.18, 'square', 0.06, i * 0.11));
+      },
+      perfectSummit: () => {
+        const notes = [
+          { f: 523.25, d: 0.14, t: 0.00 },
+          { f: 659.25, d: 0.14, t: 0.10 },
+          { f: 783.99, d: 0.16, t: 0.20 },
+          { f: 1046.5, d: 0.28, t: 0.32 },
+          { f: 783.99, d: 0.14, t: 0.56 },
+          { f: 1046.5, d: 0.45, t: 0.70 },
+          { f: 1318.5, d: 0.55, t: 0.72 }
+        ];
+        notes.forEach(n => playTone(n.f, n.d, 'triangle', 0.075, n.t));
+        playTone(523.25, 0.6, 'sine', 0.05, 0.70);
+      },
+      modestSummit: () => {
+        [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.06, i * 0.14));
+      },
+      prayerChime: () => {
+        [329.63, 392.00, 493.88, 659.25].forEach((f, i) => playTone(f, 0.32, 'sine', 0.055, i * 0.18));
+      }
+    };
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('btn-mute').textContent = isMuted ? '🔇' : '🔊';
+    }
+
+    /* =========================================================================
+       6. 32-BIT MOUNT SINAI WORLD, KIDS DAYTIME THEME & 3 SUMMIT CELEBRATIONS
+       ========================================================================= */
+    const canvas = document.getElementById('sinai-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let VW = 240;
+    let VH = 420;
+    let lastWinW = 0;
+    let lastWinH = 0;
+
+    const WORLD_TOP = 140;
+    const WORLD_BOTTOM = 1120;
+    const WORLD_SPAN = WORLD_BOTTOM - WORLD_TOP;
+
+    function resizeCanvas() {
+      const winW = Math.max(window.innerWidth || document.documentElement.clientWidth || 390, 200);
+      const winH = Math.max(window.innerHeight || document.documentElement.clientHeight || 700, 300);
+      lastWinW = winW;
+      lastWinH = winH;
+
+      const targetW = winW < 520 ? 220 : 280;
+      const aspect = winH / winW;
+      const targetH = Math.max(260, Math.min(640, Math.round(targetW * aspect)));
+
+      VW = targetW;
+      VH = targetH;
+      canvas.width = VW;
+      canvas.height = VH;
+      ctx.imageSmoothingEnabled = false;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    const STARS = Array.from({ length: 65 }, (_, i) => ({
+      rx: ((i * 73) % 100) / 100,
+      ry: ((i * 41) % 100) / 100,
+      phase: i * 11,
+      size: i % 5 === 0 ? 2 : 1
+    }));
+
+    const KIDS_CLOUDS = [
+      { rx: 0.15, ry: 0.12, w: 34, speed: 0.08 },
+      { rx: 0.68, ry: 0.22, w: 42, speed: 0.06 },
+      { rx: 0.40, ry: 0.36, w: 28, speed: 0.10 }
+    ];
+
+    const scene = {
+      currentSteps: 0,
+      targetSteps: 0,
+      cameraY: 980,
+      camTeaseOffset: 0,
+      camShakeX: 0,
+      camShakeY: 0,
+      isClimbing: false,
+      isCharging: false,
+      chargeTimer: 0,
+      chargeDuration: 0,
+      pendingGain: 0,
+      climbMode: 'idle',       // 'idle' | 'sprint' | 'brisk' | 'slow' | 'stuck'
+      stuckTimer: 0,
+      stuckDuration: 96,
+      celebrationTier: 'none', // 'none' | 'perfect' (700) | 'draw' (650-699) | 'prayer' (600-649)
+      celebrationTick: 0,
+      tick: 0,
+      stepCount: 0,
+      particles: [],
+      popup: null,
+      lightningAlpha: 0
+    };
+
+    function getWorldPos(steps) {
+      const p = Math.max(0, Math.min(1, steps / 700));
+      const y = WORLD_BOTTOM - p * WORLD_SPAN;
+      const cx = VW / 2;
+      const amp = Math.max(12, (VW * 0.24) * (1 - p * 0.65));
+      const x = cx + Math.sin(p * Math.PI * 4.5) * amp;
+      return { x, y, p };
+    }
+
+    function getMountainHalfWidth(p) {
+      return Math.round(VW * (0.48 - p * 0.34));
+    }
+
+    function triggerClimbAnimation(fromSteps, toSteps, gained) {
+      scene.currentSteps = fromSteps;
+      scene.targetSteps = toSteps;
+      scene.stepCount = 0;
+      scene.pendingGain = gained;
+      scene.isCharging = false;
+      scene.isClimbing = false;
+      scene.chargeTimer = 0;
+      scene.chargeDuration = 0;
+      scene.stuckTimer = 0;
+      scene.camTeaseOffset = 0;
+      scene.camShakeX = 0;
+      scene.camShakeY = 0;
+
+      // Aligned strictly to uniform 25-step tiers (100 / 75 / 50 / 25 / 0)
+      if (gained >= 100) {
+        scene.climbMode = 'sprint';
+        scene.isCharging = true;
+        scene.chargeDuration = 108;
+        scene.chargeTimer = 108;
+        SFX.charge();
+      } else if (gained >= 75) {
+        scene.climbMode = 'brisk';
+        scene.isCharging = true;
+        scene.chargeDuration = 54;
+        scene.chargeTimer = 54;
+        SFX.chargePurple();
+      } else if (gained >= 25) {
+        scene.climbMode = 'slow';
+        scene.isCharging = true;
+        scene.chargeDuration = 30;
+        scene.chargeTimer = 30;
+        SFX.chargeBlue();
+      } else {
+        scene.climbMode = 'stuck';
+        scene.stuckDuration = 96;
+        scene.stuckTimer = 96;
+        SFX.stuck();
+      }
+    }
+
+    function activateFinalCelebration(finalSteps) {
+      scene.celebrationTick = 0;
+      const pos = getWorldPos(finalSteps);
+
+      if (finalSteps >= 700) {
+        scene.celebrationTier = 'perfect';
+        scene.lightningAlpha = 0.45;
+        SFX.perfectSummit();
+        spawnParticles(pos.x, pos.y - 28, 36, 'gold');
+        scene.popup = { text: '👑 700/700 • פסגת הר סיני!', x: VW / 2, y: pos.y - 54, life: 160, color: '#fef08a' };
+      } else if (finalSteps >= 650) {
+        scene.celebrationTier = 'draw';
+        scene.lightningAlpha = 0.24;
+        SFX.modestSummit();
+        spawnParticles(pos.x, pos.y - 22, 20, 'gold');
+        scene.popup = { text: '✨ קרבת הלוחות!', x: VW / 2, y: pos.y - 46, life: 140, color: '#fde047' };
+      } else if (finalSteps >= 600) {
+        scene.celebrationTier = 'prayer';
+        SFX.prayerChime();
+        spawnParticles(pos.x, pos.y - 22, 14, 'blue');
+        scene.popup = { text: '🙏 תפילה והודיה בהר', x: VW / 2, y: pos.y - 44, life: 140, color: '#bae6fd' };
+      } else {
+        scene.celebrationTier = 'none';
+        SFX.fanfare();
+      }
+    }
+
+    function spawnParticles(wx, wy, count = 6, style = 'gold') {
+      const palettes = {
+        gold:   ['#fde047', '#f4b41a', '#ffffff', '#fbbf24'],
+        purple: ['#c084fc', '#a855f7', '#e9d5ff', '#d8b4fe'],
+        blue:   ['#38bdf8', '#7dd3fc', '#bae6fd', '#0ea5e9'],
+        dust:   ['#e2c6a6', '#c8a27a', '#f0dec6', '#a88058'],
+        slip:   ['#cbd5e1', '#94a3b8', '#fca5a5', '#c8a27a']
+      };
+      const colors = palettes[style] || palettes.gold;
+      for (let i = 0; i < count; i++) {
+        scene.particles.push({
+          x: wx + (Math.random() * 16 - 8),
+          y: wy + (Math.random() * 6 - 3),
+          vx: (Math.random() - 0.5) * (style === 'dust' || style === 'slip' ? 1.5 : 1.2),
+          vy: (style === 'dust' || style === 'slip') ? (Math.random() * 0.6 + 0.15) : (-Math.random() * 1.5 - 0.35),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 24 + Math.floor(Math.random() * 20),
+          size: (style === 'dust' || style === 'slip') ? (Math.random() > 0.4 ? 3 : 2) : (Math.random() > 0.5 ? 2 : 1)
+        });
+      }
+    }
+
+    function lerpColor(hexA, hexB, t) {
+      const cA = parseInt(hexA.slice(1), 16);
+      const cB = parseInt(hexB.slice(1), 16);
+      const rA = (cA >> 16) & 255, gA = (cA >> 8) & 255, bA = cA & 255;
+      const rB = (cB >> 16) & 255, gB = (cB >> 8) & 255, bB = cB & 255;
+      return `rgb(${Math.round(rA + (rB - rA) * t)},${Math.round(gA + (gB - gA) * t)},${Math.round(bA + (bB - bA) * t)})`;
+    }
+
+    function updateScene() {
+      scene.tick++;
+      scene.camShakeX = 0;
+      scene.camShakeY = 0;
+
+      if (window.innerWidth !== lastWinW || window.innerHeight !== lastWinH) resizeCanvas();
+
+      if (scene.isCharging) {
+        scene.chargeTimer--;
+        const chargeProg = 1 - (scene.chargeTimer / Math.max(1, scene.chargeDuration));
+        const pos = getWorldPos(scene.currentSteps);
+
+        if (scene.climbMode === 'sprint' && scene.tick % (chargeProg > 0.55 ? 2 : 4) === 0) {
+          spawnParticles(pos.x, pos.y - 12, chargeProg > 0.7 ? 2 : 1, 'gold');
+        } else if (scene.climbMode === 'brisk' && scene.tick % 4 === 0) {
+          spawnParticles(pos.x, pos.y - 12, 1, 'purple');
+        } else if (scene.climbMode === 'slow' && scene.tick % 6 === 0) {
+          spawnParticles(pos.x, pos.y - 10, 1, 'blue');
+        }
+
+        if (scene.chargeTimer <= 0) {
+          scene.isCharging = false;
+          scene.isClimbing = true;
+          let popupColor = '#fde047';
+
+          if (scene.climbMode === 'sprint') {
+            SFX.burst();
+            scene.lightningAlpha = 0.25;
+            spawnParticles(pos.x, pos.y - 12, 22, 'gold');
+            spawnParticles(pos.x, pos.y + 1, 10, 'dust');
+          } else if (scene.climbMode === 'brisk') {
+            spawnParticles(pos.x, pos.y - 12, 12, 'purple');
+            spawnParticles(pos.x, pos.y + 1, 5, 'dust');
+            popupColor = '#d8b4fe';
+          } else if (scene.climbMode === 'slow') {
+            spawnParticles(pos.x, pos.y - 10, 6, 'blue');
+            popupColor = '#7dd3fc';
+          }
+
+          if (scene.pendingGain > 0) {
+            scene.popup = { text: `+${scene.pendingGain} צעדים!`, x: pos.x, y: pos.y - 40, life: 115, color: popupColor };
+          }
+        }
+      } else if (scene.isClimbing) {
+        const diff = scene.targetSteps - scene.currentSteps;
+        let speedFactor = 0.036, minStep = 0.48, maxStep = 1.05, sfxEvery = 9;
+
+        if (scene.climbMode === 'sprint') {
+          speedFactor = 0.058; minStep = 0.9; maxStep = 1.5; sfxEvery = 5;
+        } else if (scene.climbMode === 'brisk') {
+          speedFactor = 0.034; minStep = 0.45; maxStep = 0.95; sfxEvery = 9;
+        } else if (scene.climbMode === 'slow') {
+          speedFactor = 0.02; minStep = 0.2; maxStep = 0.45; sfxEvery = 15;
+        }
+
+        if (diff <= minStep) {
+          scene.currentSteps = scene.targetSteps;
+          scene.isClimbing = false;
+          const pos = getWorldPos(scene.currentSteps);
+          if (scene.climbMode === 'sprint') {
+            spawnParticles(pos.x, pos.y - 12, 20, 'gold');
+            spawnParticles(pos.x, pos.y + 1, 8, 'dust');
+          } else if (scene.climbMode === 'brisk') {
+            spawnParticles(pos.x, pos.y - 12, 8, 'purple');
+          }
+          scene.climbMode = 'idle';
+        } else {
+          const stepInc = Math.min(maxStep, Math.max(minStep, diff * speedFactor));
+          scene.currentSteps += stepInc;
+          scene.stepCount++;
+          const pos = getWorldPos(scene.currentSteps);
+          if (scene.climbMode === 'sprint') {
+            if (scene.stepCount % 2 === 0) spawnParticles(pos.x, pos.y + 1, 2, 'dust');
+            if (scene.stepCount % 5 === 0) spawnParticles(pos.x, pos.y - 14, 1, 'gold');
+          } else if (scene.climbMode === 'brisk') {
+            if (scene.stepCount % 5 === 0) spawnParticles(pos.x, pos.y + 1, 1, 'dust');
+            if (scene.stepCount % 7 === 0) spawnParticles(pos.x, pos.y - 12, 1, 'purple');
+          } else if (scene.climbMode === 'slow' && scene.stepCount % 10 === 0) {
+            spawnParticles(pos.x, pos.y + 1, 1, 'dust');
+          }
+          if (scene.stepCount % sfxEvery === 0) {
+            SFX.step(Math.floor(scene.currentSteps / 45), scene.climbMode === 'slow');
+          }
+        }
+        updateAltitudeMeter(scene.currentSteps);
+      } else if (scene.climbMode === 'stuck') {
+        scene.stuckTimer--;
+        const elapsed = scene.stuckDuration - scene.stuckTimer;
+        const pos = getWorldPos(scene.currentSteps);
+
+        if (elapsed < 38) {
+          const t = elapsed / 38;
+          scene.camTeaseOffset = -44 * Math.sin(t * Math.PI * 0.5);
+          if (elapsed % 5 === 0) spawnParticles(pos.x, pos.y + 1, 2, 'slip');
+        } else if (elapsed < 58) {
+          const t = (elapsed - 38) / 20;
+          scene.camTeaseOffset = -44 * (1 - t * t);
+          scene.camShakeX = (Math.random() - 0.5) * 5;
+          scene.camShakeY = (Math.random() - 0.5) * 4;
+          if (elapsed % 4 === 0) spawnParticles(pos.x, pos.y + 1, 2, 'slip');
+        } else {
+          scene.camTeaseOffset *= 0.8;
+        }
+        if (scene.stuckTimer <= 0) {
+          scene.camTeaseOffset = 0;
+          scene.climbMode = 'idle';
+        }
+      } else {
+        scene.camTeaseOffset *= 0.85;
+      }
+
+      // Ongoing Celebration Particles
+      if (scene.celebrationTier !== 'none') {
+        scene.celebrationTick++;
+        const pos = getWorldPos(scene.currentSteps);
+        if (scene.celebrationTier === 'perfect' && scene.tick % 4 === 0) {
+          spawnParticles(VW / 2 + (Math.random() - 0.5) * 90, pos.y - 6, 1, 'gold');
+        } else if (scene.celebrationTier === 'draw' && scene.tick % 8 === 0) {
+          spawnParticles(pos.x + (Math.random() - 0.5) * 32, pos.y - 18, 1, 'gold');
+        } else if (scene.celebrationTier === 'prayer' && scene.tick % 10 === 0) {
+          spawnParticles(pos.x + (Math.random() - 0.5) * 34, pos.y - 34, 1, 'blue');
+        }
+      }
+
+      const camTargetPos = getWorldPos(scene.currentSteps);
+      const desiredCamY = camTargetPos.y - VH * 0.28 + scene.camTeaseOffset;
+      if (Number.isFinite(desiredCamY)) {
+        const camLerp = scene.climbMode === 'stuck' ? 0.22 : 0.08;
+        scene.cameraY += (desiredCamY - scene.cameraY) * camLerp;
+      }
+
+      for (let i = scene.particles.length - 1; i >= 0; i--) {
+        const pt = scene.particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life--;
+        if (pt.life <= 0) scene.particles.splice(i, 1);
+      }
+
+      if (scene.popup) {
+        scene.popup.y -= 0.28;
+        scene.popup.life--;
+        if (scene.popup.life <= 0) scene.popup = null;
+      }
+
+      if (scene.currentSteps >= 480 && scene.currentSteps <= 660 && playerProfile.mode !== 'kids' && Math.random() < 0.012) {
+        scene.lightningAlpha = 0.26;
+      }
+      if (scene.lightningAlpha > 0) scene.lightningAlpha = Math.max(0, scene.lightningAlpha - 0.025);
+    }
+
+    function drawPixelTent(x, y, isKids) {
+      ctx.fillStyle = isKids ? '#f59e0b' : '#d6b48c';
+      ctx.fillRect(x - 7, y - 6, 14, 6);
+      ctx.fillStyle = isKids ? '#fbbf24' : '#e7cfa8';
+      ctx.fillRect(x - 5, y - 9, 10, 3);
+      ctx.fillStyle = isKids ? '#fef08a' : '#f5e6cc';
+      ctx.fillRect(x - 2, y - 11, 4, 2);
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(x - 2, y - 5, 4, 5);
+    }
+
+    function drawMiniElder(x, y, robeColor) {
+      ctx.fillStyle = robeColor;
+      ctx.fillRect(x - 2, y - 7, 5, 6);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(x - 1, y - 10, 3, 3);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(x - 1, y - 8, 3, 2);
+    }
+
+    function drawTabletsSprite(tx, ty) {
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(tx - 11, ty, 9, 15);
+      ctx.fillRect(tx + 2, ty, 9, 15);
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillRect(tx - 10, ty - 2, 7, 2);
+      ctx.fillRect(tx + 3, ty - 2, 7, 2);
+      ctx.fillStyle = '#f4b41a';
+      for (let r = 0; r < 5; r++) {
+        ctx.fillRect(tx - 9, ty + 2 + r * 2.5, 5, 1);
+        ctx.fillRect(tx + 4, ty + 2 + r * 2.5, 5, 1);
+      }
+    }
+
+    function drawScene() {
+      if (!Number.isFinite(VW) || !Number.isFinite(VH) || VW <= 0 || VH <= 0) return;
+
+      const isKids = playerProfile.mode === 'kids';
+      const shakeX = Math.round(scene.camShakeX || 0);
+      const shakeY = Math.round(scene.camShakeY || 0);
+      const camY = (Number.isFinite(scene.cameraY) ? Math.round(scene.cameraY) : 980) + shakeY;
+      const cx = Math.round(VW / 2) + shakeX;
+      const progress = Math.max(0, Math.min(1, scene.currentSteps / 700));
+
+      // --- 1. DYNAMIC SKY GRADIENT (Rich Night/Desert for Adults vs Bright Sunny Sky for Kids) ---
+      let skyTop, skyMid, skyBot;
+      if (isKids) {
+        if (progress < 0.5) {
+          const t = progress / 0.5;
+          skyTop = lerpColor('#0284c7', '#2563eb', t);
+          skyMid = lerpColor('#38bdf8', '#60a5fa', t);
+          skyBot = lerpColor('#fef08a', '#bae6fd', t);
+        } else {
+          const t = (progress - 0.5) / 0.5;
+          skyTop = lerpColor('#2563eb', '#4f46e5', t);
+          skyMid = lerpColor('#60a5fa', '#f59e0b', t);
+          skyBot = lerpColor('#bae6fd', '#fef08a', t);
+        }
+      } else {
+        if (progress < 0.35) {
+          const t = progress / 0.35;
+          skyTop = lerpColor('#1d2b53', '#121b42', t);
+          skyMid = lerpColor('#3f5587', '#1e3a6e', t);
+          skyBot = lerpColor('#d48455', '#52739e', t);
+        } else if (progress < 0.72) {
+          const t = (progress - 0.35) / 0.37;
+          skyTop = lerpColor('#121b42', '#0b1026', t);
+          skyMid = lerpColor('#1e3a6e', '#1e223d', t);
+          skyBot = lerpColor('#52739e', '#3b2d4a', t);
+        } else {
+          const t = (progress - 0.72) / 0.28;
+          skyTop = lerpColor('#0b1026', '#1c1538', t);
+          skyMid = lerpColor('#1e223d', '#4c3245', t);
+          skyBot = lerpColor('#3b2d4a', '#b87a28', t);
+        }
+      }
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, VH);
+      skyGrad.addColorStop(0, skyTop);
+      skyGrad.addColorStop(0.55, skyMid);
+      skyGrad.addColorStop(1, skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, VW, VH);
+
+      // --- 2. STARS (Adults) OR CHEERFUL SUN & FLUFFY CLOUDS (Kids) ---
+      if (isKids) {
+        // Cheerful pixel sun in upper right
+        const sunX = VW - 34;
+        const sunY = 44;
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+        ctx.fillRect(sunX - 15, sunY - 15, 30, 30);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(sunX - 10, sunY - 10, 20, 20);
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(sunX - 6, sunY - 6, 12, 12);
+
+        // Fluffy white clouds drifting
+        KIDS_CLOUDS.forEach(cl => {
+          const xPos = ((cl.rx * VW + scene.tick * cl.speed) % (VW + 60)) - 30;
+          const yPos = Math.round(cl.ry * VH);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.fillRect(Math.round(xPos), yPos, cl.w, 8);
+          ctx.fillRect(Math.round(xPos) + 5, yPos - 5, cl.w - 10, 5);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.9)';
+          ctx.fillRect(Math.round(xPos) + 2, yPos + 6, cl.w - 4, 3);
+        });
+      } else {
+        STARS.forEach(st => {
+          const twinkle = (Math.sin((scene.tick + st.phase) * 0.08) + 1) * 0.5;
+          const alpha = (0.25 + twinkle * 0.65) * (0.45 + progress * 0.55);
+          ctx.fillStyle = `rgba(254, 249, 195, ${alpha.toFixed(2)})`;
+          ctx.fillRect(Math.round(st.rx * VW), Math.round(st.ry * VH * 0.72), st.size, st.size);
+        });
+      }
+
+      // --- 3. DISTANT PARALLAX DESERT DUNES ---
+      const farBaseY = Math.round(WORLD_BOTTOM + 40 - camY * 0.35);
+      if (farBaseY < VH + 180) {
+        ctx.fillStyle = isKids ? '#d97706' : '#5c3c36';
+        for (let x = 0; x < VW; x += 4) {
+          const ridge = Math.sin(x * 0.035) * 26 + Math.cos(x * 0.08) * 10;
+          ctx.fillRect(x, Math.round(farBaseY - 70 - ridge), 4, 220);
+        }
+        ctx.fillStyle = isKids ? '#f59e0b' : '#7a4d3b';
+        for (let x = 0; x < VW; x += 4) {
+          const ridge = Math.cos(x * 0.045 + 1.2) * 18 + Math.sin(x * 0.09) * 8;
+          ctx.fillRect(x, Math.round(farBaseY - 35 - ridge), 4, 220);
+        }
+      }
+
+      // --- 3.5. PERFECT SUMMIT (700) HALO & RAYS BEHIND THE MOUNTAIN ---
+      if (scene.celebrationTier === 'perfect') {
+        const sProg = Math.min(1, scene.celebrationTick / 85);
+        const topScreenY = Math.round(WORLD_TOP - camY);
+        const haloCX = cx;
+        const haloCY = topScreenY - Math.round(4 + sProg * 14);
+        const pulse = Math.sin(scene.tick * 0.06) * 3;
+
+        ctx.save();
+        ctx.translate(haloCX, haloCY);
+        for (let r = 0; r < 12; r++) {
+          const angle = (r / 12) * Math.PI * 2 + scene.tick * 0.006;
+          ctx.save();
+          ctx.rotate(angle);
+          ctx.fillStyle = `rgba(253, 224, 71, ${(0.12 * sProg).toFixed(2)})`;
+          ctx.fillRect(-3, -Math.round((56 + pulse) * sProg) - 18, 6, Math.round((56 + pulse) * sProg) + 18);
+          ctx.fillStyle = `rgba(254, 249, 195, ${(0.15 * sProg).toFixed(2)})`;
+          ctx.fillRect(-1, -Math.round((44 + pulse) * sProg) - 12, 2, Math.round((44 + pulse) * sProg) + 12);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        [
+          { rad: Math.round((68 + pulse) * sProg), col: `rgba(244, 180, 26, ${(0.14 * sProg).toFixed(2)})` },
+          { rad: Math.round((48 + pulse * 0.7) * sProg), col: `rgba(253, 224, 71, ${(0.22 * sProg).toFixed(2)})` },
+          { rad: Math.round((30 + pulse * 0.4) * sProg), col: `rgba(254, 249, 195, ${(0.34 * sProg).toFixed(2)})` }
+        ].forEach(rg => {
+          if (rg.rad <= 2) return;
+          ctx.fillStyle = rg.col;
+          for (let dy = -rg.rad; dy <= rg.rad; dy += 2) {
+            const dx = Math.round(Math.sqrt(Math.max(0, rg.rad * rg.rad - dy * dy)));
+            ctx.fillRect(haloCX - dx, haloCY + dy, dx * 2, 2);
+          }
+        });
+      }
+
+      // --- 4. WIDE, STEPPED 32-BIT MOUNT SINAI ROCK BODY ---
+      const sliceH = 6;
+      for (let wy = WORLD_TOP - 10; wy <= WORLD_BOTTOM + 90; wy += sliceH) {
+        const sy = Math.round(wy - camY);
+        if (sy + sliceH < -20 || sy > VH + 20) continue;
+
+        const p = Math.max(0, Math.min(1, (WORLD_BOTTOM - wy) / WORLD_SPAN));
+        const halfW = getMountainHalfWidth(p);
+        const jagL = Math.round(Math.sin(wy * 0.07) * 5 + Math.cos(wy * 0.17) * 2);
+        const jagR = Math.round(Math.cos(wy * 0.065) * 5 + Math.sin(wy * 0.15) * 2);
+        const leftX = cx - halfW + jagL;
+        const rightX = cx + halfW + jagR;
+        const totalW = Math.max(24, rightX - leftX);
+
+        let rockMain, rockLight, rockDark;
+        if (isKids) {
+          rockMain = p < 0.7 ? '#b47449' : '#c78c56';
+          rockLight = p < 0.7 ? '#d99a66' : '#eab676';
+          rockDark = '#875132';
+        } else {
+          rockMain = p < 0.65 ? '#6d4c3d' : (p < 0.88 ? '#4c3f54' : '#634f46');
+          rockLight = p < 0.65 ? '#8c624d' : (p < 0.88 ? '#64526e' : '#8a6f52');
+          rockDark = p < 0.65 ? '#4a3127' : '#2e2538';
+        }
+
+        ctx.fillStyle = rockMain;
+        ctx.fillRect(leftX, sy, totalW, sliceH + 1);
+        ctx.fillStyle = rockLight;
+        ctx.fillRect(cx + Math.round(totalW * 0.12), sy, Math.round(totalW * 0.36), sliceH + 1);
+        ctx.fillStyle = rockDark;
+        ctx.fillRect(leftX, sy, Math.round(totalW * 0.24), sliceH + 1);
+
+        if (Math.floor(wy / sliceH) % 4 === 0) {
+          ctx.fillStyle = 'rgba(0,0,0,0.18)';
+          ctx.fillRect(leftX + 4, sy, totalW - 8, 2);
+        }
+      }
+
+      // --- 5. DESERT FLOOR AT BASE ---
+      const floorY = Math.round(WORLD_BOTTOM + 6 - camY);
+      if (floorY < VH + 40) {
+        ctx.fillStyle = isKids ? '#eab308' : '#c48d5a';
+        ctx.fillRect(0, floorY, VW, VH - floorY + 140);
+        ctx.fillStyle = isKids ? '#fde047' : '#d9a46c';
+        ctx.fillRect(0, floorY, VW, 8);
+      }
+
+      // --- 6. CARVED STONE STAIRWAY PATH ---
+      for (let s = 0; s <= 700; s += 8) {
+        const pt = getWorldPos(s);
+        const sy = Math.round(pt.y - camY);
+        if (sy < -16 || sy > VH + 16) continue;
+        const px = Math.round(pt.x) + shakeX;
+        const reached = s <= scene.currentSteps;
+
+        ctx.fillStyle = reached ? '#b47c44' : '#573d31';
+        ctx.fillRect(px - 11, sy, 22, 4);
+        ctx.fillStyle = reached ? '#f4b41a' : '#85604d';
+        ctx.fillRect(px - 10, sy, 20, 2);
+      }
+
+      // --- 7. STATION 1: ISRAELITE CAMP ---
+      const st1Pos = getWorldPos(20);
+      const st1Y = Math.round(st1Pos.y - camY);
+      if (st1Y > -40 && st1Y < VH + 60) {
+        drawPixelTent(cx - 64, st1Y + 8, isKids);
+        drawPixelTent(cx + 62, st1Y + 10, isKids);
+        drawPixelTent(cx - 42, st1Y + 16, isKids);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(cx + 28, st1Y - 2, 16, 10);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(cx + 27, st1Y - 4, 18, 3);
+        ctx.fillStyle = '#e2e8f0';
+        for (let i = 0; i < 6; i++) ctx.fillRect(cx - 26 + i * 4, st1Y + 4, 2, 5);
+      }
+
+      // --- 8. STATION 2: AARON & ELDERS ON SAPPHIRE PAVEMENT ---
+      const st2Pos = getWorldPos(215);
+      const st2Y = Math.round(st2Pos.y - camY);
+      if (st2Y > -40 && st2Y < VH + 40) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+        ctx.fillRect(cx - 56, st2Y - 5, 112, 12);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(cx - 50, st2Y - 2, 100, 6);
+        ctx.fillStyle = '#bae6fd';
+        for (let i = -44; i <= 40; i += 14) ctx.fillRect(cx + i, st2Y - 1, 8, 2);
+        drawMiniElder(cx - 38, st2Y - 2, '#f8fafc');
+        drawMiniElder(cx - 28, st2Y - 2, '#93c5fd');
+        drawMiniElder(cx + 32, st2Y - 2, '#f8fafc');
+        drawMiniElder(cx + 42, st2Y - 2, '#c4b5fd');
+      }
+
+      // --- 9. STATION 3: JOSHUA ---
+      const st3Pos = getWorldPos(405);
+      const st3Y = Math.round(st3Pos.y - camY);
+      if (st3Y > -40 && st3Y < VH + 40) {
+        ctx.fillStyle = '#785644';
+        ctx.fillRect(cx + 24, st3Y - 1, 26, 5);
+        drawMiniElder(cx + 36, st3Y - 1, '#34d399');
+        ctx.fillStyle = '#a16207';
+        ctx.fillRect(cx + 40, st3Y - 11, 1, 10);
+      }
+
+      // --- 10. STATION 4: CLOUDS & FIRE ---
+      const st4Pos = getWorldPos(555);
+      const st4Y = Math.round(st4Pos.y - camY);
+      if (st4Y > -90 && st4Y < VH + 90) {
+        const drift = Math.round(Math.sin(scene.tick * 0.02) * 8);
+        ctx.fillStyle = isKids ? 'rgba(255,255,255,0.75)' : 'rgba(30, 41, 75, 0.72)';
+        ctx.fillRect(cx - 88 + drift, st4Y - 24, 62, 16);
+        ctx.fillRect(cx + 26 - drift, st4Y - 14, 64, 16);
+        const flick = scene.tick % 10 < 5 ? 0 : -2;
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(cx - 32, st4Y - 8 + flick, 6, 8);
+        ctx.fillRect(cx + 24, st4Y - 10 - flick, 6, 10);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(cx - 30, st4Y - 5 + flick, 2, 5);
+        ctx.fillRect(cx + 26, st4Y - 7 - flick, 2, 6);
+      }
+
+      // --- 11. STATION 5: SUMMIT PLATEAU & FLOATING TABLETS ---
+      const topPos = getWorldPos(700);
+      const topY = Math.round(topPos.y - camY);
+      if (topY > -80 && topY < VH + 80) {
+        const glowPulse = Math.sin(scene.tick * 0.08) * 3;
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.16)';
+        ctx.fillRect(cx - 34 - Math.round(glowPulse), topY - 54, 68 + Math.round(glowPulse * 2), 56);
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(cx - 28, topY - 2, 56, 6);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(cx - 24, topY - 3, 48, 2);
+
+        if (scene.celebrationTier !== 'perfect' && scene.celebrationTier !== 'draw') {
+          const tabY = topY - 28 + Math.round(Math.sin(scene.tick * 0.06) * 1.5);
+          drawTabletsSprite(cx, tabY);
+        }
+      }
+
+      // --- 12. DETAILED 32-BIT MOSES SPRITE + 3 DIGNIFIED CELEBRATIONS ---
+      const mPos = getWorldPos(scene.currentSteps);
+      let mx = Math.round(mPos.x) + shakeX;
+      let bob = scene.tick % 44 < 22 ? 0 : -1;
+      let legL = 0, legR = 0, armSwing = 0;
+
+      if (scene.isCharging) {
+        const chargeProg = 1 - (scene.chargeTimer / Math.max(1, scene.chargeDuration));
+        bob = (scene.climbMode === 'sprint' && chargeProg > 0.5 && scene.tick % 4 < 2) ? -1 : 0;
+      } else if (scene.isClimbing) {
+        if (scene.climbMode === 'sprint') {
+          const phase = scene.tick % 8;
+          bob = (phase === 0 || phase === 1 || phase === 4 || phase === 5) ? -2 : 0;
+          legL = phase < 4 ? -2 : 1; legR = phase < 4 ? 1 : -2; armSwing = phase < 4 ? -1 : 1;
+        } else if (scene.climbMode === 'brisk') {
+          const phase = scene.tick % 12;
+          bob = phase < 6 ? -1 : 0;
+          legL = phase < 6 ? -1 : 1; legR = phase < 6 ? 1 : -1; armSwing = phase < 6 ? -1 : 0;
+        } else if (scene.climbMode === 'slow') {
+          const phase = scene.tick % 24;
+          bob = phase < 12 ? 0 : 1;
+          legL = phase < 12 ? -1 : 0; legR = phase < 12 ? 0 : -1;
+        }
+      } else if (scene.climbMode === 'stuck') {
+        const elapsed = scene.stuckDuration - scene.stuckTimer;
+        if (elapsed < 56) {
+          const phase = scene.tick % 6;
+          legL = phase < 3 ? -2 : 1; legR = phase < 3 ? 1 : -2; armSwing = phase < 3 ? -1 : 1;
+          bob = phase < 3 ? -1 : 1;
+          mx += (elapsed % 8 < 4 ? 1 : -1);
+        }
+      }
+
+      const groundY = Math.round(mPos.y - camY);
+      const my = groundY + bob;
+
+      // Tier 3 Celebration (600–649): Soft Heavenly Light Beams descending in Prayer
+      if (scene.celebrationTier === 'prayer') {
+        const pFade = Math.min(1, scene.celebrationTick / 50);
+        ctx.fillStyle = `rgba(186, 230, 253, ${(0.16 * pFade).toFixed(2)})`;
+        ctx.fillRect(mx - 14, my - 95, 28, 97);
+        ctx.fillStyle = `rgba(254, 249, 195, ${(0.14 * pFade).toFixed(2)})`;
+        ctx.fillRect(mx - 7, my - 95, 14, 97);
+      }
+
+      // Charging Auras
+      if (scene.isCharging) {
+        const p = 1 - (scene.chargeTimer / Math.max(1, scene.chargeDuration));
+        const pulse = Math.sin(scene.tick * 0.35) * 2;
+        if (scene.climbMode === 'sprint') {
+          const auraW = Math.round(18 + p * 18 + pulse), auraH = Math.round(32 + p * 18);
+          ctx.fillStyle = `rgba(244, 180, 26, ${(0.14 + p * 0.34).toFixed(2)})`;
+          ctx.fillRect(mx - Math.round(auraW / 2), my - auraH + 2, auraW, auraH);
+          if (p > 0.42) {
+            const beamW = Math.round(6 + (p - 0.42) * 14);
+            ctx.fillStyle = `rgba(253, 224, 71, ${((p - 0.42) * 0.38).toFixed(2)})`;
+            ctx.fillRect(mx - Math.round(beamW / 2), my - 72, beamW, 74);
+          }
+        } else if (scene.climbMode === 'brisk') {
+          const auraW = Math.round(16 + p * 12), auraH = Math.round(30 + p * 10);
+          ctx.fillStyle = `rgba(168, 85, 247, ${(0.16 + p * 0.28).toFixed(2)})`;
+          ctx.fillRect(mx - Math.round(auraW / 2), my - auraH + 2, auraW, auraH);
+        } else if (scene.climbMode === 'slow') {
+          ctx.fillStyle = `rgba(56, 189, 248, ${(0.14 + p * 0.22).toFixed(2)})`;
+          ctx.fillRect(mx - 10, my - 28, 20, 30);
+        }
+      }
+
+      // Active Climbing / Celebration Auras
+      if (scene.isClimbing && scene.climbMode === 'sprint') {
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.28)';
+        ctx.fillRect(mx - 12, my - 34, 24, 36);
+      } else if (scene.isClimbing && scene.climbMode === 'brisk') {
+        ctx.fillStyle = 'rgba(192, 132, 252, 0.22)';
+        ctx.fillRect(mx - 11, my - 32, 22, 34);
+      } else if (scene.celebrationTier === 'perfect') {
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.26)';
+        ctx.fillRect(mx - 16, my - 50, 32, 52);
+      } else if (scene.celebrationTier === 'draw') {
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.18)';
+        ctx.fillRect(mx - 16, my - 38, 32, 40);
+      }
+
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.fillRect(mx - 8, groundY, 16, 3);
+
+      // Sandals & Feet
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(mx - 5, my - 3 + legL, 4, 3);
+      ctx.fillRect(mx + 1, my - 3 + legR, 4, 3);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(mx - 4, my - 4 + legL, 3, 2);
+      ctx.fillRect(mx + 1, my - 4 + legR, 3, 2);
+
+      // Blue Robe & Golden Sash
+      ctx.fillStyle = isKids ? '#2563eb' : '#1e3a8a';
+      ctx.fillRect(mx - 6, my - 19, 12, 16);
+      ctx.fillStyle = isKids ? '#3b82f6' : '#2563eb';
+      ctx.fillRect(mx - 4, my - 19, 8, 15);
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillRect(mx - 2, my - 18, 4, 13);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(mx - 2, my - 19, 4, 3);
+      ctx.fillStyle = '#f4b41a';
+      ctx.fillRect(mx - 6, my - 12, 12, 2);
+
+      // Arms according to Celebration Tier
+      const staffLift = (scene.isCharging && scene.climbMode === 'sprint') ? -3 : 0;
+      if (scene.celebrationTier === 'perfect') {
+        // 700: Both arms raised high lifting the Tablets
+        const liftBob = Math.round(Math.sin(scene.tick * 0.08) * 1);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(mx - 9, my - 26 + liftBob, 3, 9);
+        ctx.fillRect(mx + 6, my - 26 + liftBob, 3, 9);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx - 9, my - 30 + liftBob, 3, 4);
+        ctx.fillRect(mx + 6, my - 30 + liftBob, 3, 4);
+      } else if (scene.celebrationTier === 'draw') {
+        // 650–699: Right hand leans on staff; left hand extends gently to draw the Tablets closer
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(mx - 10, my - 21, 4, 4);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx - 13, my - 22, 3, 3);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(mx + 6, my - 18, 3, 5);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx + 7, my - 14, 3, 3);
+      } else if (scene.celebrationTier === 'prayer') {
+        // 600–649: Dignified Prayer Pose — hands raised modestly forward/upward in blessing
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(mx - 9, my - 22, 3, 6);
+        ctx.fillRect(mx + 6, my - 22, 3, 6);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx - 9, my - 24, 3, 3);
+        ctx.fillRect(mx + 6, my - 24, 3, 3);
+      } else {
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(mx - 9, my - 18 + armSwing, 3, 6);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx - 9, my - 12 + armSwing, 3, 2);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(mx + 6, my - 18 + staffLift, 3, 5);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx + 7, my - 14 + staffLift, 3, 3);
+      }
+
+      // Head, Eyes, Brows & Flowing Beard
+      const headY = scene.climbMode === 'stuck' ? my - 28 : my - 29;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(mx - 5, headY - 2, 10, 4);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(mx - 6, headY + 1, 2, 5);
+      ctx.fillRect(mx + 4, headY + 1, 2, 5);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(mx - 4, headY + 1, 8, 7);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(mx - 3, headY + 2, 2, 1);
+      ctx.fillRect(mx + 1, headY + 2, 2, 1);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(mx - 3, headY + 3, 2, 2);
+      ctx.fillRect(mx + 1, headY + 3, 2, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(mx - 3, headY + 3, 1, 1);
+      ctx.fillRect(mx + 1, headY + 3, 1, 1);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(mx - 4, headY + 7, 8, 3);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(mx - 3, headY + 10, 6, 3);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(mx - 2, headY + 13, 4, 2);
+
+      // Wooden Staff
+      const staffPlanted = scene.celebrationTier === 'perfect' || scene.celebrationTier === 'prayer';
+      const sx = staffPlanted ? mx + 13 : mx + 9;
+      const sLiftDraw = staffPlanted ? 0 : staffLift;
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(sx, my - 30 + sLiftDraw, 2, 30);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(sx, my - 29 + sLiftDraw, 1, 28);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(sx - 1, my - 32 + sLiftDraw, 4, 3);
+      ctx.fillStyle = '#f4b41a';
+      ctx.fillRect(sx - 1, my - 33 + sLiftDraw, 3, 2);
+
+      // Celebration Tablets Rendering
+      if (scene.celebrationTier === 'perfect') {
+        const liftBob = Math.round(Math.sin(scene.tick * 0.08) * 1);
+        const tY = my - 46 + liftBob;
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.36)';
+        ctx.fillRect(mx - 14, tY - 4, 28, 22);
+        drawTabletsSprite(mx, tY);
+        ctx.fillStyle = '#fdba74';
+        ctx.fillRect(mx - 10, tY + 13, 3, 3);
+        ctx.fillRect(mx + 7, tY + 13, 3, 3);
+      } else if (scene.celebrationTier === 'draw') {
+        // 650–699: Glowing Tablets glide gently closer to Moses' outstretched hand
+        const glide = Math.min(1, scene.celebrationTick / 75);
+        const tX = Math.round(mx - 34 + glide * 16);
+        const tY = Math.round(my - 36 + Math.sin(scene.tick * 0.08) * 1.5);
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.25)';
+        ctx.fillRect(tX - 13, tY - 3, 26, 20);
+        drawTabletsSprite(tX, tY);
+      }
+
+      // Sweat Drops (Tier 3 Slow Climb)
+      if (scene.isClimbing && scene.climbMode === 'slow') {
+        const drop1Y = headY + 1 + ((scene.tick % 20) * 0.3);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(mx - 8, Math.round(drop1Y), 2, 3);
+      }
+
+      // Frustration "!" (Tier 4 Stuck)
+      if (scene.climbMode === 'stuck' && scene.stuckTimer > 12) {
+        const iconY = headY - 14 + (scene.tick % 10 < 5 ? -1 : 0);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.fillRect(mx - 4, iconY - 1, 8, 11);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillRect(mx - 1, iconY + 1, 2, 5);
+        ctx.fillRect(mx - 1, iconY + 7, 2, 2);
+      }
+
+      // Particles & Floating Popup
+      scene.particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(Math.round(p.x) + shakeX, Math.round(p.y - camY), p.size, p.size);
+      });
+
+      if (scene.popup) {
+        const py = Math.round(scene.popup.y - camY);
+        ctx.font = '800 13px Heebo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#000000';
+        ctx.fillText(scene.popup.text, scene.popup.x + shakeX + 1, py + 1);
+        ctx.fillStyle = scene.popup.color || '#fde047';
+        ctx.fillText(scene.popup.text, scene.popup.x + shakeX, py);
+      }
+
+      if (scene.lightningAlpha > 0) {
+        ctx.fillStyle = `rgba(254, 249, 195, ${scene.lightningAlpha.toFixed(2)})`;
+        ctx.fillRect(0, 0, VW, VH);
+      }
+    }
+
+    function animateLoop() {
+      updateScene();
+      drawScene();
+      requestAnimationFrame(animateLoop);
+    }
+
+    /* =========================================================================
+       7. TORAH SCROLL ARCHIVE LOGIC
+       ========================================================================= */
+    function openArchive() {
+      SFX.click();
+      stopTimer();
+      renderArchive();
+      showScreen('screen-archive');
+    }
+
+    function scrollTorah(delta) {
+      const track = document.getElementById('torah-track');
+      if (track) track.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function renderArchive() {
+      const track = document.getElementById('torah-track');
+      track.innerHTML = '';
+
+      PARSHIOT_DB.forEach(p => {
+        const rec = playerProfile.records[`${p.id}_${playerProfile.mode}`];
+        const col = document.createElement('div');
+        col.className = 'torah-column';
+        col.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                p.isCurrent ? 'bg-amber-600 text-white' : 'bg-amber-900/15 text-amber-950'
+              }">${p.isCurrent ? 'פרשת השבוע' : 'ארכיון'}</span>
+              <span class="text-[11px] font-extrabold ${rec ? 'text-emerald-800' : 'text-amber-900/70'}">
+                ${rec ? `✓ ${rec.steps}/700` : 'טרם טיפסת'}
+              </span>
+            </div>
+            <h3 class="font-verse text-2xl font-bold text-amber-950 leading-tight">פרשת ${p.name}</h3>
+            <p class="text-[11px] font-bold text-amber-900/80 mt-0.5">${p.hebrewDate}</p>
+          </div>
+          <button type="button" onclick="startParsha('${p.id}')"
+            class="w-full py-2 rounded-lg font-extrabold text-xs cursor-pointer transition ${
+              rec
+                ? 'bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 border border-amber-800/30'
+                : 'bg-amber-600 hover:bg-amber-500 text-white shadow'
+            }">
+            ${rec ? '🔄 שחק שוב (אימון)' : '🏔️ התחל טיפוס'}
+          </button>
+        `;
+        track.appendChild(col);
+      });
+    }
+
+    /* =========================================================================
+       8. CORE GAME ENGINE (Uniform 25-Step Scoring & All 6 Question Types)
+       ========================================================================= */
+    const state = {
+      activeParshaId: CURRENT_PARSHA_ID,
+      questions: [],
+      isPractice: false,
+      currentIndex: 0,
+      totalSteps: 0,
+      results: [],
+      timerInterval: null,
+      timeLeft: 30,
+      mcqWrongAttempts: 0,
+      mcqLocked: false,
+      orderShuffled: [],
+      orderSelected: [],
+      tfAnswers: [],
+      matchLeftShuffled: [],
+      matchSelectedRight: null,
+      matchSolvedRights: [],
+      matchMistakes: 0
+    };
+
+    const STATIONS = [
+      { min: 0,   label: '⛺ מחנה ישראל',  id: 'alt-st-0' },
+      { min: 150, label: '💎 אהרן והזקנים', id: 'alt-st-1' },
+      { min: 325, label: '⛰️ יהושע',       id: 'alt-st-2' },
+      { min: 500, label: '🔥 הענן והאש',   id: 'alt-st-3' },
+      { min: 600, label: '✨ פסגת הר סיני', id: 'alt-st-4' }
+    ];
+
+    function getStationForSteps(steps) {
+      let current = STATIONS[0];
+      for (const st of STATIONS) {
+        if (steps >= st.min) current = st;
+      }
+      return current;
+    }
+
+    function updateAltitudeMeter(stepsVal) {
+      const clamped = Math.max(0, Math.min(700, Math.round(stepsVal)));
+      const pct = (clamped / 700) * 100;
+      document.getElementById('alt-steps-text').textContent = clamped;
+      document.getElementById('alt-fill').style.height = `${pct}%`;
+      document.getElementById('alt-dot').style.bottom = `${pct}%`;
+
+      const activeSt = getStationForSteps(clamped);
+      STATIONS.forEach(st => {
+        const el = document.getElementById(st.id);
+        if (!el) return;
+        el.classList.toggle('text-amber-400', st.id === activeSt.id);
+        el.classList.toggle('text-slate-400', st.id !== activeSt.id);
+      });
+    }
+
+    function updateHUD() {
+      const qNum = Math.min(state.currentIndex + 1, state.questions.length || 7);
+      document.getElementById('hud-q-badge').textContent = `${qNum}/${state.questions.length || 7}`;
+      document.getElementById('hud-steps-val').textContent = state.totalSteps;
+    }
+
+    function showScreen(screenId) {
+      ['screen-start', 'screen-archive', 'screen-question', 'screen-learn', 'screen-summary'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== screenId);
+      });
+
+      const isStart = screenId === 'screen-start';
+      const isArchive = screenId === 'screen-archive';
+      document.getElementById('top-hud').classList.toggle('hidden', isStart);
+      document.getElementById('altitude-meter').classList.toggle('hidden', isStart || isArchive);
+      document.getElementById('hud-timer-row').classList.toggle('hidden', screenId !== 'screen-question');
+      document.getElementById('hud-q-badge').classList.toggle('hidden', isArchive);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnHome() {
+      SFX.click();
+      stopTimer();
+      renderProfileUI();
+      showScreen('screen-start');
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timeLeft = 30;
+      renderTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft = Math.max(0, +(state.timeLeft - 0.1).toFixed(1));
+        renderTimerUI();
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 100);
+    }
+
+    function renderTimerUI() {
+      const pct = (state.timeLeft / 30) * 100;
+      const bar = document.getElementById('hud-timer-bar');
+      const txt = document.getElementById('hud-timer-text');
+      bar.style.width = `${pct}%`;
+      txt.textContent = `${Math.ceil(state.timeLeft)}s`;
+
+      bar.classList.remove('bg-emerald-400', 'bg-amber-400', 'bg-rose-500');
+      txt.classList.remove('text-emerald-300', 'text-amber-300', 'text-rose-400');
+
+      if (state.timeLeft > 12) {
+        bar.classList.add('bg-emerald-400');
+        txt.classList.add('text-emerald-300');
+      } else if (state.timeLeft > 5) {
+        bar.classList.add('bg-amber-400');
+        txt.classList.add('text-amber-300');
+      } else {
+        bar.classList.add('bg-rose-500');
+        txt.classList.add('text-rose-400');
+      }
+    }
+
+    function startParsha(parshaId) {
+      initAudio();
+      SFX.click();
+      stopTimer();
+
+      const parsha = getParshaById(parshaId);
+      state.activeParshaId = parsha.id;
+      state.questions = parsha.tracks[playerProfile.mode] || parsha.tracks.adults;
+      state.isPractice = Boolean(playerProfile.records[`${parsha.id}_${playerProfile.mode}`]);
+      state.currentIndex = 0;
+      state.totalSteps = 0;
+      state.results = [];
+
+      scene.currentSteps = 0;
+      scene.targetSteps = 0;
+      scene.camTeaseOffset = 0;
+      scene.isClimbing = false;
+      scene.isCharging = false;
+      scene.chargeTimer = 0;
+      scene.stuckTimer = 0;
+      scene.celebrationTier = 'none';
+      scene.celebrationTick = 0;
+      scene.climbMode = 'idle';
+      scene.particles = [];
+      scene.popup = null;
+
+      updateHUD();
+      updateAltitudeMeter(0);
+      loadQuestion(0);
+    }
+
+    function loadQuestion(index) {
+      const q = state.questions[index];
+      state.mcqWrongAttempts = 0;
+      state.mcqLocked = false;
+      state.orderSelected = [];
+      state.tfAnswers = [];
+      state.matchSelectedRight = null;
+      state.matchSolvedRights = [];
+      state.matchMistakes = 0;
+
+      updateHUD();
+
+      const badge = document.getElementById('q-type-badge');
+      const hint = document.getElementById('q-steps-hint');
+      const qText = document.getElementById('q-text');
+      const box = document.getElementById('q-interaction');
+
+      qText.textContent = q.question;
+      box.innerHTML = '';
+
+      if (q.type === 'mcq' || q.type === 'fill') {
+        const isFill = q.type === 'fill';
+        badge.textContent = isFill ? 'השלם את הפסוק' : 'אמריקאית • ניקוד מדורג';
+        badge.className = 'border border-sky-400/50 bg-sky-500/15 text-sky-400 text-xs font-bold px-2.5 py-0.5 rounded-full';
+        hint.textContent = 'ניסיון 1: 100 צעדים';
+
+        if (isFill) {
+          const vBox = document.createElement('div');
+          vBox.className = 'verse-box p-3 text-center font-verse text-xl font-bold text-amber-100 kids-dark-text mb-1';
+          vBox.textContent = `״${q.verseTemplate}״`;
+          box.appendChild(vBox);
+        }
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `mcq-opt-${i}`;
+          btn.className = 'btn-option w-full p-3.5 text-right font-bold text-sm sm:text-base flex items-center justify-between gap-2';
+          btn.innerHTML = `<span>${opt}</span><span class="text-xs opacity-60 font-normal">${['א׳', 'ב׳', 'ג׳', 'ד׳'][i]}</span>`;
+          btn.onclick = () => handleMcqChoice(i, btn);
+          box.appendChild(btn);
+        });
+      } else if (q.type === 'numeric') {
+        badge.textContent = 'הערכה מספרית';
+        badge.className = 'border border-amber-400/50 bg-amber-500/15 text-amber-400 text-xs font-bold px-2.5 py-0.5 rounded-full';
+        hint.textContent = `בול: 100 | ±${q.closeRange}: 75 | ±${q.midRange}: 50`;
+
+        box.innerHTML = `
+          <div class="flex flex-col gap-2.5">
+            <input id="num-input" type="number" inputmode="numeric" placeholder="הקלידו מספר..."
+              class="w-full bg-slate-950/85 kids-surface border-2 border-slate-600/80 focus:border-amber-400 outline-none rounded-xl py-3.5 px-4 text-center text-2xl font-extrabold text-amber-400 tabular-nums" />
+            <button type="button" onclick="submitNumeric()" class="btn-primary w-full py-3.5 text-base font-extrabold">
+              שליחת תשובה ◀
+            </button>
+          </div>
+        `;
+        setTimeout(() => {
+          const inp = document.getElementById('num-input');
+          if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') submitNumeric(); });
+        }, 40);
+      } else if (q.type === 'order') {
+        badge.textContent = 'סידור לפי סדר לחיצה';
+        badge.className = 'border border-purple-400/50 bg-purple-500/15 text-purple-400 text-xs font-bold px-2.5 py-0.5 rounded-full';
+        hint.textContent = 'לחצו מ-1 עד 4 (לחיצה חוזרת מבטלת)';
+
+        const indexed = q.items.map((text, correctIdx) => ({ text, correctIdx }));
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+        }
+        if (indexed.every((it, idx) => it.correctIdx === idx)) [indexed[0], indexed[1]] = [indexed[1], indexed[0]];
+        state.orderShuffled = indexed;
+
+        const listDiv = document.createElement('div');
+        listDiv.id = 'order-list';
+        listDiv.className = 'flex flex-col gap-2';
+        box.appendChild(listDiv);
+
+        const submitBtn = document.createElement('button');
+        submitBtn.id = 'btn-submit-order';
+        submitBtn.type = 'button';
+        submitBtn.disabled = true;
+        submitBtn.className = 'btn-primary w-full py-3.5 text-base font-extrabold mt-1';
+        submitBtn.onclick = submitOrder;
+        box.appendChild(submitBtn);
+
+        renderOrderList();
+      } else if (q.type === 'tf') {
+        badge.textContent = 'נכון / לא נכון בזק';
+        badge.className = 'border border-emerald-400/50 bg-emerald-500/15 text-emerald-400 text-xs font-bold px-2.5 py-0.5 rounded-full';
+        hint.textContent = '25 צעדים לכל היגד נכון';
+
+        state.tfAnswers = q.statements.map(() => null);
+        const listDiv = document.createElement('div');
+        listDiv.id = 'tf-list';
+        listDiv.className = 'flex flex-col gap-2';
+        box.appendChild(listDiv);
+
+        const submitBtn = document.createElement('button');
+        submitBtn.id = 'btn-submit-tf';
+        submitBtn.type = 'button';
+        submitBtn.disabled = true;
+        submitBtn.className = 'btn-primary w-full py-3 text-base font-extrabold mt-1';
+        submitBtn.onclick = submitTF;
+        box.appendChild(submitBtn);
+
+        renderTFList();
+      } else if (q.type === 'match') {
+        badge.textContent = 'התאמת זוגות';
+        badge.className = 'border border-pink-400/50 bg-pink-500/15 text-pink-400 text-xs font-bold px-2.5 py-0.5 rounded-full';
+        hint.textContent = 'לחצו מימין ואז על ההתאמה משמאל';
+
+        const lefts = q.pairs.map((p, idx) => ({ text: p.left, pairIdx: idx }));
+        for (let i = lefts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [lefts[i], lefts[j]] = [lefts[j], lefts[i]];
+        }
+        state.matchLeftShuffled = lefts;
+
+        const gridDiv = document.createElement('div');
+        gridDiv.id = 'match-grid';
+        gridDiv.className = 'grid grid-cols-2 gap-2';
+        box.appendChild(gridDiv);
+
+        renderMatchGrid();
+      }
+
+      showScreen('screen-question');
+      startTimer();
+    }
+
+    /* --- MCQ & FILL-IN-THE-VERSE (100 / 50 / 25 / 0) --- */
+    function handleMcqChoice(choiceIdx, btnEl) {
+      if (state.mcqLocked) return;
+      const q = state.questions[state.currentIndex];
+      const tiers = [100, 50, 25, 0];
+
+      if (choiceIdx === q.correctIndex) {
+        state.mcqLocked = true;
+        stopTimer();
+        btnEl.classList.add('btn-option-correct');
+        SFX.correct();
+
+        const gained = tiers[Math.min(state.mcqWrongAttempts, tiers.length - 1)];
+        const note = state.mcqWrongAttempts === 0
+          ? 'תשובה מדויקת בניסיון הראשון!'
+          : `תשובה נכונה בניסיון ${state.mcqWrongAttempts + 1}`;
+        setTimeout(() => completeQuestion(gained, note), 300);
+      } else {
+        state.mcqWrongAttempts++;
+        btnEl.disabled = true;
+        btnEl.classList.add('btn-option-wrong', 'animate-shake');
+        SFX.wrong();
+
+        const nextSteps = tiers[Math.min(state.mcqWrongAttempts, tiers.length - 1)];
+        document.getElementById('q-steps-hint').textContent = `ניסיון הבא: ${nextSteps} צעדים`;
+
+        if (state.mcqWrongAttempts >= 3) {
+          state.mcqLocked = true;
+          stopTimer();
+          const correctBtn = document.getElementById(`mcq-opt-${q.correctIndex}`);
+          if (correctBtn) correctBtn.classList.add('btn-option-correct');
+          setTimeout(() => completeQuestion(0, 'נגמרו הניסיונות לשאלה זו'), 450);
+        }
+      }
+    }
+
+    /* --- NUMERIC (100 / 75 / 50 / 0) --- */
+    function submitNumeric() {
+      const inp = document.getElementById('num-input');
+      if (!inp) return;
+      const raw = inp.value.trim();
+      if (raw === '' || isNaN(Number(raw))) {
+        inp.classList.add('animate-shake');
+        setTimeout(() => inp.classList.remove('animate-shake'), 350);
+        return;
+      }
+
+      stopTimer();
+      const val = Number(raw);
+      const q = state.questions[state.currentIndex];
+      const diff = Math.abs(val - q.answer);
+
+      let gained = 0;
+      if (diff === 0) gained = 100;
+      else if (diff <= q.closeRange) gained = 75;
+      else if (diff <= q.midRange) gained = 50;
+
+      const note = diff === 0
+        ? `בול פגיעה! ענית ${val}`
+        : `ענית ${val} (מרחק של ${diff} מהתשובה המדויקת)`;
+      completeQuestion(gained, note);
+    }
+
+    /* --- ORDER BY CLICK (100 / 50 / 25 / 0) --- */
+    function renderOrderList() {
+      const listDiv = document.getElementById('order-list');
+      const submitBtn = document.getElementById('btn-submit-order');
+      if (!listDiv || !submitBtn) return;
+
+      listDiv.innerHTML = '';
+      state.orderShuffled.forEach((item, idx) => {
+        const orderPos = state.orderSelected.indexOf(idx);
+        const isSelected = orderPos !== -1;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-option w-full p-3 text-right font-bold text-sm flex items-center gap-3 ${isSelected ? 'btn-option-selected' : ''}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold border ${
+            isSelected ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900/60 text-slate-400 border-slate-600'
+          }">${isSelected ? orderPos + 1 : '•'}</span>
+          <span class="flex-1 leading-snug">${item.text}</span>
+        `;
+        btn.onclick = () => {
+          SFX.click();
+          if (isSelected) state.orderSelected.splice(orderPos, 1);
+          else state.orderSelected.push(idx);
+          renderOrderList();
+        };
+        listDiv.appendChild(btn);
+      });
+
+      const count = state.orderSelected.length;
+      submitBtn.disabled = count < state.orderShuffled.length;
+      submitBtn.textContent = count < state.orderShuffled.length ? `שליחת הסדר (${count}/4)` : 'שליחת הסדר ◀';
+    }
+
+    function submitOrder() {
+      stopTimer();
+      let exact = 0;
+      state.orderSelected.forEach((shuffledIdx, chosenPos) => {
+        if (state.orderShuffled[shuffledIdx].correctIdx === chosenPos) exact++;
+      });
+      // Mathematically exact matches for 4 items can be 0, 1, 2, or 4
+      const scoreMap = { 0: 0, 1: 25, 2: 50, 3: 75, 4: 100 };
+      const gained = scoreMap[exact] || 0;
+      completeQuestion(gained, exact === 4 ? 'סידרת את כל 4 האירועים בסדר המדויק!' : `מיקמת ${exact} מתוך 4 אירועים במקום המדויק`);
+    }
+
+    /* --- TRUE / FALSE BLITZ — 4 STATEMENTS (0 / 25 / 50 / 75 / 100) --- */
+    function renderTFList() {
+      const q = state.questions[state.currentIndex];
+      const listDiv = document.getElementById('tf-list');
+      const submitBtn = document.getElementById('btn-submit-tf');
+      if (!listDiv || !submitBtn) return;
+
+      listDiv.innerHTML = '';
+      q.statements.forEach((st, idx) => {
+        const chosen = state.tfAnswers[idx];
+        const row = document.createElement('div');
+        row.className = 'bg-slate-900/65 kids-surface border border-slate-700/60 rounded-xl p-2.5 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <span class="text-xs sm:text-sm font-bold leading-snug flex-1">${st.text}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="pickTF(${idx}, true)"
+              class="w-10 h-9 rounded-lg font-extrabold text-sm border transition cursor-pointer ${
+                chosen === true ? 'bg-emerald-500 text-slate-950 border-emerald-300' : 'btn-option'
+              }">✓</button>
+            <button type="button" onclick="pickTF(${idx}, false)"
+              class="w-10 h-9 rounded-lg font-extrabold text-sm border transition cursor-pointer ${
+                chosen === false ? 'bg-rose-500 text-white border-rose-300' : 'btn-option'
+              }">✕</button>
+          </div>
+        `;
+        listDiv.appendChild(row);
+      });
+
+      const answered = state.tfAnswers.filter(v => v !== null).length;
+      submitBtn.disabled = answered < q.statements.length;
+      submitBtn.textContent = answered < q.statements.length ? `שליחת תשובות (${answered}/4)` : 'שליחת תשובות ◀';
+    }
+
+    function pickTF(idx, val) {
+      SFX.click();
+      state.tfAnswers[idx] = val;
+      renderTFList();
+    }
+
+    function submitTF() {
+      stopTimer();
+      const q = state.questions[state.currentIndex];
+      let correct = 0;
+      q.statements.forEach((st, i) => {
+        if (state.tfAnswers[i] === st.isTrue) correct++;
+      });
+      const gained = correct * 25;
+      completeQuestion(gained, `צדקת ב-${correct} מתוך 4 היגדים`);
+    }
+
+    /* --- MATCH PAIRS — 4 PAIRS (100 / 75 / 50 / 25 / 0) --- */
+    function renderMatchGrid() {
+      const q = state.questions[state.currentIndex];
+      const grid = document.getElementById('match-grid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      const rightCol = document.createElement('div');
+      rightCol.className = 'flex flex-col gap-2';
+      const leftCol = document.createElement('div');
+      leftCol.className = 'flex flex-col gap-2';
+
+      q.pairs.forEach((p, rIdx) => {
+        const solved = state.matchSolvedRights.includes(rIdx);
+        const selected = state.matchSelectedRight === rIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = solved;
+        btn.className = `btn-option p-2.5 text-xs font-extrabold text-center min-h-[52px] flex items-center justify-center ${
+          solved ? 'btn-option-correct opacity-75' : (selected ? 'btn-option-selected' : '')
+        }`;
+        btn.textContent = p.right;
+        btn.onclick = () => {
+          SFX.click();
+          state.matchSelectedRight = rIdx;
+          renderMatchGrid();
+        };
+        rightCol.appendChild(btn);
+      });
+
+      state.matchLeftShuffled.forEach((item, lIdx) => {
+        const solved = state.matchSolvedRights.includes(item.pairIdx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `match-l-${lIdx}`;
+        btn.disabled = solved;
+        btn.className = `btn-option p-2.5 text-xs font-bold text-center min-h-[52px] flex items-center justify-center leading-tight ${
+          solved ? 'btn-option-correct opacity-75' : ''
+        }`;
+        btn.textContent = item.text;
+        btn.onclick = () => handleMatchLeftClick(item.pairIdx, btn);
+        leftCol.appendChild(btn);
+      });
+
+      grid.appendChild(rightCol);
+      grid.appendChild(leftCol);
+    }
+
+    function handleMatchLeftClick(targetPairIdx, btnEl) {
+      if (state.matchSelectedRight === null) {
+        showToast('בחרו קודם פריט מהעמודה הימנית');
+        return;
+      }
+      if (state.matchSelectedRight === targetPairIdx) {
+        SFX.correct();
+        state.matchSolvedRights.push(targetPairIdx);
+        state.matchSelectedRight = null;
+        renderMatchGrid();
+
+        if (state.matchSolvedRights.length === 4) {
+          stopTimer();
+          const gained = Math.max(25, 100 - state.matchMistakes * 25);
+          const note = state.matchMistakes === 0
+            ? 'חיברת את כל 4 הזוגות ללא טעות!'
+            : `השלמת את כל הזוגות עם ${state.matchMistakes} טעויות`;
+          setTimeout(() => completeQuestion(gained, note), 300);
+        }
+      } else {
+        SFX.wrong();
+        state.matchMistakes++;
+        btnEl.classList.add('btn-option-wrong', 'animate-shake');
+        document.getElementById('q-steps-hint').textContent = `טעויות: ${state.matchMistakes}`;
+        setTimeout(() => {
+          btnEl.classList.remove('btn-option-wrong', 'animate-shake');
+        }, 420);
+      }
+    }
+
+    function handleTimeout() {
+      SFX.wrong();
+      completeQuestion(0, 'תם הזמן לשאלה זו (30 שניות)');
+    }
+
+    function completeQuestion(gained, userNote) {
+      const q = state.questions[state.currentIndex];
+      const prevSteps = state.totalSteps;
+      state.totalSteps += gained;
+      state.results.push({ qIndex: state.currentIndex, gained });
+
+      updateHUD();
+      triggerClimbAnimation(prevSteps, state.totalSteps, gained);
+
+      const banner = document.getElementById('learn-banner');
+      if (gained >= 100) {
+        banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-amber-400/20 border border-amber-400/60 text-amber-400 kids-dark-text';
+        banner.innerHTML = `<span>⚡</span><span>מעולה! +${gained} צעדים במעלה ההר</span>`;
+      } else if (gained >= 75) {
+        banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-purple-500/20 border border-purple-400/60 text-purple-300 kids-dark-text';
+        banner.innerHTML = `<span>⛰️</span><span>יפה מאוד! +${gained} צעדים</span>`;
+      } else if (gained >= 25) {
+        banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-sky-500/20 border border-sky-400/60 text-sky-300 kids-dark-text';
+        banner.innerHTML = `<span>👣</span><span>מתקדמים! +${gained} צעדים</span>`;
+      } else {
+        banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-rose-500/20 border border-rose-400/50 text-rose-300 kids-dark-text';
+        banner.innerHTML = `<span>⛰️</span><span>0 צעדים הפעם — נמשיך בשאלה הבאה</span>`;
+      }
+
+      document.getElementById('learn-q-recap').textContent = q.question;
+
+      const ansEl = document.getElementById('learn-correct-ans');
+      if (q.type === 'mcq' || q.type === 'fill') {
+        ansEl.textContent = q.options[q.correctIndex];
+      } else if (q.type === 'numeric') {
+        ansEl.textContent = q.answer;
+      } else if (q.type === 'order') {
+        ansEl.innerHTML = q.items.map((it, idx) => `<div class="text-xs sm:text-sm font-medium">${idx + 1}. ${it}</div>`).join('');
+      } else if (q.type === 'tf') {
+        ansEl.innerHTML = q.statements.map(st => `<div class="text-xs font-medium">${st.isTrue ? '✅' : '❌'} ${st.text}</div>`).join('');
+      } else if (q.type === 'match') {
+        ansEl.innerHTML = q.pairs.map(p => `<div class="text-xs font-medium">• ${p.right} ← ${p.left}</div>`).join('');
+      }
+
+      const noteEl = document.getElementById('learn-user-note');
+      if (userNote) {
+        noteEl.textContent = userNote;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      document.getElementById('learn-verse-source').textContent = q.source || '';
+      document.getElementById('learn-verse').textContent = q.verse ? `״${q.verse}״` : '';
+      document.getElementById('learn-explanation').textContent = q.explanation || '';
+
+      const nextBtn = document.getElementById('btn-next-q');
+      const isLast = state.currentIndex >= state.questions.length - 1;
+      nextBtn.innerHTML = isLast
+        ? '<span>למסך הסיכום והפסגה</span><span>◀</span>'
+        : '<span>לשאלה הבאה</span><span>←</span>';
+
+      showScreen('screen-learn');
+    }
+
+    function nextQuestion() {
+      SFX.click();
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        loadQuestion(state.currentIndex);
+      } else {
+        showSummary();
+      }
+    }
+
+    async function showSummary() {
+      const parsha = getParshaById(state.activeParshaId);
+      const recKey = `${parsha.id}_${playerProfile.mode}`;
+
+      // Save Official Run if first time playing this Parsha+Mode
+      if (!state.isPractice) {
+        playerProfile.records[recKey] = { steps: state.totalSteps, date: new Date().toISOString() };
+        if (parsha.isCurrent) playerProfile.streak = (playerProfile.streak || 0) + 1;
+        if (state.totalSteps > (playerProfile.bestSteps || 0)) playerProfile.bestSteps = state.totalSteps;
+        saveProfile();
+
+        // Save official run to Firebase Cloud
+        if (window.vayomerCloud && window.vayomerCloud.ready) {
+          window.vayomerCloud.saveScore(
+            parsha.id,
+            playerProfile.mode,
+            playerProfile.name.trim() || 'אורח',
+            state.totalSteps
+          );
+        }
+      }
+
+      updateAltitudeMeter(state.totalSteps);
+      activateFinalCelebration(state.totalSteps);
+
+      const station = getStationForSteps(state.totalSteps);
+      document.getElementById('sum-parsha-label').textContent = `פרשת ${parsha.name} • ${playerProfile.mode === 'kids' ? 'מצב ילדים' : 'הטיפוס השבועי'}`;
+      document.getElementById('sum-run-type').textContent = state.isPractice ? 'מצב אימון' : 'ניסיון רשמי ✓';
+
+      let badgeTxt = station.label;
+      if (state.totalSteps >= 700) badgeTxt = '👑 700 עגול • הרמת לוחות הברית!';
+      else if (state.totalSteps >= 650) badgeTxt = '✨ קרבת הלוחות • פסגת הר סיני';
+      else if (state.totalSteps >= 600) badgeTxt = '🙏 תפילה והודיה בפסגה';
+      document.getElementById('sum-station-badge').textContent = badgeTxt;
+      document.getElementById('sum-total-steps').textContent = state.totalSteps;
+
+      // Option B: Live Cloud Distribution Percentile & Leaderboard (with graceful fallback)
+      const renderLeaderboardUI = (baseList) => {
+        const playerName = playerProfile.name.trim() || 'אתה/את';
+        const combined = [
+          ...baseList.map(m => ({ ...m, isMe: false })),
+          { name: playerName, steps: state.totalSteps, isMe: true }
+        ].sort((a, b) => b.steps - a.steps);
+
+        const belowMe = baseList.filter(m => m.steps < state.totalSteps).length;
+        const pctBetter = baseList.length > 0 ? Math.min(99, Math.max(12, Math.round((belowMe / baseList.length) * 100))) : 85;
+        document.getElementById('sum-percentile-text').textContent = state.totalSteps >= 700
+          ? 'הגעת לפסגה המושלמת — מהראשונים השבוע!'
+          : `טיפסת גבוה יותר מ-${pctBetter}% מהשחקנים בפרשה זו!`;
+
+        document.getElementById('sum-lb-mode').textContent = playerProfile.mode === 'kids' ? '🌟 מצב ילדים' : '🏔️ הטיפוס השבועי';
+        const lbDiv = document.getElementById('sum-leaderboard');
+        lbDiv.innerHTML = '';
+        combined.slice(0, 5).forEach((entry, idx) => {
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between px-2.5 py-1.5 rounded-lg ${
+            entry.isMe ? 'bg-amber-400/25 border border-amber-400/60 font-extrabold' : 'bg-slate-800/45 kids-surface'
+          }`;
+          row.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="w-5 text-center">${medal}</span>
+              <span>${entry.name}${entry.isMe ? ' (את/ה)' : ''}</span>
+            </div>
+            <span class="tabular-nums font-extrabold text-amber-400 kids-dark-text">${entry.steps} צעדים</span>
+          `;
+          lbDiv.appendChild(row);
+        });
+      };
+
+      const mockList = (parsha.mockLeaderboard && parsha.mockLeaderboard[playerProfile.mode]) || [];
+      renderLeaderboardUI(mockList);
+
+      if (window.vayomerCloud && window.vayomerCloud.ready) {
+        window.vayomerCloud.fetchLeaderboard(parsha.id, playerProfile.mode).then(cloudScores => {
+          if (cloudScores && cloudScores.length > 0) {
+            renderLeaderboardUI(cloudScores);
+          }
+        });
+      }
+
+      // Breakdown tiles
+      const breakdown = document.getElementById('sum-breakdown');
+      breakdown.innerHTML = '';
+      state.results.forEach((res, idx) => {
+        let tileClass = 'bg-rose-500/20 border-rose-400/50 text-rose-400';
+        if (res.gained >= 100) tileClass = 'bg-amber-400/25 border-amber-400/70 text-amber-400 kids-dark-text';
+        else if (res.gained >= 75) tileClass = 'bg-purple-500/25 border-purple-400/70 text-purple-300 kids-dark-text';
+        else if (res.gained >= 25) tileClass = 'bg-sky-500/25 border-sky-400/60 text-sky-300 kids-dark-text';
+
+        const tile = document.createElement('div');
+        tile.className = `border rounded-lg py-1.5 flex flex-col items-center justify-center ${tileClass}`;
+        tile.innerHTML = `<span class="text-[10px] opacity-75">#${idx + 1}</span><span class="text-xs font-extrabold tabular-nums">${res.gained}</span>`;
+        breakdown.appendChild(tile);
+      });
+
+      showScreen('screen-summary');
+    }
+
+    /* =========================================================================
+       9. SPOILER-FREE WHATSAPP SHARE & CLIPBOARD COPY
+       ========================================================================= */
+    function buildShareText() {
+      const parsha = getParshaById(state.activeParshaId);
+      const station = getStationForSteps(state.totalSteps);
+      const modeTxt = playerProfile.mode === 'kids' ? ' (מצב ילדים 🌟)' : '';
+      const nameTxt = playerProfile.name ? ` (${playerProfile.name})` : '';
+      const emojis = state.results.map(r => {
+        if (r.gained >= 100) return '🟨';
+        if (r.gained >= 75)  return '🟪';
+        if (r.gained >= 25)  return '🟦';
+        return '⬜';
+      }).join('');
+
+      return [
+        `📜 VAYOMER: פרשת ${parsha.name}${modeTxt}`,
+        `👣 טיפסתי${nameTxt} ${state.totalSteps} / 700 צעדים`,
+        `🏔️ תחנה: ${station.label}`,
+        emojis,
+        `בואו לראות עד לאן תטפסו בהר סיני השבוע!`
+      ].join('\n');
+    }
+
+    function shareWhatsApp() {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildShareText())}`, '_blank');
+    }
+
+    function copyShareText() {
+      const ta = document.createElement('textarea');
+      ta.value = buildShareText();
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('התוצאה הועתקה! אפשר להדביק בוואטסאפ');
+      } catch (e) {
+        showToast('לא ניתן להעתיק אוטומטית');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    /* =========================================================================
+       10. INITIALIZATION ON WINDOW LOAD
+       ========================================================================= */
+    window.onload = function () {
+      document.getElementById('start-logo-slot').innerHTML = createVayomerLogoSVG();
+      document.getElementById('header-logo-slot').innerHTML = createVayomerLogoSVG();
+
+      loadProfile();
+      applyModeUI();
+
+      resizeCanvas();
+      const startPos = getWorldPos(0);
+      scene.cameraY = startPos.y - VH * 0.28;
+
+      updateHUD();
+      updateAltitudeMeter(0);
+      animateLoop();
+    };
+  </script>
+</body>
+</html>
