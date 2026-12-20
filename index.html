@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>VAYOMER | הטיפוס השבועי להר סיני</title>
+  <meta name="google-site-verification" content="4zAaLsRh9fj7fyq6Vg5d93IZsusikGRO6Je2BmvRs3k" />
+  <meta name="description" content="VAYOMER – משחק הטריוויה השבועי על פרשת השבוע! טפסו עם משה רבנו אל פסגת הר סיני, ענו על 7 שאלות מרתקות (למבוגרים ולילדים) והתחרו בטבלת המובילים." />
+  <meta name="theme-color" content="#0b1026" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vayomer-il.github.io/" />
+  <meta property="og:title" content="VAYOMER | הטיפוס השבועי להר סיני" />
+  <meta property="og:description" content="משחק פרשת השבוע האינטראקטיבי – 7 שאלות, 700 צעדים לפסגה, מסלול למבוגרים ומסלול לילדים!" />
+  <meta property="og:locale" content="he_IL" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -680,15 +688,17 @@
         ready: true,
         async saveScore(parshaId, mode, name, steps) {
           try {
-            await addDoc(collection(db, "scores"), {
+            const docRef = await addDoc(collection(db, "scores"), {
               parshaId,
               mode,
               name: (name || "אורח").slice(0, 18),
               steps: Number(steps) || 0,
               createdAt: Date.now()
             });
+            return docRef.id;
           } catch (e) {
             console.warn("Cloud save skipped:", e);
+            return null;
           }
         },
         async fetchLeaderboard(parshaId, mode) {
@@ -698,7 +708,7 @@
             snap.forEach(doc => {
               const d = doc.data();
               if (d && d.parshaId === parshaId && d.mode === mode) {
-                items.push({ name: d.name || "אורח", steps: Number(d.steps) || 0 });
+                items.push({ id: doc.id, name: d.name || "אורח", steps: Number(d.steps) || 0 });
               }
             });
             return items;
@@ -3038,6 +3048,7 @@
       const recKey = `${parsha.id}_${playerProfile.mode}`;
 
       // Save Official Run if first time playing this Parsha+Mode
+      let saveScorePromise = Promise.resolve(null);
       if (!state.isPractice) {
         playerProfile.records[recKey] = { steps: state.totalSteps, date: new Date().toISOString() };
         if (parsha.isCurrent) playerProfile.streak = (playerProfile.streak || 0) + 1;
@@ -3046,7 +3057,7 @@
 
         // Save official run to Firebase Cloud
         if (window.vayomerCloud && window.vayomerCloud.ready) {
-          window.vayomerCloud.saveScore(
+          saveScorePromise = window.vayomerCloud.saveScore(
             parsha.id,
             playerProfile.mode,
             playerProfile.name.trim() || 'אורח',
@@ -3069,19 +3080,29 @@
       document.getElementById('sum-station-badge').textContent = badgeTxt;
       document.getElementById('sum-total-steps').textContent = state.totalSteps;
 
-      // Option B: Live Cloud Distribution Percentile & Leaderboard (with graceful fallback)
-      const renderLeaderboardUI = (baseList) => {
+      // Option B: Live Cloud Distribution Percentile & Leaderboard (with deduplication & graceful fallback)
+      const renderLeaderboardUI = (baseList, savedDocId = null) => {
         const playerName = playerProfile.name.trim() || 'אתה/את';
-        const combined = [
-          ...baseList.map(m => ({ ...m, isMe: false })),
-          { name: playerName, steps: state.totalSteps, isMe: true }
-        ].sort((a, b) => b.steps - a.steps);
+        let hasSelf = false;
+        const combined = baseList.map(m => {
+          const isMe = Boolean(savedDocId && m.id === savedDocId);
+          if (isMe) hasSelf = true;
+          return { ...m, isMe };
+        });
 
-        const belowMe = baseList.filter(m => m.steps < state.totalSteps).length;
-        const pctBetter = baseList.length > 0 ? Math.min(99, Math.max(12, Math.round((belowMe / baseList.length) * 100))) : 85;
+        if (!hasSelf) {
+          combined.push({ name: playerName, steps: state.totalSteps, isMe: true });
+        }
+        combined.sort((a, b) => b.steps - a.steps);
+
+        const others = combined.filter(m => !m.isMe);
+        const belowMe = others.filter(m => m.steps < state.totalSteps).length;
+        const pctBetter = others.length > 0 ? Math.min(99, Math.max(12, Math.round((belowMe / others.length) * 100))) : 95;
         document.getElementById('sum-percentile-text').textContent = state.totalSteps >= 700
           ? 'הגעת לפסגה המושלמת — מהראשונים השבוע!'
-          : `טיפסת גבוה יותר מ-${pctBetter}% מהשחקנים בפרשה זו!`;
+          : (others.length === 0
+              ? 'את/ה מהראשונים שטיפסו בפרשה זו השבוע!'
+              : `טיפסת גבוה יותר מ-${pctBetter}% מהשחקנים בפרשה זו!`);
 
         document.getElementById('sum-lb-mode').textContent = playerProfile.mode === 'kids' ? '🌟 מצב ילדים' : '🏔️ הטיפוס השבועי';
         const lbDiv = document.getElementById('sum-leaderboard');
@@ -3107,10 +3128,12 @@
       renderLeaderboardUI(mockList);
 
       if (window.vayomerCloud && window.vayomerCloud.ready) {
-        window.vayomerCloud.fetchLeaderboard(parsha.id, playerProfile.mode).then(cloudScores => {
-          if (cloudScores && cloudScores.length > 0) {
-            renderLeaderboardUI(cloudScores);
-          }
+        saveScorePromise.then(savedDocId => {
+          return window.vayomerCloud.fetchLeaderboard(parsha.id, playerProfile.mode).then(cloudScores => {
+            if (cloudScores && cloudScores.length > 0) {
+              renderLeaderboardUI(cloudScores, savedDocId);
+            }
+          });
         });
       }
 
@@ -3152,7 +3175,8 @@
         `👣 טיפסתי${nameTxt} ${state.totalSteps} / 700 צעדים`,
         `🏔️ תחנה: ${station.label}`,
         emojis,
-        `בואו לראות עד לאן תטפסו בהר סיני השבוע!`
+        `בואו לראות עד לאן תטפסו בהר סיני השבוע!`,
+        `https://vayomer-il.github.io`
       ].join('\n');
     }
 
