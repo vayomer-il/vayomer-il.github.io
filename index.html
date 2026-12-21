@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ויאמר (VAYOMER) | הטיפוס השבועי להר סיני – חידון פרשת השבוע</title>
   <link rel="canonical" href="https://vayomer-il.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1026'/%3E%3Ccircle cx='35' cy='15' r='11' fill='%23fde047' opacity='0.28'/%3E%3Cpath d='M25 56 L36 16 C38 11 45 10 47 16 C48 19 45 22 42 21' fill='none' stroke='%23b45309' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M25 56 L36 16 C38 11 45 10 47 16 C48 19 45 22 42 21' fill='none' stroke='%23f4b41a' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='37' cy='13' r='3.5' fill='%23fef08a'/%3E%3C/svg%3E" />
   <meta name="google-site-verification" content="4zAaLsRh9fj7fyq6Vg5d93IZsusikGRO6Je2BmvRs3k" />
   <meta name="description" content="ויאמר (VAYOMER) – משחק וחידון הטריוויה השבועי על פרשת השבוע! טפסו עם משה רבנו אל פסגת הר סיני, ענו על 7 שאלות מרתקות (למבוגרים ולילדים) והתחרו בטבלת המובילים." />
   <meta name="keywords" content="ויאמר, VAYOMER, חידון פרשת השבוע, משחק פרשת השבוע, הטיפוס השבועי להר סיני, טריוויה פרשת שבוע, חידון תורה לילדים" />
@@ -278,23 +279,6 @@
     .torah-frame-sephardic::before { margin-bottom: 8px; }
     .torah-frame-sephardic::after { margin-top: 8px; }
 
-    .torah-frame-ashkenazi {
-      background: linear-gradient(180deg, #1e1b4b 0%, #172554 100%);
-      border: 2px solid #f4b41a;
-      border-radius: 16px;
-      padding: 10px 8px;
-      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
-      position: relative;
-    }
-    .torah-roller {
-      width: 14px;
-      flex-shrink: 0;
-      border-radius: 7px;
-      background: linear-gradient(90deg, #78350f, #d97706, #fef08a, #92400e);
-      border: 1px solid #f59e0b;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    }
-
     .torah-parchment-track {
       background: linear-gradient(180deg, #f6e7c1 0%, #efe0b4 50%, #e5cf99 100%);
       border-top: 2px solid #b45309;
@@ -362,6 +346,50 @@
       margin: 0;
     }
     input[type="number"] { -moz-appearance: textfield; }
+
+    /* ========================================================= */
+    /* CLEAN SLIDE-IN SIDE DRAWER (RTL)                          */
+    /* ========================================================= */
+    #side-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    #side-drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 295px;
+      max-width: 84vw;
+      z-index: 52;
+      background: rgba(11, 18, 40, 0.97);
+      border-left: 1.5px solid rgba(244, 180, 26, 0.42);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    #side-drawer.open {
+      transform: translateX(0);
+    }
+    body.kids-mode #side-drawer {
+      background: rgba(255, 252, 240, 0.98);
+      border-left-color: rgba(245, 158, 11, 0.65);
+      color: #0f172a;
+    }
   </style>
 </head>
 <body>
@@ -378,6 +406,10 @@
     <div class="max-w-[500px] mx-auto flex items-center justify-between gap-2">
       <!-- Unified SVG Logo Slot + Home Button -->
       <div class="flex items-center gap-2">
+        <button type="button" onclick="openSideDrawer()" aria-label="פתח תפריט" title="תפריט"
+          class="w-8 h-8 rounded-lg bg-slate-800/85 kids-surface border border-slate-600/60 flex items-center justify-center text-base font-extrabold text-amber-300 kids-dark-text hover:border-amber-400/70 transition cursor-pointer shrink-0">
+          ☰
+        </button>
         <button type="button" onclick="returnHome()" title="חזרה למסך הראשי" class="cursor-pointer bg-transparent border-0 p-0">
           <div id="header-logo-slot" style="width: 108px;"></div>
         </button>
@@ -447,16 +479,22 @@
       <!-- SCREEN 1: START SCREEN                -->
       <!-- ===================================== -->
       <section id="screen-start" class="glass-card p-5 flex flex-col gap-3 text-center fade-up">
-        <!-- Main Mode vs Kids Mode Switcher -->
-        <div class="grid grid-cols-2 gap-1.5 bg-slate-900/75 kids-surface p-1 rounded-xl border border-slate-700/60">
-          <button id="mode-btn-adults" type="button" onclick="setGameMode('adults')"
-            class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow">
-            🏔️ הטיפוס השבועי
+        <!-- Side Menu Button + Main Mode vs Kids Mode Switcher -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openSideDrawer()" aria-label="פתח תפריט" title="תפריט אפשרויות"
+            class="w-10 h-10 shrink-0 rounded-xl bg-slate-900/75 kids-surface border border-slate-700/60 hover:border-amber-400/60 flex items-center justify-center text-lg font-extrabold text-amber-300 kids-dark-text transition cursor-pointer">
+            ☰
           </button>
-          <button id="mode-btn-kids" type="button" onclick="setGameMode('kids')"
-            class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white">
-            🌟 מצב ילדים
-          </button>
+          <div class="flex-1 grid grid-cols-2 gap-1.5 bg-slate-900/75 kids-surface p-1 rounded-xl border border-slate-700/60">
+            <button id="mode-btn-adults" type="button" onclick="setGameMode('adults')"
+              class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow">
+              🏔️ הטיפוס השבועי
+            </button>
+            <button id="mode-btn-kids" type="button" onclick="setGameMode('kids')"
+              class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white">
+              🌟 מצב ילדים
+            </button>
+          </div>
         </div>
 
         <!-- Unified Hero SVG Logo Slot -->
@@ -883,6 +921,92 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- CLEAN SLIDE-IN SIDE DRAWER (RTL)                          -->
+  <!-- ========================================================= -->
+  <div id="side-drawer-overlay" onclick="closeSideDrawer()" aria-hidden="true"></div>
+  <nav id="side-drawer" aria-label="תפריט ראשי" dir="rtl">
+    <!-- Drawer Header -->
+    <div class="px-4 py-3.5 border-b border-amber-400/25 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">⛰️</span>
+        <div>
+          <div class="text-sm font-extrabold text-amber-400 kids-dark-text leading-tight">ויאמר • VAYOMER</div>
+          <div id="drawer-player-meta" class="text-[11px] font-bold text-slate-400 kids-muted-text">הטיפוס השבועי להר סיני</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeSideDrawer()" aria-label="סגור תפריט"
+        class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-700/70 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text hover:border-amber-400/60 cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Items -->
+    <div id="side-drawer-items" class="p-3 flex flex-col gap-2 flex-1">
+      <button type="button" onclick="drawerAction('home')"
+        class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
+        <span class="text-lg">🏔️</span>
+        <div class="flex flex-col text-right">
+          <span>מסך הבית ופרשת השבוע</span>
+          <span id="drawer-current-parsha" class="text-[11px] font-normal opacity-75">פרשת השבוע</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="drawerAction('archive')"
+        class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
+        <span class="text-lg">📜</span>
+        <div class="flex flex-col text-right">
+          <span>ארכיון הפרשות</span>
+          <span class="text-[11px] font-normal opacity-75">שחקו בכל פרשות השנה</span>
+        </div>
+      </button>
+
+      <div class="border-t border-slate-700/40 my-1"></div>
+
+      <button type="button" onclick="drawerAction('toggle-mode')"
+        class="btn-option w-full px-3.5 py-2.5 text-right text-sm font-bold flex items-center justify-between gap-2">
+        <span class="flex items-center gap-2.5">
+          <span id="drawer-mode-icon" class="text-base">🌟</span>
+          <span id="drawer-mode-label">מעבר למצב ילדים</span>
+        </span>
+        <span class="text-xs opacity-65">החלף</span>
+      </button>
+
+      <button type="button" onclick="drawerAction('toggle-mute')"
+        class="btn-option w-full px-3.5 py-2.5 text-right text-sm font-bold flex items-center justify-between gap-2">
+        <span class="flex items-center gap-2.5">
+          <span id="drawer-mute-icon" class="text-base">🔊</span>
+          <span id="drawer-mute-label">שמע ואפקטים</span>
+        </span>
+        <span id="drawer-mute-state" class="text-xs font-extrabold text-emerald-400 kids-dark-text">פעיל</span>
+      </button>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-4 py-3 border-t border-slate-800/70 text-[11px] text-slate-400 kids-muted-text text-center font-bold">
+      ויאמר • חידון פרשת השבוע
+    </div>
+  </nav>
+
+  <!-- Exit Mid-Game Confirmation Modal -->
+  <div id="exit-confirm-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" dir="rtl">
+    <div class="glass-card max-w-sm w-full p-5 text-center flex flex-col gap-3 fade-up">
+      <div class="text-3xl">⛰️</div>
+      <h3 class="text-lg font-extrabold text-amber-300 kids-dark-text">לצאת באמצע הטיפוס?</h3>
+      <p class="text-xs sm:text-sm text-slate-200 kids-muted-text leading-relaxed">
+        אם תחזור עכשיו למסך הראשי, ההתקדמות והצעדים שצברת בסיבוב הנוכחי לא יישמרו.
+      </p>
+      <div class="grid grid-cols-2 gap-2 mt-1">
+        <button type="button" onclick="cancelExitGame()" class="btn-primary py-2.5 text-sm font-extrabold">
+          המשך לטפס
+        </button>
+        <button id="exit-confirm-btn" type="button" onclick="confirmExitGame()" class="btn-option py-2.5 text-sm font-bold text-rose-300 border-rose-400/40">
+          צא למסך הבית
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast-box bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xl border border-emerald-200">
     התוצאה הועתקה!
@@ -892,7 +1016,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC-nyczSy-L-vXy4SOu8gUw8ItAKkfhaU0",
@@ -943,11 +1067,12 @@
         },
         async fetchLeaderboard(parshaId, mode) {
           try {
-            const snap = await getDocs(collection(db, "scores"));
+            const q = query(collection(db, "scores"), where("parshaId", "==", parshaId));
+            const snap = await getDocs(q);
             const items = [];
             snap.forEach(dSnap => {
               const d = dSnap.data();
-              if (d && d.parshaId === parshaId && d.mode === mode) {
+              if (d && d.mode === mode) {
                 items.push({ id: dSnap.id, name: d.name || "אורח", steps: Number(d.steps) || 0 });
               }
             });
@@ -1597,17 +1722,20 @@
     ];
 
     let PARSHIOT_DB = BUILTIN_PARSHIOT.map(p => ({ ...p }));
+    const CLOUD_CACHE_KEY = 'vayomer_cloud_cache_v1';
+    let isSyncingCloudParsha = true;
+    let hasCloudCache = false;
 
     function getParshaById(id) {
       return PARSHIOT_DB.find(p => p.id === id) || PARSHIOT_DB[0];
     }
 
-    async function syncCloudParshiot() {
-      if (!window.vayomerCloud || !window.vayomerCloud.ready) return;
-      const { cloudParshiot, activeId } = await window.vayomerCloud.fetchCloudContent();
+    function mergeParshiotData(cloudParshiot, activeId) {
       const map = new Map();
       BUILTIN_PARSHIOT.forEach(p => map.set(p.id, { ...p, fromCloud: false }));
-      cloudParshiot.forEach(cp => map.set(cp.id, { ...cp, fromCloud: true }));
+      (cloudParshiot || []).forEach(cp => {
+        if (cp && cp.id && cp.tracks) map.set(cp.id, { ...cp, fromCloud: true });
+      });
 
       const merged = Array.from(map.values());
       if (activeId && map.has(activeId)) {
@@ -1621,9 +1749,44 @@
       });
 
       PARSHIOT_DB = merged;
-      renderProfileUI();
-      if (!document.getElementById('screen-archive').classList.contains('hidden')) {
-        renderArchive();
+    }
+
+    function loadCloudCache() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && (Array.isArray(parsed.cloudParshiot) || parsed.activeId)) {
+          hasCloudCache = true;
+          mergeParshiotData(parsed.cloudParshiot || [], parsed.activeId || null);
+        }
+      } catch (e) {
+        console.warn('Could not load cloud cache:', e);
+      }
+    }
+
+    async function syncCloudParshiot() {
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) return;
+      try {
+        const { cloudParshiot, activeId } = await window.vayomerCloud.fetchCloudContent();
+        mergeParshiotData(cloudParshiot, activeId);
+        hasCloudCache = true;
+        try {
+          localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({
+            cloudParshiot: cloudParshiot || [],
+            activeId: CURRENT_PARSHA_ID,
+            savedAt: Date.now()
+          }));
+        } catch (e) {}
+      } catch (e) {
+        console.warn('Cloud sync error:', e);
+      } finally {
+        isSyncingCloudParsha = false;
+        renderProfileUI();
+        const archEl = document.getElementById('screen-archive');
+        if (archEl && !archEl.classList.contains('hidden')) {
+          renderArchive();
+        }
       }
     }
 
@@ -1631,11 +1794,14 @@
        3. PLAYER PROFILE & LOCAL PERSISTENCE (Nickname, Streak, Best, Records)
        ========================================================================= */
     const PROFILE_STORAGE_KEY = 'vayomer_player_profile_v1';
+    const STREAK_MAX_GAP_MS = 14 * 24 * 60 * 60 * 1000;
 
     let playerProfile = {
       name: '',
       mode: 'adults',
       streak: 0,
+      lastStreakParshaId: '',
+      lastStreakAt: 0,
       bestSteps: 0,
       records: {}
     };
@@ -1649,9 +1815,17 @@
             name: typeof parsed.name === 'string' ? parsed.name : '',
             mode: parsed.mode === 'kids' ? 'kids' : 'adults',
             streak: Number(parsed.streak) || 0,
+            lastStreakParshaId: typeof parsed.lastStreakParshaId === 'string' ? parsed.lastStreakParshaId : '',
+            lastStreakAt: Number(parsed.lastStreakAt) || 0,
             bestSteps: Number(parsed.bestSteps) || 0,
             records: (parsed.records && typeof parsed.records === 'object') ? parsed.records : {}
           };
+
+          // Reset weekly streak if more than 14 days passed since last streak update
+          if (playerProfile.streak > 0 && playerProfile.lastStreakAt > 0 && (Date.now() - playerProfile.lastStreakAt) > STREAK_MAX_GAP_MS) {
+            playerProfile.streak = 0;
+            saveProfile();
+          }
         }
       } catch (e) {
         console.warn('Could not load profile from localStorage:', e);
@@ -1685,13 +1859,29 @@
 
       const currentParsha = getParshaById(CURRENT_PARSHA_ID);
       const titleEl = document.getElementById('start-parsha-title');
+      const statusEl = document.getElementById('start-official-status');
+      const btnStart = document.getElementById('btn-start-main');
+
+      if (isSyncingCloudParsha) {
+        if (titleEl) {
+          titleEl.textContent = (hasCloudCache && currentParsha) ? `פרשת ${currentParsha.name}` : 'טוען את פרשת השבוע...';
+        }
+        if (statusEl) {
+          statusEl.textContent = 'מסנכרן מהענן...';
+          statusEl.className = 'text-[11px] font-bold text-slate-300 kids-muted-text';
+        }
+        if (btnStart) {
+          btnStart.disabled = true;
+          btnStart.innerHTML = '<span>טוען פרשת השבוע...</span><span>⏳</span>';
+        }
+        return;
+      }
+
       if (titleEl && currentParsha) {
         titleEl.textContent = `פרשת ${currentParsha.name}`;
       }
 
       const rec = currentParsha ? playerProfile.records[`${currentParsha.id}_${playerProfile.mode}`] : null;
-      const statusEl = document.getElementById('start-official-status');
-      const btnStart = document.getElementById('btn-start-main');
       if (statusEl) {
         if (rec) {
           statusEl.textContent = `הושלם (${rec.steps}/700) • מצב אימון`;
@@ -1702,6 +1892,7 @@
         }
       }
       if (btnStart) {
+        btnStart.disabled = false;
         btnStart.innerHTML = rec
           ? '<span>שחק שוב (אימון)</span><span>🔄</span>'
           : '<span>התחלת הטיפוס</span><span>◀</span>';
@@ -1853,7 +2044,108 @@
     function toggleMute() {
       isMuted = !isMuted;
       document.getElementById('btn-mute').textContent = isMuted ? '🔇' : '🔊';
+      updateDrawerControlsUI();
     }
+
+    /* =========================================================================
+       5.5. CLEAN SLIDE-IN SIDE DRAWER CONTROLS
+       ========================================================================= */
+    function updateDrawerControlsUI() {
+      const muteIcon = document.getElementById('drawer-mute-icon');
+      const muteState = document.getElementById('drawer-mute-state');
+      if (muteIcon) muteIcon.textContent = isMuted ? '🔇' : '🔊';
+      if (muteState) {
+        muteState.textContent = isMuted ? 'מושתק' : 'פעיל';
+        muteState.className = isMuted
+          ? 'text-xs font-extrabold text-rose-400'
+          : 'text-xs font-extrabold text-emerald-400 kids-dark-text';
+      }
+
+      const isKids = playerProfile.mode === 'kids';
+      const modeIcon = document.getElementById('drawer-mode-icon');
+      const modeLabel = document.getElementById('drawer-mode-label');
+      if (modeIcon) modeIcon.textContent = isKids ? '🏔️' : '🌟';
+      if (modeLabel) modeLabel.textContent = isKids ? 'מעבר לטיפוס השבועי (מבוגרים)' : 'מעבר למצב ילדים';
+
+      const curParsha = getParshaById(CURRENT_PARSHA_ID);
+      const curParshaEl = document.getElementById('drawer-current-parsha');
+      if (curParshaEl && curParsha) {
+        curParshaEl.textContent = `פרשת ${curParsha.name}`;
+      }
+
+      const metaEl = document.getElementById('drawer-player-meta');
+      if (metaEl) {
+        const namePart = playerProfile.name ? `שלום ${playerProfile.name}` : 'הטיפוס השבועי להר סיני';
+        metaEl.textContent = playerProfile.bestSteps > 0
+          ? `${namePart} • 🔥 ${playerProfile.streak || 0} • 🏆 ${playerProfile.bestSteps}`
+          : namePart;
+      }
+    }
+
+    function openSideDrawer() {
+      SFX.click();
+      pauseTimerIfRunning();
+      updateDrawerControlsUI();
+      const overlay = document.getElementById('side-drawer-overlay');
+      const drawer = document.getElementById('side-drawer');
+      if (overlay) overlay.classList.add('open');
+      if (drawer) drawer.classList.add('open');
+    }
+
+    function closeSideDrawer(skipResume = false) {
+      const overlay = document.getElementById('side-drawer-overlay');
+      const drawer = document.getElementById('side-drawer');
+      if (overlay) overlay.classList.remove('open');
+      if (drawer) drawer.classList.remove('open');
+      if (!skipResume) {
+        resumeTimerIfPaused();
+      }
+    }
+
+    function drawerAction(action) {
+      if (action === 'toggle-mute') {
+        toggleMute();
+        return;
+      }
+      if (action === 'toggle-mode') {
+        const nextMode = playerProfile.mode === 'kids' ? 'adults' : 'kids';
+        closeSideDrawer(true);
+        if (isMidGame()) {
+          openExitConfirmModal(() => {
+            setGameMode(nextMode);
+            showScreen('screen-start');
+          }, 'החלף מצב וצא');
+        } else {
+          setGameMode(nextMode);
+          if (state.activeScreen === 'screen-archive') renderArchive();
+        }
+        return;
+      }
+      closeSideDrawer(true);
+      if (action === 'home') {
+        returnHome();
+      } else if (action === 'archive') {
+        if (isMidGame()) {
+          openExitConfirmModal(() => {
+            openArchive();
+          }, 'עבור לארכיון');
+        } else {
+          openArchive();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const exitModal = document.getElementById('exit-confirm-modal');
+        if (exitModal && !exitModal.classList.contains('hidden')) {
+          cancelExitGame();
+          return;
+        }
+        const drawer = document.getElementById('side-drawer');
+        if (drawer && drawer.classList.contains('open')) closeSideDrawer();
+      }
+    });
 
     /* =========================================================================
        6. 32-BIT MOUNT SINAI WORLD, KIDS DAYTIME THEME & 3 SUMMIT CELEBRATIONS
@@ -2803,6 +3095,12 @@
       results: [],
       timerInterval: null,
       timeLeft: 30,
+      questionDuration: 30,
+      activeScreen: 'screen-start',
+      timerPausedForOverlay: false,
+      pendingExitAction: null,
+      questionTransitioning: false,
+      pendingLearnTimeout: null,
       mcqWrongAttempts: 0,
       mcqLocked: false,
       orderShuffled: [],
@@ -2813,6 +3111,22 @@
       matchSolvedRights: [],
       matchMistakes: 0
     };
+
+    // Subtle mobile haptic feedback helper
+    function vibrateTap(pattern) {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
+
+    const MATCH_PAIR_STYLES = [
+      { box: 'bg-emerald-500/25 border-emerald-400/80 text-emerald-100 kids-dark-text', badge: 'bg-emerald-400 text-slate-950' },
+      { box: 'bg-sky-500/25 border-sky-400/80 text-sky-100 kids-dark-text', badge: 'bg-sky-400 text-slate-950' },
+      { box: 'bg-purple-500/25 border-purple-400/80 text-purple-100 kids-dark-text', badge: 'bg-purple-400 text-slate-950' },
+      { box: 'bg-amber-500/25 border-amber-400/80 text-amber-100 kids-dark-text', badge: 'bg-amber-400 text-slate-950' }
+    ];
 
     const STATIONS = [
       { min: 0,   label: '⛺ מחנה ישראל',  id: 'alt-st-0' },
@@ -2853,6 +3167,7 @@
     }
 
     function showScreen(screenId) {
+      state.activeScreen = screenId;
       ['screen-start', 'screen-archive', 'screen-question', 'screen-learn', 'screen-summary'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', id !== screenId);
@@ -2868,11 +3183,80 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function returnHome() {
-      SFX.click();
+    function isMidGame() {
+      return state.activeScreen === 'screen-question' || state.activeScreen === 'screen-learn' || state.questionTransitioning;
+    }
+
+    function pauseTimerIfRunning() {
+      if (state.activeScreen === 'screen-question' && state.timerInterval) {
+        stopTimer();
+        state.timerPausedForOverlay = true;
+      }
+    }
+
+    function resumeTimerIfPaused() {
+      if (state.timerPausedForOverlay) {
+        state.timerPausedForOverlay = false;
+        if (state.activeScreen === 'screen-question' && state.timeLeft > 0 && !state.questionTransitioning) {
+          startTimer(state.questionDuration, true);
+        }
+      }
+    }
+
+    function resetMidGameState() {
+      if (state.pendingLearnTimeout) {
+        clearTimeout(state.pendingLearnTimeout);
+        state.pendingLearnTimeout = null;
+      }
+      state.questionTransitioning = false;
+      state.timerPausedForOverlay = false;
+      state.pendingExitAction = null;
       stopTimer();
+    }
+
+    function openExitConfirmModal(onConfirm, confirmLabel = 'צא למסך הבית') {
+      pauseTimerIfRunning();
+      state.pendingExitAction = onConfirm;
+      const confirmBtn = document.getElementById('exit-confirm-btn');
+      if (confirmBtn) confirmBtn.textContent = confirmLabel;
+      const modal = document.getElementById('exit-confirm-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+      } else if (typeof onConfirm === 'function') {
+        resetMidGameState();
+        onConfirm();
+      }
+    }
+
+    function returnHome(force = false) {
+      SFX.click();
+      if (!force && isMidGame()) {
+        openExitConfirmModal(() => returnHome(true), 'צא למסך הבית');
+        return;
+      }
+      resetMidGameState();
       renderProfileUI();
       showScreen('screen-start');
+    }
+
+    function cancelExitGame() {
+      SFX.click();
+      state.pendingExitAction = null;
+      const modal = document.getElementById('exit-confirm-modal');
+      if (modal) modal.classList.add('hidden');
+      resumeTimerIfPaused();
+    }
+
+    function confirmExitGame() {
+      const modal = document.getElementById('exit-confirm-modal');
+      if (modal) modal.classList.add('hidden');
+      const action = state.pendingExitAction;
+      resetMidGameState();
+      if (typeof action === 'function') {
+        action();
+      } else {
+        returnHome(true);
+      }
     }
 
     function stopTimer() {
@@ -2882,9 +3266,12 @@
       }
     }
 
-    function startTimer() {
+    function startTimer(duration = 30, resume = false) {
       stopTimer();
-      state.timeLeft = 30;
+      if (!resume) {
+        state.questionDuration = duration;
+        state.timeLeft = duration;
+      }
       renderTimerUI();
 
       state.timerInterval = setInterval(() => {
@@ -2898,7 +3285,8 @@
     }
 
     function renderTimerUI() {
-      const pct = (state.timeLeft / 30) * 100;
+      const totalDur = state.questionDuration || 30;
+      const pct = Math.max(0, Math.min(100, (state.timeLeft / totalDur) * 100));
       const bar = document.getElementById('hud-timer-bar');
       const txt = document.getElementById('hud-timer-text');
       bar.style.width = `${pct}%`;
@@ -2907,10 +3295,10 @@
       bar.classList.remove('bg-emerald-400', 'bg-amber-400', 'bg-rose-500');
       txt.classList.remove('text-emerald-300', 'text-amber-300', 'text-rose-400');
 
-      if (state.timeLeft > 12) {
+      if (state.timeLeft > totalDur * 0.4) {
         bar.classList.add('bg-emerald-400');
         txt.classList.add('text-emerald-300');
-      } else if (state.timeLeft > 5) {
+      } else if (state.timeLeft > 6) {
         bar.classList.add('bg-amber-400');
         txt.classList.add('text-amber-300');
       } else {
@@ -2923,6 +3311,13 @@
       initAudio();
       SFX.click();
       stopTimer();
+      if (state.pendingLearnTimeout) {
+        clearTimeout(state.pendingLearnTimeout);
+        state.pendingLearnTimeout = null;
+      }
+      state.questionTransitioning = false;
+      state.timerPausedForOverlay = false;
+      state.pendingExitAction = null;
 
       const parsha = getParshaById(parshaId);
       state.activeParshaId = parsha.id;
@@ -3077,13 +3472,15 @@
         renderMatchGrid();
       }
 
+      // 45 seconds for longer multi-item question types, 30 seconds for shorter ones
+      const isLongQ = (q.type === 'tf' || q.type === 'match' || q.type === 'order');
       showScreen('screen-question');
-      startTimer();
+      startTimer(isLongQ ? 45 : 30);
     }
 
     /* --- MCQ & FILL-IN-THE-VERSE (100 / 50 / 25 / 0) --- */
     function handleMcqChoice(choiceIdx, btnEl) {
-      if (state.mcqLocked) return;
+      if (state.mcqLocked || state.questionTransitioning) return;
       const q = state.questions[state.currentIndex];
       const tiers = [100, 50, 25, 0];
 
@@ -3092,17 +3489,19 @@
         stopTimer();
         btnEl.classList.add('btn-option-correct');
         SFX.correct();
+        vibrateTap(20);
 
         const gained = tiers[Math.min(state.mcqWrongAttempts, tiers.length - 1)];
         const note = state.mcqWrongAttempts === 0
           ? 'תשובה מדויקת בניסיון הראשון!'
           : `תשובה נכונה בניסיון ${state.mcqWrongAttempts + 1}`;
-        setTimeout(() => completeQuestion(gained, note), 300);
+        setTimeout(() => completeQuestion(gained, note), 240);
       } else {
         state.mcqWrongAttempts++;
         btnEl.disabled = true;
         btnEl.classList.add('btn-option-wrong', 'animate-shake');
         SFX.wrong();
+        vibrateTap([35, 30, 35]);
 
         const nextSteps = tiers[Math.min(state.mcqWrongAttempts, tiers.length - 1)];
         document.getElementById('q-steps-hint').textContent = `ניסיון הבא: ${nextSteps} צעדים`;
@@ -3112,13 +3511,14 @@
           stopTimer();
           const correctBtn = document.getElementById(`mcq-opt-${q.correctIndex}`);
           if (correctBtn) correctBtn.classList.add('btn-option-correct');
-          setTimeout(() => completeQuestion(0, 'נגמרו הניסיונות לשאלה זו'), 450);
+          setTimeout(() => completeQuestion(0, 'נגמרו הניסיונות לשאלה זו'), 380);
         }
       }
     }
 
     /* --- NUMERIC (100 / 75 / 50 / 0) --- */
     function submitNumeric() {
+      if (state.questionTransitioning) return;
       const inp = document.getElementById('num-input');
       if (!inp) return;
       const raw = inp.value.trim();
@@ -3179,6 +3579,7 @@
     }
 
     function submitOrder() {
+      if (state.questionTransitioning) return;
       stopTimer();
       let exact = 0;
       state.orderSelected.forEach((shuffledIdx, chosenPos) => {
@@ -3230,6 +3631,7 @@
     }
 
     function submitTF() {
+      if (state.questionTransitioning) return;
       stopTimer();
       const q = state.questions[state.currentIndex];
       let correct = 0;
@@ -3253,15 +3655,19 @@
       leftCol.className = 'flex flex-col gap-2';
 
       q.pairs.forEach((p, rIdx) => {
-        const solved = state.matchSolvedRights.includes(rIdx);
+        const solvedOrder = state.matchSolvedRights.indexOf(rIdx);
+        const solved = solvedOrder !== -1;
         const selected = state.matchSelectedRight === rIdx;
+        const styleObj = solved ? MATCH_PAIR_STYLES[solvedOrder % MATCH_PAIR_STYLES.length] : null;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.disabled = solved;
-        btn.className = `btn-option p-2.5 text-xs font-extrabold text-center min-h-[52px] flex items-center justify-center ${
-          solved ? 'btn-option-correct opacity-75' : (selected ? 'btn-option-selected' : '')
+        btn.className = `btn-option p-2.5 text-xs font-extrabold text-center min-h-[52px] flex items-center justify-center gap-1.5 ${
+          solved ? `${styleObj.box} cursor-default` : (selected ? 'btn-option-selected' : '')
         }`;
-        btn.textContent = p.right;
+        btn.innerHTML = solved
+          ? `<span class="w-5 h-5 shrink-0 rounded-full text-[11px] font-extrabold flex items-center justify-center ${styleObj.badge}">${solvedOrder + 1}</span><span class="leading-tight">${escHtml(p.right)}</span>`
+          : `<span>${escHtml(p.right)}</span>`;
         btn.onclick = () => {
           SFX.click();
           state.matchSelectedRight = rIdx;
@@ -3271,15 +3677,19 @@
       });
 
       state.matchLeftShuffled.forEach((item, lIdx) => {
-        const solved = state.matchSolvedRights.includes(item.pairIdx);
+        const solvedOrder = state.matchSolvedRights.indexOf(item.pairIdx);
+        const solved = solvedOrder !== -1;
+        const styleObj = solved ? MATCH_PAIR_STYLES[solvedOrder % MATCH_PAIR_STYLES.length] : null;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.id = `match-l-${lIdx}`;
         btn.disabled = solved;
-        btn.className = `btn-option p-2.5 text-xs font-bold text-center min-h-[52px] flex items-center justify-center leading-tight ${
-          solved ? 'btn-option-correct opacity-75' : ''
+        btn.className = `btn-option p-2.5 text-xs font-bold text-center min-h-[52px] flex items-center justify-center gap-1.5 leading-tight ${
+          solved ? `${styleObj.box} cursor-default` : ''
         }`;
-        btn.textContent = item.text;
+        btn.innerHTML = solved
+          ? `<span class="w-5 h-5 shrink-0 rounded-full text-[11px] font-extrabold flex items-center justify-center ${styleObj.badge}">${solvedOrder + 1}</span><span class="leading-tight">${escHtml(item.text)}</span>`
+          : `<span>${escHtml(item.text)}</span>`;
         btn.onclick = () => handleMatchLeftClick(item.pairIdx, btn);
         leftCol.appendChild(btn);
       });
@@ -3289,29 +3699,38 @@
     }
 
     function handleMatchLeftClick(targetPairIdx, btnEl) {
+      if (state.questionTransitioning) return;
       if (state.matchSelectedRight === null) {
         showToast('בחרו קודם פריט מהעמודה הימנית');
         return;
       }
       if (state.matchSelectedRight === targetPairIdx) {
         SFX.correct();
+        vibrateTap(18);
         state.matchSolvedRights.push(targetPairIdx);
         state.matchSelectedRight = null;
         renderMatchGrid();
 
-        if (state.matchSolvedRights.length === 4) {
+        const q = state.questions[state.currentIndex];
+        const totalPairs = (q && Array.isArray(q.pairs)) ? q.pairs.length : 4;
+        if (state.matchSolvedRights.length === totalPairs) {
           stopTimer();
-          const gained = Math.max(25, 100 - state.matchMistakes * 25);
+          // Strict 0 floor: 4 or more mistakes yield 0 steps
+          const gained = Math.max(0, 100 - state.matchMistakes * 25);
           const note = state.matchMistakes === 0
             ? 'חיברת את כל 4 הזוגות ללא טעות!'
-            : `השלמת את כל הזוגות עם ${state.matchMistakes} טעויות`;
-          setTimeout(() => completeQuestion(gained, note), 300);
+            : (gained === 0
+                ? `השלמת את כל הזוגות עם ${state.matchMistakes} טעויות (0 צעדים הפעם)`
+                : `השלמת את כל הזוגות עם ${state.matchMistakes} טעויות`);
+          setTimeout(() => completeQuestion(gained, note), 260);
         }
       } else {
         SFX.wrong();
+        vibrateTap([35, 30, 35]);
         state.matchMistakes++;
         btnEl.classList.add('btn-option-wrong', 'animate-shake');
-        document.getElementById('q-steps-hint').textContent = `טעויות: ${state.matchMistakes}`;
+        const potential = Math.max(0, 100 - state.matchMistakes * 25);
+        document.getElementById('q-steps-hint').textContent = `טעויות: ${state.matchMistakes} • פוטנציאל: ${potential} צעדים`;
         setTimeout(() => {
           btnEl.classList.remove('btn-option-wrong', 'animate-shake');
         }, 420);
@@ -3319,17 +3738,86 @@
     }
 
     function handleTimeout() {
+      if (state.questionTransitioning) return;
+      const q = state.questions[state.currentIndex];
+      const dur = state.questionDuration || 30;
+
+      // Award fair partial credit for progress already made before time ran out
+      if (q.type === 'tf') {
+        let correct = 0;
+        let answered = 0;
+        q.statements.forEach((st, i) => {
+          if (state.tfAnswers[i] !== null && state.tfAnswers[i] !== undefined) {
+            answered++;
+            if (state.tfAnswers[i] === st.isTrue) correct++;
+          }
+        });
+        const gained = correct * 25;
+        if (gained > 0) SFX.correct(); else SFX.wrong();
+        const note = answered > 0
+          ? `תם הזמן (${dur} שנ׳) — קיבלת ניקוד חלקי על ${correct} מתוך 4 היגדים נכונים`
+          : `תם הזמן לשאלה זו (${dur} שניות)`;
+        completeQuestion(gained, note);
+        return;
+      }
+
+      if (q.type === 'match') {
+        const solvedCount = state.matchSolvedRights.length;
+        const gained = Math.max(0, solvedCount * 25 - state.matchMistakes * 25);
+        if (gained > 0) SFX.correct(); else SFX.wrong();
+        const note = solvedCount > 0
+          ? `תם הזמן (${dur} שנ׳) — חיברת ${solvedCount} זוגות (${state.matchMistakes} טעויות)`
+          : `תם הזמן לשאלה זו (${dur} שניות)`;
+        completeQuestion(gained, note);
+        return;
+      }
+
+      if (q.type === 'order') {
+        let exact = 0;
+        state.orderSelected.forEach((shuffledIdx, chosenPos) => {
+          if (state.orderShuffled[shuffledIdx] && state.orderShuffled[shuffledIdx].correctIdx === chosenPos) exact++;
+        });
+        const scoreMap = { 0: 0, 1: 25, 2: 50, 3: 75, 4: 100 };
+        const gained = scoreMap[exact] || 0;
+        if (gained > 0) SFX.correct(); else SFX.wrong();
+        const note = state.orderSelected.length > 0
+          ? `תם הזמן (${dur} שנ׳) — ${exact} מתוך 4 אירועים שסימנת היו במקום המדויק`
+          : `תם הזמן לשאלה זו (${dur} שניות)`;
+        completeQuestion(gained, note);
+        return;
+      }
+
+      if (q.type === 'numeric') {
+        const inp = document.getElementById('num-input');
+        const raw = inp ? inp.value.trim() : '';
+        if (raw !== '' && !isNaN(Number(raw))) {
+          const val = Number(raw);
+          const diff = Math.abs(val - q.answer);
+          let gained = 0;
+          if (diff === 0) gained = 100;
+          else if (diff <= q.closeRange) gained = 75;
+          else if (diff <= q.midRange) gained = 50;
+          if (gained > 0) SFX.correct(); else SFX.wrong();
+          completeQuestion(gained, `תם הזמן — נשלחה התשובה שהקלדת (${val})`);
+          return;
+        }
+      }
+
       SFX.wrong();
-      completeQuestion(0, 'תם הזמן לשאלה זו (30 שניות)');
+      completeQuestion(0, `תם הזמן לשאלה זו (${dur} שניות)`);
     }
 
     function completeQuestion(gained, userNote) {
+      if (state.questionTransitioning) return;
+      state.questionTransitioning = true;
+
       const q = state.questions[state.currentIndex];
       const prevSteps = state.totalSteps;
       state.totalSteps += gained;
       state.results.push({ qIndex: state.currentIndex, gained });
 
       updateHUD();
+      vibrateTap(gained >= 100 ? [25, 35, 45] : gained > 0 ? 22 : [45, 30, 45]);
       triggerClimbAnimation(prevSteps, state.totalSteps, gained);
 
       const banner = document.getElementById('learn-banner');
@@ -3380,7 +3868,14 @@
         ? '<span>למסך הסיכום והפסגה</span><span>◀</span>'
         : '<span>לשאלה הבאה</span><span>←</span>';
 
-      showScreen('screen-learn');
+      // Brief balanced peek (0.42s) so player catches Moses starting his climb without delaying the flow
+      document.getElementById('screen-question').classList.add('hidden');
+      document.getElementById('hud-timer-row').classList.add('hidden');
+      state.pendingLearnTimeout = setTimeout(() => {
+        state.pendingLearnTimeout = null;
+        state.questionTransitioning = false;
+        showScreen('screen-learn');
+      }, 420);
     }
 
     function nextQuestion() {
@@ -3401,7 +3896,13 @@
       let saveScorePromise = Promise.resolve(null);
       if (!state.isPractice) {
         playerProfile.records[recKey] = { steps: state.totalSteps, date: new Date().toISOString() };
-        if (parsha.isCurrent) playerProfile.streak = (playerProfile.streak || 0) + 1;
+        if (parsha.isCurrent && playerProfile.lastStreakParshaId !== parsha.id) {
+          const now = Date.now();
+          const streakExpired = playerProfile.lastStreakAt > 0 && (now - playerProfile.lastStreakAt) > STREAK_MAX_GAP_MS;
+          playerProfile.streak = streakExpired ? 1 : (playerProfile.streak || 0) + 1;
+          playerProfile.lastStreakParshaId = parsha.id;
+          playerProfile.lastStreakAt = now;
+        }
         if (state.totalSteps > (playerProfile.bestSteps || 0)) playerProfile.bestSteps = state.totalSteps;
         saveProfile();
 
@@ -4371,20 +4872,42 @@
         headerLogo.innerHTML = createVayomerLogoSVG();
       }
 
-      const nickInp = document.getElementById('nickname-input');
-      if (nickInp) {
-        nickInp.addEventListener('keydown', e => { if (e.key === 'Enter') saveNickname(); });
-      }
-      const adminPassInp = document.getElementById('admin-pass-input');
-      if (adminPassInp) {
-        adminPassInp.addEventListener('keydown', e => { if (e.key === 'Enter') adminLogin(); });
-      }
-
+      loadCloudCache();
       loadProfile();
       applyModeUI();
       resizeCanvas();
       animateLoop();
       initCloudBindings();
+
+      // Enable Enter key submission for nickname and admin login fields
+      const nickInp = document.getElementById('nickname-input');
+      if (nickInp) {
+        nickInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            saveNickname();
+          }
+        });
+      }
+      ['admin-email-input', 'admin-pass-input'].forEach(id => {
+        const inp = document.getElementById(id);
+        if (inp) {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              adminLogin();
+            }
+          });
+        }
+      });
+
+      // Safety fallback: unlock start button if cloud sync is offline or slow
+      setTimeout(() => {
+        if (isSyncingCloudParsha) {
+          isSyncingCloudParsha = false;
+          renderProfileUI();
+        }
+      }, 2200);
 
       // Auto-open secret admin modal if URL includes ?admin
       try {
