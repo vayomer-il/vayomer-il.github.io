@@ -390,6 +390,47 @@
       border-left-color: rgba(245, 158, 11, 0.65);
       color: #0f172a;
     }
+
+    /* ========================================================= */
+    /* SHABBAT TABLE PRINTABLE MODE (@media print)               */
+    /* ========================================================= */
+    #shabbat-print-area {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      body > *:not(#shabbat-print-area) {
+        display: none !important;
+      }
+      #shabbat-print-area {
+        display: block !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-family: 'Heebo', sans-serif;
+        width: 100%;
+      }
+      .print-page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-q-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        border: 1.2px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 9px 12px;
+        margin-bottom: 9px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -406,7 +447,7 @@
     <div class="max-w-[500px] mx-auto flex items-center justify-between gap-2">
       <!-- Unified SVG Logo Slot + Home Button -->
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openSideDrawer()" aria-label="פתח תפריט" title="תפריט"
+        <button id="hud-menu-btn" type="button" onclick="openSideDrawer()" aria-label="פתח תפריט" title="תפריט"
           class="w-8 h-8 rounded-lg bg-slate-800/85 kids-surface border border-slate-600/60 flex items-center justify-center text-base font-extrabold text-amber-300 kids-dark-text hover:border-amber-400/70 transition cursor-pointer shrink-0">
           ☰
         </button>
@@ -574,6 +615,11 @@
           </button>
         </div>
 
+        <!-- 5 Chumashim Filter Bar -->
+        <div id="archive-chumash-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <!-- Populated dynamically by renderArchive() -->
+        </div>
+
         <!-- Scrollable Torah Container -->
         <div id="torah-frame" class="torah-frame-sephardic">
           <div class="flex items-stretch gap-1.5">
@@ -648,6 +694,11 @@
 
         <button id="btn-next-q" type="button" onclick="nextQuestion()" class="btn-primary w-full py-3.5 text-base font-extrabold flex items-center justify-center gap-2">
           <span>לשאלה הבאה ←</span>
+        </button>
+
+        <button type="button" onclick="openFeedbackModal('bug', true)"
+          class="text-[11px] font-bold text-slate-400 hover:text-amber-300 kids-muted-text transition text-center py-0.5 cursor-pointer bg-transparent border-0">
+          ⚠️ מצאת טעות בשאלה או בפסוק? דווח לנו
         </button>
       </section>
 
@@ -767,7 +818,7 @@
       <!-- Admin Dashboard View -->
       <div id="admin-dashboard-view" class="hidden p-4 sm:p-5 flex flex-col gap-4">
         <!-- Navigation Tabs -->
-        <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
           <button id="admin-nav-stats" type="button" onclick="switchAdminTab('stats')"
             class="py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer bg-amber-400 text-slate-950">
             📊 סטטיסטיקות
@@ -779,6 +830,11 @@
           <button id="admin-nav-editor" type="button" onclick="switchAdminTab('editor')"
             class="py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white">
             ➕ עורך חידונים
+          </button>
+          <button id="admin-nav-feedback" type="button" onclick="switchAdminTab('feedback')"
+            class="py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white flex items-center justify-center gap-1.5">
+            <span>📬 משוב</span>
+            <span id="admin-feedback-badge" class="hidden bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums leading-none">0</span>
           </button>
         </div>
 
@@ -917,6 +973,26 @@
           </div>
           <div id="admin-editor-msg" class="hidden text-xs font-bold rounded-xl px-3 py-2"></div>
         </div>
+
+        <!-- TAB 4: FEEDBACK & ERROR REPORTS INBOX -->
+        <div id="admin-tab-feedback" class="hidden flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-amber-300">הצעות לשיפור ודיווחים מהשחקנים</h3>
+            <div class="flex items-center gap-2">
+              <select id="admin-filter-feedback" onchange="renderAdminFeedbackList()"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                <option value="all">הכול</option>
+                <option value="bug">⚠️ דיווחי טעויות בלבד</option>
+                <option value="suggestion">💡 הצעות לשיפור בלבד</option>
+              </select>
+              <button type="button" onclick="refreshAdminData()"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+                🔄 רענן
+              </button>
+            </div>
+          </div>
+          <div id="admin-feedback-list" class="flex flex-col gap-2 max-h-96 overflow-y-auto pr-1 text-xs"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -958,6 +1034,24 @@
         <div class="flex flex-col text-right">
           <span>ארכיון הפרשות</span>
           <span class="text-[11px] font-normal opacity-75">שחקו בכל פרשות השנה</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="drawerAction('shabbat-print')"
+        class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
+        <span class="text-lg">🕯️</span>
+        <div class="flex flex-col text-right">
+          <span>מצב שולחן שבת (להדפסה)</span>
+          <span class="text-[11px] font-normal opacity-75">דף חידון A4 + עמוד תשובות</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="drawerAction('feedback')"
+        class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
+        <span class="text-lg">💬</span>
+        <div class="flex flex-col text-right">
+          <span>הצעה לשיפור / דיווח על טעות</span>
+          <span class="text-[11px] font-normal opacity-75">רעיון חדש או תיקון בשאלה</span>
         </div>
       </button>
 
@@ -1006,6 +1100,155 @@
       </div>
     </div>
   </div>
+
+  <!-- Shabbat Table Printable Modal -->
+  <div id="shabbat-print-modal" class="hidden fixed inset-0 z-[58] bg-slate-950/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
+    <div class="glass-card max-w-lg w-full my-auto p-4 sm:p-5 flex flex-col gap-3.5 fade-up">
+      <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🕯️</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">מצב שולחן שבת (להדפסה)</h3>
+            <p class="text-[11px] font-bold text-slate-300 kids-muted-text">דף A4 נקי וחסכוני בדיו למשחק משפחתי בלי מסכים</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeShabbatPrintModal()" aria-label="סגור"
+          class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-600/60 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Controls: Parsha Select + Track Select -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="shabbat-parsha-select" class="block text-xs font-bold text-slate-300 kids-muted-text mb-1">בחירת פרשה</label>
+          <select id="shabbat-parsha-select" onchange="renderShabbatPreview()"
+            class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl px-3 py-2 text-sm font-bold text-white kids-dark-text outline-none">
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 kids-muted-text mb-1">בחירת מסלול</label>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
+            <button id="shabbat-track-adults" type="button" onclick="setShabbatPrintTrack('adults')"
+              class="py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950">
+              🏔️ מבוגרים
+            </button>
+            <button id="shabbat-track-kids" type="button" onclick="setShabbatPrintTrack('kids')"
+              class="py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
+              🌟 ילדים
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Include Answers Page Toggle -->
+      <label class="flex items-center gap-2.5 bg-slate-900/65 kids-surface border border-amber-400/30 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-100 kids-dark-text cursor-pointer select-none">
+        <input id="shabbat-include-answers" type="checkbox" checked onchange="renderShabbatPreview()" class="w-4 h-4 accent-amber-400 shrink-0" />
+        <span>צרף עמוד 2 נפרד עם תשובות, פסוקים והסברים למנחה השולחן</span>
+      </label>
+
+      <!-- Live Worksheet Preview List -->
+      <div class="bg-slate-950/65 kids-surface border border-slate-700/60 rounded-xl p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 kids-dark-text">
+          <span id="shabbat-preview-title">תצוגה מקדימה • 7 שאלות</span>
+          <span id="shabbat-preview-pages" class="text-[11px] opacity-80">2 עמודי A4</span>
+        </div>
+        <div id="shabbat-preview-list" class="flex flex-col gap-1 max-h-44 overflow-y-auto text-xs text-slate-200 kids-dark-text pr-0.5">
+        </div>
+      </div>
+
+      <!-- Print Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button type="button" onclick="executeShabbatPrint()"
+          class="btn-primary flex-1 py-3 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2">
+          <span>🖨️</span>
+          <span>הדפס / שמור כ-PDF</span>
+        </button>
+        <button type="button" onclick="closeShabbatPrintModal()"
+          class="btn-option sm:w-28 py-3 text-sm font-bold">
+          ביטול
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback & Error Report Modal -->
+  <div id="feedback-modal" class="hidden fixed inset-0 z-[59] bg-slate-950/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
+    <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
+      <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💬</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">הצעות לשיפור ודיווח על טעות</h3>
+            <p class="text-[11px] font-bold text-slate-300 kids-muted-text">כל משוב עוזר לנו לשפר את ויאמר!</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeFeedbackModal()" aria-label="סגור"
+          class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-600/60 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Category Toggle -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
+        <button id="fb-cat-suggestion" type="button" onclick="setFeedbackCategory('suggestion')"
+          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow">
+          💡 הצעה לשיפור
+        </button>
+        <button id="fb-cat-bug" type="button" onclick="setFeedbackCategory('bug')"
+          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
+          ⚠️ דיווח על טעות
+        </button>
+      </div>
+
+      <!-- Auto-attached Question Context Pill (visible when opened from Learning screen) -->
+      <div id="fb-context-box" class="hidden bg-amber-400/15 border border-amber-400/45 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-amber-300 kids-dark-text opacity-85">הקשר שצורף אוטומטית:</div>
+          <div id="fb-context-text" class="font-extrabold text-amber-100 kids-dark-text truncate"></div>
+        </div>
+        <button type="button" onclick="clearFeedbackContext()" title="הסר הקשר"
+          class="text-xs font-extrabold opacity-75 hover:opacity-100 px-1.5 py-0.5 cursor-pointer bg-transparent border-0 text-amber-200 kids-dark-text">
+          ✕
+        </button>
+      </div>
+
+      <!-- Optional Sender Name -->
+      <div>
+        <label for="fb-name-input" class="block text-xs font-bold text-slate-300 kids-muted-text mb-1">שם (אופציונלי)</label>
+        <input id="fb-name-input" type="text" maxlength="30" placeholder="איך לקרוא לך?"
+          class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl px-3 py-2 text-sm font-bold text-white kids-dark-text outline-none" />
+      </div>
+
+      <!-- Message Textarea -->
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="fb-msg-input" class="text-xs font-bold text-slate-300 kids-muted-text">הודעה</label>
+          <span id="fb-char-count" class="text-[11px] font-bold text-slate-400 kids-muted-text tabular-nums">0/600</span>
+        </div>
+        <textarea id="fb-msg-input" rows="4" maxlength="600" oninput="updateFeedbackCharCount()"
+          placeholder="ספר לנו על רעיון לשיפור או על טעות שמצאת..."
+          class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl p-3 text-sm text-white kids-dark-text outline-none resize-none leading-relaxed"></textarea>
+      </div>
+
+      <div id="fb-error-box" class="hidden text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-500/40 rounded-xl px-3 py-2"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button id="fb-submit-btn" type="button" onclick="submitFeedbackForm()"
+          class="btn-primary flex-1 py-3 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2">
+          <span>📨</span>
+          <span>שלח הודעה</span>
+        </button>
+        <button type="button" onclick="closeFeedbackModal()"
+          class="btn-option sm:w-28 py-3 text-sm font-bold">
+          ביטול
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Ink-Friendly Printable Container (Visible only in @media print) -->
+  <div id="shabbat-print-area" dir="rtl"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast-box bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xl border border-emerald-200">
@@ -1138,6 +1381,42 @@
             currentParshaId: parshaId,
             updatedAt: Date.now()
           });
+        },
+        async submitFeedback(data) {
+          const docRef = await addDoc(collection(db, "feedback"), {
+            category: data.category === "bug" ? "bug" : "suggestion",
+            message: String(data.message || "").trim().slice(0, 600),
+            senderName: String(data.senderName || "").trim().slice(0, 30),
+            context: String(data.context || "").trim().slice(0, 140),
+            parshaId: String(data.parshaId || "").slice(0, 40),
+            mode: data.mode === "kids" ? "kids" : "adults",
+            createdAt: Date.now()
+          });
+          return docRef.id;
+        },
+        async fetchFeedback() {
+          const snap = await getDocs(collection(db, "feedback"));
+          const items = [];
+          snap.forEach(dSnap => {
+            const d = dSnap.data();
+            if (d) {
+              items.push({
+                id: dSnap.id,
+                category: d.category === "bug" ? "bug" : "suggestion",
+                message: d.message || "",
+                senderName: d.senderName || "אורח",
+                context: d.context || "",
+                parshaId: d.parshaId || "",
+                mode: d.mode || "adults",
+                createdAt: Number(d.createdAt) || 0
+              });
+            }
+          });
+          items.sort((a, b) => b.createdAt - a.createdAt);
+          return items;
+        },
+        async deleteFeedback(fbId) {
+          await deleteDoc(doc(db, "feedback", fbId));
         }
       };
 
@@ -2132,11 +2411,415 @@
         } else {
           openArchive();
         }
+      } else if (action === 'shabbat-print') {
+        openShabbatPrintModal();
+      } else if (action === 'feedback') {
+        openFeedbackModal('suggestion', false);
+      }
+    }
+
+    /* =========================================================================
+       5.6. SHABBAT TABLE PRINTABLE WORKSHEET GENERATOR (A4 + Answer Key)
+       ========================================================================= */
+    let shabbatPrintTrack = 'adults';
+
+    function openShabbatPrintModal() {
+      SFX.click();
+      pauseTimerIfRunning();
+      shabbatPrintTrack = playerProfile.mode === 'kids' ? 'kids' : 'adults';
+
+      const sel = document.getElementById('shabbat-parsha-select');
+      if (sel) {
+        sel.innerHTML = PARSHIOT_DB.map(p =>
+          `<option value="${escHtml(p.id)}" ${p.id === CURRENT_PARSHA_ID ? 'selected' : ''}>פרשת ${escHtml(p.name)}${p.isCurrent ? ' (פרשת השבוע)' : ''}</option>`
+        ).join('');
+      }
+
+      updateShabbatTrackButtonsUI();
+      renderShabbatPreview();
+
+      const modal = document.getElementById('shabbat-print-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeShabbatPrintModal() {
+      const modal = document.getElementById('shabbat-print-modal');
+      if (modal) modal.classList.add('hidden');
+      resumeTimerIfPaused();
+    }
+
+    function setShabbatPrintTrack(track) {
+      SFX.click();
+      shabbatPrintTrack = track === 'kids' ? 'kids' : 'adults';
+      updateShabbatTrackButtonsUI();
+      renderShabbatPreview();
+    }
+
+    function updateShabbatTrackButtonsUI() {
+      const btnA = document.getElementById('shabbat-track-adults');
+      const btnK = document.getElementById('shabbat-track-kids');
+      if (btnA) {
+        btnA.className = shabbatPrintTrack === 'adults'
+          ? 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow'
+          : 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
+      }
+      if (btnK) {
+        btnK.className = shabbatPrintTrack === 'kids'
+          ? 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-500 text-white shadow'
+          : 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
+      }
+    }
+
+    function getShabbatSelectedData() {
+      const sel = document.getElementById('shabbat-parsha-select');
+      const parshaId = sel ? sel.value : CURRENT_PARSHA_ID;
+      const parsha = getParshaById(parshaId);
+      const questions = (parsha && parsha.tracks && parsha.tracks[shabbatPrintTrack])
+        ? parsha.tracks[shabbatPrintTrack]
+        : (parsha && parsha.tracks ? parsha.tracks.adults : []);
+      const includeAnswers = Boolean(document.getElementById('shabbat-include-answers')?.checked);
+      return { parsha, questions, includeAnswers };
+    }
+
+    function renderShabbatPreview() {
+      const { parsha, questions, includeAnswers } = getShabbatSelectedData();
+      const titleEl = document.getElementById('shabbat-preview-title');
+      const pagesEl = document.getElementById('shabbat-preview-pages');
+      const listEl = document.getElementById('shabbat-preview-list');
+      if (!parsha || !listEl) return;
+
+      const trackLabel = shabbatPrintTrack === 'kids' ? 'מסלול ילדים' : 'מסלול מבוגרים';
+      if (titleEl) titleEl.textContent = `פרשת ${parsha.name} • ${trackLabel} (${questions.length} שאלות)`;
+      if (pagesEl) pagesEl.textContent = includeAnswers ? '2 עמודי A4 (שאלות + תשובות)' : 'עמוד A4 אחד (שאלות בלבד)';
+
+      const typeNames = {
+        mcq: 'אמריקאית',
+        fill: 'השלם את הפסוק',
+        numeric: 'הערכה מספרית',
+        tf: 'נכון / לא נכון',
+        match: 'התאמת זוגות',
+        order: 'סידור אירועים'
+      };
+
+      listEl.innerHTML = questions.map((q, idx) => `
+        <div class="flex items-start gap-2 py-1 border-b border-slate-700/35 last:border-0">
+          <span class="font-extrabold text-amber-400 kids-dark-text shrink-0">${idx + 1}.</span>
+          <span class="flex-1 leading-snug">${escHtml(q.question)}</span>
+          <span class="text-[10px] opacity-70 shrink-0">${typeNames[q.type] || ''}</span>
+        </div>
+      `).join('');
+    }
+
+    function buildShabbatPrintHTML() {
+      const { parsha, questions, includeAnswers } = getShabbatSelectedData();
+      const trackLabel = shabbatPrintTrack === 'kids' ? 'מסלול ילדים 🌟' : 'מסלול מבוגרים 🏔️';
+      const hebrewLetters = ['א׳', 'ב׳', 'ג׳', 'ד׳'];
+
+      // Deterministic shuffle helper so worksheet items aren't in obvious solved order
+      const shuffleForPrint = (arr, seed) => {
+        const copy = arr.map((v, i) => ({ v, i }));
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = (seed + i * 7) % (i + 1);
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        if (copy.length > 1 && copy.every((it, idx) => it.i === idx)) {
+          [copy[0], copy[1]] = [copy[1], copy[0]];
+        }
+        return copy;
+      };
+
+      const questionsHtml = questions.map((q, idx) => {
+        let bodyHtml = '';
+        if (q.type === 'mcq' || q.type === 'fill') {
+          const tplHtml = q.type === 'fill' && q.verseTemplate
+            ? `<div class="font-verse" style="font-size:16px;font-weight:700;background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #b45309;padding:6px 10px;border-radius:6px;margin:6px 0;">״${escHtml(q.verseTemplate)}״</div>`
+            : '';
+          bodyHtml = `${tplHtml}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:6px;font-size:13px;">
+              ${(q.options || []).map((opt, oi) => `<div>☐ <b>${hebrewLetters[oi] || (oi + 1)}.</b> ${escHtml(opt)}</div>`).join('')}
+            </div>`;
+        } else if (q.type === 'numeric') {
+          bodyHtml = `<div style="margin-top:8px;font-size:13px;">תשובה מספרית: ______________________ <span style="color:#64748b;font-size:11px;">(בול: 100 | ±${q.closeRange}: 75 | ±${q.midRange}: 50)</span></div>`;
+        } else if (q.type === 'tf') {
+          bodyHtml = `<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;">
+            ${(q.statements || []).map(st => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed #e2e8f0;padding-bottom:3px;">
+                <span>• ${escHtml(st.text)}</span>
+                <span style="white-space:nowrap;font-weight:700;">☐ נכון &nbsp; ☐ לא נכון</span>
+              </div>
+            `).join('')}
+          </div>`;
+        } else if (q.type === 'match') {
+          const pairs = q.pairs || [];
+          const lefts = shuffleForPrint(pairs.map(p => p.left), idx + 3);
+          bodyHtml = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;font-size:12.5px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              ${pairs.map((p, pi) => `<div><b>${pi + 1}.</b> ${escHtml(p.right)} &nbsp; ( ____ )</div>`).join('')}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              ${lefts.map((it, li) => `<div><b>${hebrewLetters[li] || (li + 1)}.</b> ${escHtml(it.v)}</div>`).join('')}
+            </div>
+          </div>`;
+        } else if (q.type === 'order') {
+          const shuffled = shuffleForPrint(q.items || [], idx + 5);
+          bodyHtml = `<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;">
+            ${shuffled.map(it => `<div>[ ____ ] &nbsp; ${escHtml(it.v)}</div>`).join('')}
+          </div>`;
+        }
+
+        return `
+          <div class="print-q-card">
+            <div style="font-size:14px;font-weight:800;margin-bottom:3px;">${idx + 1}. ${escHtml(q.question)}</div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join('');
+
+      let answersPageHtml = '';
+      if (includeAnswers) {
+        const answersCards = questions.map((q, idx) => {
+          let ansText = '';
+          if (q.type === 'mcq' || q.type === 'fill') {
+            ansText = escHtml((q.options || [])[q.correctIndex] || '');
+          } else if (q.type === 'numeric') {
+            ansText = escHtml(String(q.answer));
+          } else if (q.type === 'tf') {
+            ansText = (q.statements || []).map(st => `${st.isTrue ? '✓ נכון' : '✕ לא נכון'}: ${escHtml(st.text)}`).join(' | ');
+          } else if (q.type === 'match') {
+            ansText = (q.pairs || []).map(p => `${escHtml(p.right)} ← ${escHtml(p.left)}`).join(' | ');
+          } else if (q.type === 'order') {
+            ansText = (q.items || []).map((it, i) => `${i + 1}. ${escHtml(it)}`).join(' ← ');
+          }
+
+          return `
+            <div class="print-q-card">
+              <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">שאלה ${idx + 1}: <span style="color:#0f766e;">${ansText}</span></div>
+              ${q.verse ? `<div class="font-verse" style="font-size:15px;font-weight:700;color:#78350f;margin-bottom:3px;">״${escHtml(q.verse)}״ <span style="font-family:'Heebo',sans-serif;font-size:11px;font-weight:600;color:#64748b;">(${escHtml(q.source || '')})</span></div>` : ''}
+              ${q.explanation ? `<div style="font-size:12px;color:#334155;line-height:1.45;">${escHtml(q.explanation)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        answersPageHtml = `
+          <div class="print-page-break">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:#64748b;">ויאמר (VAYOMER) • עמוד למנחה שולחן השבת</div>
+                <h1 style="font-size:20px;font-weight:800;margin:2px 0 0 0;">תשובות, פסוקים והסברים — פרשת ${escHtml(parsha.name)}</h1>
+              </div>
+              <div style="font-size:12px;font-weight:700;color:#334155;">${trackLabel}</div>
+            </div>
+            ${answersCards}
+            <div style="text-align:center;font-size:11px;color:#64748b;margin-top:10px;border-top:1px solid #e2e8f0;padding-top:6px;">
+              שבת שלום! למשחק האינטראקטיבי בהר סיני: https://vayomer-il.github.io
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#b45309;">ויאמר (VAYOMER) • חידון שולחן שבת</div>
+              <h1 style="font-size:22px;font-weight:800;margin:2px 0 0 0;">פרשת ${escHtml(parsha.name)} — הטיפוס להר סיני</h1>
+            </div>
+            <div style="text-align:left;font-size:12px;font-weight:700;color:#334155;">
+              <div>${trackLabel}</div>
+              <div style="font-size:11px;color:#64748b;">7 שאלות • עד 700 צעדים</div>
+            </div>
+          </div>
+          ${questionsHtml}
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#475569;margin-top:8px;border-top:1px solid #cbd5e1;padding-top:6px;">
+            <span>שם / משפחה: ______________________</span>
+            <span>ניקוד כולל: ______ / 700 צעדים</span>
+            <span>vayomer-il.github.io</span>
+          </div>
+        </div>
+        ${answersPageHtml}
+      `;
+    }
+
+    function executeShabbatPrint() {
+      const printArea = document.getElementById('shabbat-print-area');
+      if (!printArea) return;
+      printArea.innerHTML = buildShabbatPrintHTML();
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    /* =========================================================================
+       5.7. FEEDBACK & ERROR REPORT MODAL
+       ========================================================================= */
+    const feedbackState = {
+      category: 'suggestion',
+      context: '',
+      lastSentAt: 0
+    };
+
+    function openFeedbackModal(category = 'suggestion', attachCurrentQuestion = false) {
+      SFX.click();
+      pauseTimerIfRunning();
+      feedbackState.category = category === 'bug' ? 'bug' : 'suggestion';
+      feedbackState.context = '';
+
+      if (attachCurrentQuestion && state.questions && state.questions.length > 0) {
+        const parsha = getParshaById(state.activeParshaId);
+        const modeLabel = playerProfile.mode === 'kids' ? 'ילדים' : 'מבוגרים';
+        const qNum = Math.min(state.currentIndex + 1, state.questions.length);
+        feedbackState.context = `פרשת ${parsha.name} • ${modeLabel} • שאלה ${qNum}/${state.questions.length}`;
+      }
+
+      const nameInp = document.getElementById('fb-name-input');
+      const msgInp = document.getElementById('fb-msg-input');
+      const errBox = document.getElementById('fb-error-box');
+      if (nameInp && !nameInp.value.trim() && playerProfile.name) {
+        nameInp.value = playerProfile.name;
+      }
+      if (msgInp) msgInp.value = '';
+      if (errBox) errBox.classList.add('hidden');
+
+      updateFeedbackCategoryUI();
+      updateFeedbackContextUI();
+      updateFeedbackCharCount();
+
+      const modal = document.getElementById('feedback-modal');
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => { if (msgInp) msgInp.focus(); }, 80);
+    }
+
+    function closeFeedbackModal() {
+      const modal = document.getElementById('feedback-modal');
+      if (modal) modal.classList.add('hidden');
+      resumeTimerIfPaused();
+    }
+
+    function setFeedbackCategory(cat) {
+      SFX.click();
+      feedbackState.category = cat === 'bug' ? 'bug' : 'suggestion';
+      updateFeedbackCategoryUI();
+    }
+
+    function updateFeedbackCategoryUI() {
+      const btnSug = document.getElementById('fb-cat-suggestion');
+      const btnBug = document.getElementById('fb-cat-bug');
+      const msgInp = document.getElementById('fb-msg-input');
+      const isBug = feedbackState.category === 'bug';
+
+      if (btnSug) {
+        btnSug.className = !isBug
+          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow'
+          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
+      }
+      if (btnBug) {
+        btnBug.className = isBug
+          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-rose-500 text-white shadow'
+          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
+      }
+      if (msgInp) {
+        msgInp.placeholder = isBug
+          ? 'תאר בקצרה מה הטעות שמצאת בשאלה, בתשובה או בפסוק...'
+          : 'ספר לנו על רעיון חדש או שיפור שהיית רוצה לראות בויאמר...';
+      }
+    }
+
+    function updateFeedbackContextUI() {
+      const box = document.getElementById('fb-context-box');
+      const txt = document.getElementById('fb-context-text');
+      if (!box || !txt) return;
+      if (feedbackState.context) {
+        txt.textContent = feedbackState.context;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function clearFeedbackContext() {
+      SFX.click();
+      feedbackState.context = '';
+      updateFeedbackContextUI();
+    }
+
+    function updateFeedbackCharCount() {
+      const msgInp = document.getElementById('fb-msg-input');
+      const countEl = document.getElementById('fb-char-count');
+      if (msgInp && countEl) {
+        countEl.textContent = `${msgInp.value.length}/600`;
+      }
+    }
+
+    async function submitFeedbackForm() {
+      const msgInp = document.getElementById('fb-msg-input');
+      const nameInp = document.getElementById('fb-name-input');
+      const errBox = document.getElementById('fb-error-box');
+      const submitBtn = document.getElementById('fb-submit-btn');
+
+      const showErr = (txt) => {
+        if (!errBox) return;
+        errBox.textContent = txt;
+        errBox.classList.remove('hidden');
+      };
+
+      const message = (msgInp ? msgInp.value : '').trim();
+      const senderName = (nameInp ? nameInp.value : '').trim();
+
+      if (message.length < 3) {
+        showErr('נא לכתוב הודעה של לפחות 3 תווים.');
+        return;
+      }
+      if (Date.now() - feedbackState.lastSentAt < 15000) {
+        showErr('כבר שלחת הודעה הרגע — אפשר לשלוח שוב בעוד כמה שניות.');
+        return;
+      }
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) {
+        showErr('אין חיבור לענן כרגע — נסה שוב בעוד רגע.');
+        return;
+      }
+
+      if (errBox) errBox.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>⏳</span><span>שולח...</span>';
+      }
+
+      try {
+        await window.vayomerCloud.submitFeedback({
+          category: feedbackState.category,
+          message,
+          senderName: senderName || playerProfile.name || 'אורח',
+          context: feedbackState.context,
+          parshaId: state.activeParshaId || CURRENT_PARSHA_ID,
+          mode: playerProfile.mode || 'adults'
+        });
+        feedbackState.lastSentAt = Date.now();
+        closeFeedbackModal();
+        SFX.correct();
+        showToast('תודה רבה! ההודעה נשלחה בהצלחה 🙏');
+      } catch (e) {
+        console.warn('Feedback submit error:', e);
+        showErr('לא ניתן היה לשלוח כרגע. ודא שהחיבור תקין (ושחוקי feedback עודכנו ב-Firebase).');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>📨</span><span>שלח הודעה</span>';
+        }
       }
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const fbModal = document.getElementById('feedback-modal');
+        if (fbModal && !fbModal.classList.contains('hidden')) {
+          closeFeedbackModal();
+          return;
+        }
+        const printModal = document.getElementById('shabbat-print-modal');
+        if (printModal && !printModal.classList.contains('hidden')) {
+          closeShabbatPrintModal();
+          return;
+        }
         const exitModal = document.getElementById('exit-confirm-modal');
         if (exitModal && !exitModal.classList.contains('hidden')) {
           cancelExitGame();
@@ -3035,8 +3718,51 @@
     }
 
     /* =========================================================================
-       7. TORAH SCROLL ARCHIVE LOGIC
+       7. TORAH SCROLL ARCHIVE LOGIC (With 5 Chumashim Filtering)
        ========================================================================= */
+    const CHUMASH_LIST = [
+      { key: 'all', label: 'הכול' },
+      { key: 'bereshit', label: 'בראשית' },
+      { key: 'shemot', label: 'שמות' },
+      { key: 'vayikra', label: 'ויקרא' },
+      { key: 'bamidbar', label: 'במדבר' },
+      { key: 'devarim', label: 'דברים' }
+    ];
+
+    const CHUMASH_PARSHA_MAP = {
+      bereshit: ['בראשית', 'נח', 'לך לך', 'וירא', 'חיי שרה', 'תולדות', 'ויצא', 'וישלח', 'וישב', 'מקץ', 'ויגש', 'ויחי'],
+      shemot: ['שמות', 'וארא', 'בא', 'בשלח', 'יתרו', 'משפטים', 'תרומה', 'תצוה', 'תצווה', 'כי תשא', 'ויקהל', 'פקודי'],
+      vayikra: ['ויקרא', 'צו', 'שמיני', 'תזריע', 'מצורע', 'אחרי מות', 'קדושים', 'אמור', 'בהר', 'בחקותי', 'בחוקותי', 'בחקתי'],
+      bamidbar: ['במדבר', 'נשא', 'בהעלותך', 'בהעלתך', 'שלח', 'קרח', 'קורח', 'חקת', 'חוקת', 'בלק', 'פנחס', 'פינחס', 'מטות', 'מסעי'],
+      devarim: ['דברים', 'ואתחנן', 'עקב', 'ראה', 'שופטים', 'שפטים', 'כי תצא', 'כי תבוא', 'נצבים', 'ניצבים', 'וילך', 'האזינו', 'וזאת הברכה']
+    };
+
+    let activeArchiveChumash = 'all';
+
+    function detectParshaChumash(parsha) {
+      if (!parsha) return 'bereshit';
+      if (parsha.chumash && CHUMASH_PARSHA_MAP[parsha.chumash]) return parsha.chumash;
+
+      const dateText = String(parsha.hebrewDate || '');
+      for (const ch of CHUMASH_LIST) {
+        if (ch.key !== 'all' && dateText.includes(ch.label)) return ch.key;
+      }
+
+      const nameClean = String(parsha.name || '').trim();
+      for (const [key, names] of Object.entries(CHUMASH_PARSHA_MAP)) {
+        if (names.some(n => nameClean === n || nameClean.includes(n))) return key;
+      }
+      return 'bereshit';
+    }
+
+    function setArchiveChumash(chumashKey) {
+      SFX.click();
+      activeArchiveChumash = chumashKey;
+      renderArchive();
+      const track = document.getElementById('torah-track');
+      if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+
     function openArchive() {
       SFX.click();
       stopTimer();
@@ -3050,10 +3776,61 @@
     }
 
     function renderArchive() {
+      const bar = document.getElementById('archive-chumash-bar');
       const track = document.getElementById('torah-track');
+      if (!track) return;
+
+      // Count parshiot per Chumash
+      const counts = { all: PARSHIOT_DB.length, bereshit: 0, shemot: 0, vayikra: 0, bamidbar: 0, devarim: 0 };
+      PARSHIOT_DB.forEach(p => {
+        const ch = detectParshaChumash(p);
+        if (counts[ch] !== undefined) counts[ch]++;
+      });
+
+      // Render 5 Chumashim filter pills
+      if (bar) {
+        bar.innerHTML = CHUMASH_LIST.map(ch => {
+          const isActive = activeArchiveChumash === ch.key;
+          const cnt = counts[ch.key] || 0;
+          return `
+            <button type="button" onclick="setArchiveChumash('${ch.key}')"
+              class="shrink-0 px-2.5 py-1.5 rounded-full text-xs font-extrabold border transition cursor-pointer flex items-center gap-1 ${
+                isActive
+                  ? 'bg-amber-400 text-slate-950 border-amber-200 shadow'
+                  : 'btn-option'
+              }">
+              <span>${ch.label}</span>
+              <span class="text-[10px] ${isActive ? 'opacity-80' : 'opacity-60'} tabular-nums">(${cnt})</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const filtered = activeArchiveChumash === 'all'
+        ? PARSHIOT_DB
+        : PARSHIOT_DB.filter(p => detectParshaChumash(p) === activeArchiveChumash);
+
       track.innerHTML = '';
 
-      PARSHIOT_DB.forEach(p => {
+      if (filtered.length === 0) {
+        const chObj = CHUMASH_LIST.find(c => c.key === activeArchiveChumash);
+        const chName = chObj ? chObj.label : '';
+        const emptyCol = document.createElement('div');
+        emptyCol.className = 'torah-column w-full min-w-full items-center text-center py-6';
+        emptyCol.innerHTML = `
+          <div class="text-2xl">📜</div>
+          <div class="font-bold text-sm text-amber-950">עדיין אין פרשות בחומש ${escHtml(chName)}</div>
+          <p class="text-xs text-amber-900/75">הפרשות יתווספו אוטומטית עם התקדמות השנה.</p>
+          <button type="button" onclick="setArchiveChumash('all')"
+            class="mt-1 px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold cursor-pointer shadow">
+            הצג את כל הפרשות
+          </button>
+        `;
+        track.appendChild(emptyCol);
+        return;
+      }
+
+      filtered.forEach(p => {
         const rec = playerProfile.records[`${p.id}_${playerProfile.mode}`];
         const col = document.createElement('div');
         col.className = 'torah-column';
@@ -3179,6 +3956,12 @@
       document.getElementById('altitude-meter').classList.toggle('hidden', isStart || isArchive);
       document.getElementById('hud-timer-row').classList.toggle('hidden', screenId !== 'screen-question');
       document.getElementById('hud-q-badge').classList.toggle('hidden', isArchive);
+
+      const hudMenuBtn = document.getElementById('hud-menu-btn');
+      if (hudMenuBtn) {
+        const isInQuiz = (screenId === 'screen-question' || screenId === 'screen-learn');
+        hudMenuBtn.classList.toggle('hidden', isInQuiz);
+      }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4063,11 +4846,14 @@
        ========================================================================= */
     const adminState = {
       scores: [],
+      feedback: [],
+      feedbackLoadError: false,
       activeTab: 'stats',
       editorTrack: 'adults',
       draftParsha: null,
       confirmDeleteScoreId: null,
       confirmDeleteParshaId: null,
+      confirmDeleteFeedbackId: null,
       logoTapCount: 0,
       logoTapTimer: null
     };
@@ -4261,19 +5047,21 @@
 
     function switchAdminTab(tab) {
       adminState.activeTab = tab;
-      ['stats', 'parshiot', 'editor'].forEach(t => {
+      ['stats', 'parshiot', 'editor', 'feedback'].forEach(t => {
         const pane = document.getElementById(`admin-tab-${t}`);
         const nav = document.getElementById(`admin-nav-${t}`);
         const isActive = t === tab;
         if (pane) pane.classList.toggle('hidden', !isActive);
         if (nav) {
-          nav.className = isActive
+          const extraFlex = t === 'feedback' ? ' flex items-center justify-center gap-1.5' : '';
+          nav.className = (isActive
             ? 'py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer bg-amber-400 text-slate-950'
-            : 'py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white';
+            : 'py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white') + extraFlex;
         }
       });
 
       if (tab === 'parshiot') renderAdminParshiotList();
+      if (tab === 'feedback') renderAdminFeedbackList();
       if (tab === 'editor') {
         if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
         syncEditorMetadataToInputs();
@@ -4291,6 +5079,99 @@
       } catch (e) {
         console.warn('Admin refresh error:', e);
         showToast('שגיאה בטעינת נתוני המנהל');
+      }
+
+      try {
+        adminState.feedback = await window.vayomerCloud.fetchFeedback();
+        adminState.feedbackLoadError = false;
+      } catch (e) {
+        console.warn('Feedback fetch error:', e);
+        adminState.feedback = [];
+        adminState.feedbackLoadError = true;
+      }
+      updateAdminFeedbackBadge();
+      renderAdminFeedbackList();
+    }
+
+    function updateAdminFeedbackBadge() {
+      const badge = document.getElementById('admin-feedback-badge');
+      if (!badge) return;
+      const count = (adminState.feedback || []).length;
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    function renderAdminFeedbackList() {
+      const listDiv = document.getElementById('admin-feedback-list');
+      if (!listDiv) return;
+
+      if (adminState.feedbackLoadError) {
+        listDiv.innerHTML = `
+          <div class="bg-amber-400/15 border border-amber-400/45 rounded-xl p-3 text-amber-200 leading-relaxed">
+            <div class="font-extrabold mb-1">⚠️ לא ניתן לקרוא עדיין את תיבת המשוב</div>
+            <div>כדי להפעיל את קריאת ההודעות והמחיקה שלהן, יש להוסיף את 6 שורות החוקים של <code>feedback</code> ב-Firestore Rules וללחוץ Publish.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const filterCat = (document.getElementById('admin-filter-feedback') || {}).value || 'all';
+      const filtered = (adminState.feedback || []).filter(item => {
+        if (filterCat !== 'all' && item.category !== filterCat) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listDiv.innerHTML = '<div class="text-slate-400 py-6 text-center bg-slate-950/60 border border-slate-800 rounded-xl">אין כרגע הודעות או דיווחים תואמים 🎉</div>';
+        return;
+      }
+
+      listDiv.innerHTML = filtered.map(fb => {
+        const isBug = fb.category === 'bug';
+        const dateStr = fb.createdAt ? new Date(fb.createdAt).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : '';
+        const isConfirming = adminState.confirmDeleteFeedbackId === fb.id;
+        return `
+          <div class="bg-slate-950/85 border ${isBug ? 'border-rose-500/40' : 'border-slate-800'} rounded-xl p-3 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  isBug ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+                }">${isBug ? '⚠️ דיווח על טעות' : '💡 הצעה לשיפור'}</span>
+                <span class="font-extrabold text-white">${escHtml(fb.senderName || 'אורח')}</span>
+                ${dateStr ? `<span class="text-[10px] text-slate-400 tabular-nums">• ${escHtml(dateStr)}</span>` : ''}
+              </div>
+              <button type="button" onclick="adminDeleteFeedback('${escHtml(fb.id)}')"
+                class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer border transition ${
+                  isConfirming
+                    ? 'bg-rose-600 text-white border-rose-400'
+                    : 'bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border-rose-500/35'
+                }">
+                ${isConfirming ? 'אשר מחיקה?' : '🗑️ מחק'}
+              </button>
+            </div>
+            ${fb.context ? `<div class="text-[11px] font-bold text-sky-300 bg-sky-500/10 border border-sky-500/25 rounded-lg px-2.5 py-1">📍 ${escHtml(fb.context)}</div>` : ''}
+            <div class="text-slate-100 leading-relaxed whitespace-pre-wrap break-words">${escHtml(fb.message)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function adminDeleteFeedback(fbId) {
+      if (adminState.confirmDeleteFeedbackId !== fbId) {
+        adminState.confirmDeleteFeedbackId = fbId;
+        renderAdminFeedbackList();
+        return;
+      }
+      adminState.confirmDeleteFeedbackId = null;
+      try {
+        await window.vayomerCloud.deleteFeedback(fbId);
+        adminState.feedback = adminState.feedback.filter(f => f.id !== fbId);
+        updateAdminFeedbackBadge();
+        renderAdminFeedbackList();
+        showToast('ההודעה נמחקה');
+      } catch (e) {
+        console.warn('Delete feedback failed:', e);
+        showToast('שגיאה במחיקת ההודעה — בדוק הרשאות ב-Firebase');
       }
     }
 
