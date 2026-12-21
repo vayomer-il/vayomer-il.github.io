@@ -662,15 +662,213 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- SECRET ADMIN CONTROL PANEL MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/92 backdrop-blur-md overflow-y-auto p-3 sm:p-5 text-slate-100" dir="rtl">
+    <div class="max-w-3xl mx-auto my-2 bg-slate-900 border border-amber-400/45 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Admin Header -->
+      <div class="bg-slate-950/90 border-b border-amber-400/30 px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🛡️</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-amber-400 leading-tight">לוח בקרה למנהל — VAYOMER</h2>
+            <p id="admin-user-email" class="text-[11px] text-slate-400 font-bold">כניסה מאובטחת</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-btn-logout" type="button" onclick="adminLogout()"
+            class="hidden px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-300 text-xs font-extrabold cursor-pointer">
+            התנתק
+          </button>
+          <button type="button" onclick="closeAdminModal()"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-extrabold cursor-pointer">
+            ✕ סגור
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Login View -->
+      <div id="admin-login-view" class="p-5 sm:p-6 flex flex-col gap-3 max-w-md mx-auto">
+        <p class="text-sm text-slate-300 text-center">התחבר עם האימייל והסיסמה שהגדרת ב-Firebase Authentication:</p>
+        <input id="admin-email-input" type="email" dir="ltr" placeholder="name@example.com"
+          class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <input id="admin-pass-input" type="password" dir="ltr" placeholder="סיסמה"
+          class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <div id="admin-login-err" class="hidden text-xs font-bold text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-lg px-3 py-2"></div>
+        <button id="admin-btn-login" type="button" onclick="adminLogin()"
+          class="btn-primary w-full py-3 text-sm font-extrabold">
+          🔐 כניסה ללוח הבקרה
+        </button>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden p-4 sm:p-5 flex flex-col gap-4">
+        <!-- Navigation Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button id="admin-nav-stats" type="button" onclick="switchAdminTab('stats')"
+            class="py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer bg-amber-400 text-slate-950">
+            📊 סטטיסטיקות
+          </button>
+          <button id="admin-nav-parshiot" type="button" onclick="switchAdminTab('parshiot')"
+            class="py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white">
+            📜 ניהול פרשות
+          </button>
+          <button id="admin-nav-editor" type="button" onclick="switchAdminTab('editor')"
+            class="py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white">
+            ➕ עורך חידונים
+          </button>
+        </div>
+
+        <!-- TAB 1: STATS & PLAYERS -->
+        <div id="admin-tab-stats" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-amber-300">נתונים חיים מבסיס הנתונים</h3>
+            <button type="button" onclick="refreshAdminData()"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+              🔄 רענן נתונים
+            </button>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+              <div class="text-[11px] text-slate-400 font-bold">סה״כ משחקים</div>
+              <div id="kpi-total-games" class="text-2xl font-extrabold text-amber-400 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+              <div class="text-[11px] text-slate-400 font-bold">שחקנים ייחודיים</div>
+              <div id="kpi-unique-players" class="text-2xl font-extrabold text-sky-400 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+              <div class="text-[11px] text-slate-400 font-bold">ממוצע צעדים</div>
+              <div id="kpi-avg-steps" class="text-2xl font-extrabold text-emerald-400 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center">
+              <div class="text-[11px] text-slate-400 font-bold">הגיעו ל-700 👑</div>
+              <div id="kpi-perfect-count" class="text-2xl font-extrabold text-yellow-300 tabular-nums mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Per-Parsha Breakdown -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
+            <div class="text-xs font-extrabold text-slate-300">פילוח לפי פרשה ומסלול</div>
+            <div id="admin-parsha-stats" class="flex flex-col gap-1.5 text-xs"></div>
+          </div>
+
+          <!-- Players Filter & List -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-300">רשימת תוצאות (כולל מחיקת כינויים לא ראויים)</span>
+              <div class="flex items-center gap-2">
+                <select id="admin-filter-parsha" onchange="renderAdminScoresList()"
+                  class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white outline-none">
+                  <option value="all">כל הפרשות</option>
+                </select>
+                <input id="admin-search-player" type="text" oninput="renderAdminScoresList()" placeholder="חפש שחקן..."
+                  class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white outline-none w-28 sm:w-36" />
+              </div>
+            </div>
+            <div id="admin-scores-list" class="flex flex-col gap-1.5 max-h-72 overflow-y-auto pr-1 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MANAGE PARSHIOT -->
+        <div id="admin-tab-parshiot" class="hidden flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-amber-300">כל הפרשות באתר והחלפת פרשת השבוע</h3>
+            <button type="button" onclick="adminStartNewParsha()"
+              class="btn-primary px-3 py-1.5 text-xs font-extrabold">
+              ➕ צור פרשה חדשה
+            </button>
+          </div>
+          <div id="admin-parshiot-list" class="flex flex-col gap-2"></div>
+        </div>
+
+        <!-- TAB 3: VISUAL QUIZ EDITOR + QUICK JSON PASTE -->
+        <div id="admin-tab-editor" class="hidden flex flex-col gap-3">
+          <!-- Quick JSON Import Box -->
+          <details class="bg-slate-950/85 border border-amber-400/35 rounded-xl p-3">
+            <summary class="text-xs font-extrabold text-amber-300 cursor-pointer select-none flex items-center justify-between">
+              <span>⚡ הדבקה מהירה של חידון מוכן (JSON)</span>
+              <span class="text-[11px] text-slate-400">לחץ לפתיחה</span>
+            </summary>
+            <div class="mt-2.5 flex flex-col gap-2">
+              <p class="text-[11px] text-slate-300">הדבק כאן חידון מוכן בפורמט JSON (שאפשר לבקש ממני להכין כל שבוע), לחץ "טען לעורך", בדוק ותקן אם צריך, ולחץ "שמור ופרסם".</p>
+              <textarea id="admin-json-input" rows="5" dir="ltr" placeholder='{"id":"vayechi","name":"ויחי","hebrewDate":"פרשת השבוע • בראשית מ״ז–נ׳","tracks":{"adults":[...],"kids":[...]}}'
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs font-mono text-emerald-300 outline-none focus:border-amber-400"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="adminImportJson()" class="btn-primary px-3 py-1.5 text-xs font-extrabold">
+                  📥 טען לעורך החזותי
+                </button>
+                <button type="button" onclick="adminCopyJsonTemplate()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+                  📋 העתק את החידון הנוכחי כ-JSON
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Parsha Metadata -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">מזהה באנגלית (ללא רווחים)</label>
+              <input id="ed-parsha-id" type="text" dir="ltr" placeholder="vayechi"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">שם הפרשה בעברית (בלי המילה פרשת)</label>
+              <input id="ed-parsha-name" type="text" placeholder="ויחי"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">תיאור / פרקים</label>
+              <input id="ed-parsha-date" type="text" placeholder="פרשת השבוע • בראשית מ״ז–נ׳"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <!-- Track Switcher (Adults / Kids) -->
+          <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button id="ed-track-adults" type="button" onclick="adminSwitchEditorTrack('adults')"
+              class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950">
+              🏔️ מסלול מבוגרים (7 שאלות)
+            </button>
+            <button id="ed-track-kids" type="button" onclick="adminSwitchEditorTrack('kids')"
+              class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white">
+              🌟 מסלול ילדים (7 שאלות)
+            </button>
+          </div>
+
+          <!-- 7 Questions Editor Container -->
+          <div id="admin-questions-editor" class="flex flex-col gap-3"></div>
+
+          <!-- Save & Publish Footer -->
+          <div class="bg-slate-950/90 border border-amber-400/40 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <label class="flex items-center gap-2 text-xs font-bold text-amber-200 cursor-pointer">
+              <input id="ed-set-active" type="checkbox" class="w-4 h-4 accent-amber-400" />
+              <span>הגדר פרשה זו מיד כפרשת השבוע הפעילה באתר</span>
+            </label>
+            <button id="admin-btn-save-parsha" type="button" onclick="adminSaveParshaToCloud()"
+              class="btn-primary w-full sm:w-auto px-5 py-2.5 text-sm font-extrabold">
+              💾 שמור ופרסם לאתר
+            </button>
+          </div>
+          <div id="admin-editor-msg" class="hidden text-xs font-bold rounded-xl px-3 py-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast-box bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xl border border-emerald-200">
     התוצאה הועתקה!
   </div>
 
-  <!-- Firebase Live Cloud Integration (Leaderboard & Stats) -->
+  <!-- Firebase Live Cloud Integration (Leaderboard, Parshiot, Auth & Admin) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC-nyczSy-L-vXy4S0u8gUw8ItAKkfhaU0",
@@ -684,8 +882,26 @@
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
+      const auth = getAuth(app);
+
       window.vayomerCloud = {
         ready: true,
+        currentUser: null,
+        onAuthChange(cb) {
+          return onAuthStateChanged(auth, (user) => {
+            this.currentUser = user;
+            cb(user);
+          });
+        },
+        async loginAdmin(email, password) {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          this.currentUser = cred.user;
+          return cred.user;
+        },
+        async logoutAdmin() {
+          await signOut(auth);
+          this.currentUser = null;
+        },
         async saveScore(parshaId, mode, name, steps) {
           try {
             const docRef = await addDoc(collection(db, "scores"), {
@@ -705,10 +921,10 @@
           try {
             const snap = await getDocs(collection(db, "scores"));
             const items = [];
-            snap.forEach(doc => {
-              const d = doc.data();
+            snap.forEach(dSnap => {
+              const d = dSnap.data();
               if (d && d.parshaId === parshaId && d.mode === mode) {
-                items.push({ id: doc.id, name: d.name || "אורח", steps: Number(d.steps) || 0 });
+                items.push({ id: dSnap.id, name: d.name || "אורח", steps: Number(d.steps) || 0 });
               }
             });
             return items;
@@ -716,8 +932,67 @@
             console.warn("Cloud fetch skipped:", e);
             return [];
           }
+        },
+        async fetchAllScores() {
+          const snap = await getDocs(collection(db, "scores"));
+          const items = [];
+          snap.forEach(dSnap => {
+            const d = dSnap.data();
+            if (d) {
+              items.push({
+                id: dSnap.id,
+                parshaId: d.parshaId || "",
+                mode: d.mode || "adults",
+                name: d.name || "אורח",
+                steps: Number(d.steps) || 0,
+                createdAt: Number(d.createdAt) || 0
+              });
+            }
+          });
+          items.sort((a, b) => b.createdAt - a.createdAt);
+          return items;
+        },
+        async deleteScore(scoreId) {
+          await deleteDoc(doc(db, "scores", scoreId));
+        },
+        async fetchCloudContent() {
+          try {
+            const [parshiotSnap, cfgSnap] = await Promise.all([
+              getDocs(collection(db, "parshiot")),
+              getDoc(doc(db, "config", "active"))
+            ]);
+            const cloudParshiot = [];
+            parshiotSnap.forEach(dSnap => {
+              const d = dSnap.data();
+              if (d && d.id && d.tracks) {
+                cloudParshiot.push({ ...d, fromCloud: true });
+              }
+            });
+            const activeId = cfgSnap.exists() ? (cfgSnap.data().currentParshaId || null) : null;
+            return { cloudParshiot, activeId };
+          } catch (e) {
+            console.warn("Cloud content fetch skipped:", e);
+            return { cloudParshiot: [], activeId: null };
+          }
+        },
+        async saveParsha(parshaObj) {
+          const clean = JSON.parse(JSON.stringify(parshaObj));
+          delete clean.fromCloud;
+          clean.updatedAt = Date.now();
+          await setDoc(doc(db, "parshiot", clean.id), clean);
+        },
+        async deleteParsha(parshaId) {
+          await deleteDoc(doc(db, "parshiot", parshaId));
+        },
+        async setCurrentParsha(parshaId) {
+          await setDoc(doc(db, "config", "active"), {
+            currentParshaId: parshaId,
+            updatedAt: Date.now()
+          });
         }
       };
+
+      window.dispatchEvent(new Event("vayomerCloudReady"));
     } catch (e) {
       console.warn("Firebase init failed:", e);
     }
@@ -756,9 +1031,9 @@
        2. MULTI-PARSHA ARCHIVE DATABASE (Adults & Kids Tracks, 6 Question Types)
           All scoring strictly uniform: 100 / 75 / 50 / 25 / 0
        ========================================================================= */
-    const CURRENT_PARSHA_ID = "vayigash";
+    let CURRENT_PARSHA_ID = "vayigash";
 
-    const PARSHIOT_DB = [
+    const BUILTIN_PARSHIOT = [
       {
         id: "vayigash",
         name: "ויגש",
@@ -1297,64 +1572,115 @@
       }
     ];
 
+    let PARSHIOT_DB = BUILTIN_PARSHIOT.map(p => ({ ...p }));
+
     function getParshaById(id) {
       return PARSHIOT_DB.find(p => p.id === id) || PARSHIOT_DB[0];
     }
 
+    async function syncCloudParshiot() {
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) return;
+      const { cloudParshiot, activeId } = await window.vayomerCloud.fetchCloudContent();
+      const map = new Map();
+      BUILTIN_PARSHIOT.forEach(p => map.set(p.id, { ...p, fromCloud: false }));
+      cloudParshiot.forEach(cp => map.set(cp.id, { ...cp, fromCloud: true }));
+
+      const merged = Array.from(map.values());
+      if (activeId && map.has(activeId)) {
+        CURRENT_PARSHA_ID = activeId;
+      }
+      merged.forEach(p => { p.isCurrent = (p.id === CURRENT_PARSHA_ID); });
+      merged.sort((a, b) => {
+        if (a.isCurrent && !b.isCurrent) return -1;
+        if (!a.isCurrent && b.isCurrent) return 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      PARSHIOT_DB = merged;
+      renderProfileUI();
+      if (!document.getElementById('screen-archive').classList.contains('hidden')) {
+        renderArchive();
+      }
+    }
+
     /* =========================================================================
-       3. LOCAL STORAGE PLAYER PROFILE, STREAK & OFFICIAL RECORDS
+       3. PLAYER PROFILE & LOCAL PERSISTENCE (Nickname, Streak, Best, Records)
        ========================================================================= */
-    const STORAGE_KEY = 'vayomer_profile_v1';
+    const PROFILE_STORAGE_KEY = 'vayomer_player_profile_v1';
+
     let playerProfile = {
       name: '',
+      mode: 'adults',
       streak: 0,
       bestSteps: 0,
-      torahStyle: 'sephardic', // 'sephardic' | 'ashkenazi'
-      mode: 'adults',          // 'adults' | 'kids'
-      records: {}              // key: `${parshaId}_${mode}` -> { steps, date }
+      records: {}
     };
 
     function loadProfile() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          playerProfile = { ...playerProfile, ...parsed, records: parsed.records || {} };
+          playerProfile = {
+            name: typeof parsed.name === 'string' ? parsed.name : '',
+            mode: parsed.mode === 'kids' ? 'kids' : 'adults',
+            streak: Number(parsed.streak) || 0,
+            bestSteps: Number(parsed.bestSteps) || 0,
+            records: (parsed.records && typeof parsed.records === 'object') ? parsed.records : {}
+          };
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('Could not load profile from localStorage:', e);
+      }
+      renderProfileUI();
     }
 
     function saveProfile() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(playerProfile));
-      } catch (e) {}
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(playerProfile));
+      } catch (e) {
+        console.warn('Could not save profile to localStorage:', e);
+      }
     }
 
     function renderProfileUI() {
-      const hasName = playerProfile.name.trim().length > 0;
-      document.getElementById('profile-display-bar').classList.toggle('hidden', !hasName);
-      document.getElementById('profile-input-box').classList.toggle('hidden', hasName);
+      const displayBar = document.getElementById('profile-display-bar');
+      const inputBox = document.getElementById('profile-input-box');
+      const nameLabel = document.getElementById('profile-name-label');
+      const streakVal = document.getElementById('profile-streak-val');
+      const bestVal = document.getElementById('profile-best-val');
 
-      if (hasName) {
-        document.getElementById('profile-name-label').textContent = playerProfile.name;
-        document.getElementById('profile-streak-val').textContent = playerProfile.streak;
-        document.getElementById('profile-best-val').textContent = playerProfile.bestSteps;
+      const hasName = Boolean(playerProfile.name && playerProfile.name.trim());
+      if (displayBar && inputBox) {
+        displayBar.classList.toggle('hidden', !hasName);
+        inputBox.classList.toggle('hidden', hasName);
+      }
+      if (nameLabel) nameLabel.textContent = playerProfile.name;
+      if (streakVal) streakVal.textContent = playerProfile.streak || 0;
+      if (bestVal) bestVal.textContent = playerProfile.bestSteps || 0;
+
+      const currentParsha = getParshaById(CURRENT_PARSHA_ID);
+      const titleEl = document.getElementById('start-parsha-title');
+      if (titleEl && currentParsha) {
+        titleEl.textContent = `פרשת ${currentParsha.name}`;
       }
 
-      // Update current Parsha official status badge
-      const recKey = `${CURRENT_PARSHA_ID}_${playerProfile.mode}`;
-      const rec = playerProfile.records[recKey];
+      const rec = currentParsha ? playerProfile.records[`${currentParsha.id}_${playerProfile.mode}`] : null;
       const statusEl = document.getElementById('start-official-status');
-      const startBtn = document.getElementById('btn-start-main');
-      const curParsha = getParshaById(CURRENT_PARSHA_ID);
-      document.getElementById('start-parsha-title').textContent = `פרשת ${curParsha.name}`;
-
-      if (rec) {
-        statusEl.textContent = `✓ רשמי: ${rec.steps}/700 צעדים`;
-        startBtn.innerHTML = `<span>שחק שוב (מצב אימון)</span><span>🔄</span>`;
-      } else {
-        statusEl.textContent = 'ניסיון רשמי פתוח';
-        startBtn.innerHTML = `<span>התחלת הטיפוס</span><span>◀</span>`;
+      const btnStart = document.getElementById('btn-start-main');
+      if (statusEl) {
+        if (rec) {
+          statusEl.textContent = `הושלם (${rec.steps}/700) • מצב אימון`;
+          statusEl.className = 'text-[11px] font-bold text-amber-300 kids-muted-text';
+        } else {
+          statusEl.textContent = 'ניסיון רשמי פתוח';
+          statusEl.className = 'text-[11px] font-bold text-emerald-300 kids-muted-text';
+        }
+      }
+      if (btnStart) {
+        btnStart.innerHTML = rec
+          ? '<span>שחק שוב (אימון)</span><span>🔄</span>'
+          : '<span>התחלת הטיפוס</span><span>◀</span>';
       }
     }
 
@@ -3208,11 +3534,688 @@
     }
 
     /* =========================================================================
-       10. INITIALIZATION ON WINDOW LOAD
+       10. SECRET ADMIN CONTROL PANEL LOGIC (Auth, Stats, Parshiot, Editor)
        ========================================================================= */
+    const adminState = {
+      scores: [],
+      activeTab: 'stats',
+      editorTrack: 'adults',
+      draftParsha: null,
+      confirmDeleteScoreId: null,
+      confirmDeleteParshaId: null,
+      logoTapCount: 0,
+      logoTapTimer: null
+    };
+
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function createBlankQuestion(type = 'mcq') {
+      const base = { type, question: '', verse: '', source: '', explanation: '' };
+      if (type === 'mcq') return { ...base, options: ['', '', '', ''], correctIndex: 0 };
+      if (type === 'fill') return { ...base, verseTemplate: '', options: ['', '', '', ''], correctIndex: 0 };
+      if (type === 'numeric') return { ...base, answer: 0, closeRange: 5, midRange: 15 };
+      if (type === 'tf') return {
+        ...base,
+        statements: [
+          { text: '', isTrue: true },
+          { text: '', isTrue: false },
+          { text: '', isTrue: true },
+          { text: '', isTrue: false }
+        ]
+      };
+      if (type === 'match') return {
+        ...base,
+        pairs: [
+          { right: '', left: '' },
+          { right: '', left: '' },
+          { right: '', left: '' },
+          { right: '', left: '' }
+        ]
+      };
+      if (type === 'order') return { ...base, items: ['', '', '', ''] };
+      return base;
+    }
+
+    function createBlankParsha() {
+      return {
+        id: '',
+        name: '',
+        hebrewDate: 'פרשת השבוע • ',
+        isCurrent: false,
+        tracks: {
+          adults: [
+            createBlankQuestion('mcq'),
+            createBlankQuestion('numeric'),
+            createBlankQuestion('tf'),
+            createBlankQuestion('match'),
+            createBlankQuestion('fill'),
+            createBlankQuestion('order'),
+            createBlankQuestion('mcq')
+          ],
+          kids: [
+            createBlankQuestion('mcq'),
+            createBlankQuestion('fill'),
+            createBlankQuestion('tf'),
+            createBlankQuestion('numeric'),
+            createBlankQuestion('match'),
+            createBlankQuestion('order'),
+            createBlankQuestion('mcq')
+          ]
+        }
+      };
+    }
+
+    function handleSecretLogoTap() {
+      adminState.logoTapCount++;
+      clearTimeout(adminState.logoTapTimer);
+      if (adminState.logoTapCount >= 5) {
+        adminState.logoTapCount = 0;
+        openAdminModal();
+      } else {
+        adminState.logoTapTimer = setTimeout(() => { adminState.logoTapCount = 0; }, 2200);
+      }
+    }
+
+    function openAdminModal() {
+      stopTimer();
+      document.getElementById('admin-modal').classList.remove('hidden');
+      const user = window.vayomerCloud && window.vayomerCloud.currentUser;
+      updateAdminAuthView(user);
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function updateAdminAuthView(user) {
+      const loginView = document.getElementById('admin-login-view');
+      const dashView = document.getElementById('admin-dashboard-view');
+      const logoutBtn = document.getElementById('admin-btn-logout');
+      const emailLbl = document.getElementById('admin-user-email');
+
+      if (user) {
+        loginView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        emailLbl.textContent = `מחובר: ${user.email}`;
+        if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
+        refreshAdminData();
+      } else {
+        loginView.classList.remove('hidden');
+        dashView.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        emailLbl.textContent = 'כניסה מאובטחת';
+      }
+    }
+
+    async function adminLogin() {
+      const email = document.getElementById('admin-email-input').value.trim();
+      const pass = document.getElementById('admin-pass-input').value;
+      const errBox = document.getElementById('admin-login-err');
+      const btn = document.getElementById('admin-btn-login');
+
+      errBox.classList.add('hidden');
+      if (!email || !pass) {
+        errBox.textContent = 'יש להזין אימייל וסיסמה.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) {
+        errBox.textContent = 'חיבור הענן עדיין נטען, נסה שוב בעוד שנייה.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'מתחבר...';
+      try {
+        const user = await window.vayomerCloud.loginAdmin(email, pass);
+        updateAdminAuthView(user);
+        showToast('התחברת ללוח הבקרה בהצלחה!');
+      } catch (e) {
+        errBox.textContent = 'פרטי התחברות שגויים או שאין הרשאה. בדוק אימייל וסיסמה.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔐 כניסה ללוח הבקרה';
+      }
+    }
+
+    async function adminLogout() {
+      if (window.vayomerCloud) await window.vayomerCloud.logoutAdmin();
+      updateAdminAuthView(null);
+      showToast('התנתקת מלוח הבקרה');
+    }
+
+    function switchAdminTab(tab) {
+      adminState.activeTab = tab;
+      ['stats', 'parshiot', 'editor'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`admin-nav-${t}`);
+        navBtn.className = t === tab
+          ? 'py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer bg-amber-400 text-slate-950'
+          : 'py-2 px-2 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer text-slate-300 hover:text-white';
+      });
+      if (tab === 'parshiot') renderAdminParshiotList();
+      if (tab === 'editor') renderAdminEditor();
+    }
+
+    async function refreshAdminData() {
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) return;
+      try {
+        await syncCloudParshiot();
+        adminState.scores = await window.vayomerCloud.fetchAllScores();
+        renderAdminStats();
+        renderAdminParshiotList();
+      } catch (e) {
+        showToast('שגיאה בטעינת הנתונים מהענן');
+      }
+    }
+
+    function renderAdminStats() {
+      const scores = adminState.scores || [];
+      const total = scores.length;
+      const uniqueNames = new Set(scores.map(s => (s.name || '').trim().toLowerCase()).filter(Boolean)).size;
+      const avg = total > 0 ? Math.round(scores.reduce((sum, s) => sum + s.steps, 0) / total) : 0;
+      const perfect = scores.filter(s => s.steps >= 700).length;
+
+      document.getElementById('kpi-total-games').textContent = total;
+      document.getElementById('kpi-unique-players').textContent = uniqueNames;
+      document.getElementById('kpi-avg-steps').textContent = avg;
+      document.getElementById('kpi-perfect-count').textContent = perfect;
+
+      // Per-parsha summary + populate filter dropdown
+      const filterSel = document.getElementById('admin-filter-parsha');
+      const prevVal = filterSel.value;
+      filterSel.innerHTML = '<option value="all">כל הפרשות</option>';
+      PARSHIOT_DB.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `פרשת ${p.name}`;
+        filterSel.appendChild(opt);
+      });
+      if (Array.from(filterSel.options).some(o => o.value === prevVal)) filterSel.value = prevVal;
+
+      const byParshaEl = document.getElementById('admin-parsha-stats');
+      byParshaEl.innerHTML = '';
+      if (total === 0) {
+        byParshaEl.innerHTML = '<div class="text-slate-400">עדיין לא נרשמו משחקים בבסיס הנתונים.</div>';
+      } else {
+        const grouped = {};
+        scores.forEach(s => {
+          const key = `${s.parshaId}__${s.mode}`;
+          if (!grouped[key]) grouped[key] = { parshaId: s.parshaId, mode: s.mode, count: 0, sum: 0 };
+          grouped[key].count++;
+          grouped[key].sum += s.steps;
+        });
+        Object.values(grouped).sort((a, b) => b.count - a.count).forEach(g => {
+          const p = PARSHIOT_DB.find(x => x.id === g.parshaId);
+          const pName = p ? `פרשת ${p.name}` : g.parshaId;
+          const mLabel = g.mode === 'kids' ? '🌟 ילדים' : '🏔️ מבוגרים';
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-1.5';
+          row.innerHTML = `
+            <span class="font-bold text-slate-200">${escHtml(pName)} • ${mLabel}</span>
+            <span class="text-amber-300 font-extrabold tabular-nums">${g.count} שחקנים • ממוצע ${Math.round(g.sum / g.count)}</span>
+          `;
+          byParshaEl.appendChild(row);
+        });
+      }
+
+      renderAdminScoresList();
+    }
+
+    function renderAdminScoresList() {
+      const listEl = document.getElementById('admin-scores-list');
+      const filterP = document.getElementById('admin-filter-parsha').value;
+      const query = document.getElementById('admin-search-player').value.trim().toLowerCase();
+
+      const filtered = (adminState.scores || []).filter(s => {
+        if (filterP !== 'all' && s.parshaId !== filterP) return false;
+        if (query && !(s.name || '').toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      listEl.innerHTML = '';
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="text-slate-400 text-center py-4">אין תוצאות תואמות.</div>';
+        return;
+      }
+
+      filtered.forEach(s => {
+        const p = PARSHIOT_DB.find(x => x.id === s.parshaId);
+        const pName = p ? p.name : s.parshaId;
+        const dt = s.createdAt ? new Date(s.createdAt).toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+        const isConfirming = adminState.confirmDeleteScoreId === s.id;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-2';
+        row.innerHTML = `
+          <div class="flex flex-col">
+            <div class="font-extrabold text-white">${escHtml(s.name)} <span class="text-amber-400 tabular-nums mr-1">${s.steps}/700</span></div>
+            <div class="text-[10px] text-slate-400">פרשת ${escHtml(pName)} • ${s.mode === 'kids' ? 'ילדים' : 'מבוגרים'} ${dt ? '• ' + dt : ''}</div>
+          </div>
+          <button type="button" onclick="adminDeleteScore('${escHtml(s.id)}')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition ${
+              isConfirming
+                ? 'bg-rose-600 text-white border border-rose-300'
+                : 'bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30'
+            }">
+            ${isConfirming ? 'בטוח? לחץ למחיקה' : '🗑️ מחק'}
+          </button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    async function adminDeleteScore(scoreId) {
+      if (adminState.confirmDeleteScoreId !== scoreId) {
+        adminState.confirmDeleteScoreId = scoreId;
+        renderAdminScoresList();
+        return;
+      }
+      adminState.confirmDeleteScoreId = null;
+      try {
+        await window.vayomerCloud.deleteScore(scoreId);
+        adminState.scores = adminState.scores.filter(s => s.id !== scoreId);
+        renderAdminStats();
+        showToast('התוצאה נמחקה מבסיס הנתונים');
+      } catch (e) {
+        showToast('שגיאה במחיקה — בדוק את חוקי האבטחה ב-Firebase');
+      }
+    }
+
+    function renderAdminParshiotList() {
+      const listEl = document.getElementById('admin-parshiot-list');
+      listEl.innerHTML = '';
+
+      PARSHIOT_DB.forEach(p => {
+        const isConfirming = adminState.confirmDeleteParshaId === p.id;
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-3 border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+          p.isCurrent ? 'bg-amber-400/12 border-amber-400/60' : 'bg-slate-950/75 border-slate-800'
+        }`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-extrabold text-sm text-white">פרשת ${escHtml(p.name)}</span>
+              <span class="text-[10px] font-mono text-slate-400">(${escHtml(p.id)})</span>
+              ${p.isCurrent ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">⭐ פרשת השבוע הפעילה</span>' : ''}
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.fromCloud ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800 text-slate-400'}">
+                ${p.fromCloud ? '☁️ בענן' : '📦 מובנה'}
+              </span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${escHtml(p.hebrewDate || '')}</div>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${!p.isCurrent ? `
+              <button type="button" onclick="adminSetActiveParsha('${escHtml(p.id)}')"
+                class="px-2.5 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 text-amber-300 text-xs font-extrabold cursor-pointer">
+                ⭐ הפוך לפרשת השבוע
+              </button>
+            ` : ''}
+            <button type="button" onclick="adminEditParsha('${escHtml(p.id)}')"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer">
+              ✏️ ערוך
+            </button>
+            ${p.fromCloud ? `
+              <button type="button" onclick="adminDeleteCloudParsha('${escHtml(p.id)}')"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                  isConfirming ? 'bg-rose-600 text-white' : 'bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30'
+                }">
+                ${isConfirming ? 'אשר מחיקה' : '🗑️ מחק'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    async function adminSetActiveParsha(parshaId) {
+      try {
+        await window.vayomerCloud.setCurrentParsha(parshaId);
+        await syncCloudParshiot();
+        renderAdminParshiotList();
+        showToast('פרשת השבוע עודכנה באתר לכולם! 🎉');
+      } catch (e) {
+        showToast('שגיאה בעדכון — בדוק את חוקי האבטחה ב-Firebase');
+      }
+    }
+
+    async function adminDeleteCloudParsha(parshaId) {
+      if (adminState.confirmDeleteParshaId !== parshaId) {
+        adminState.confirmDeleteParshaId = parshaId;
+        renderAdminParshiotList();
+        return;
+      }
+      adminState.confirmDeleteParshaId = null;
+      try {
+        await window.vayomerCloud.deleteParsha(parshaId);
+        await syncCloudParshiot();
+        renderAdminParshiotList();
+        showToast('הפרשה נמחקה מהענן');
+      } catch (e) {
+        showToast('שגיאה במחיקת הפרשה');
+      }
+    }
+
+    function adminStartNewParsha() {
+      adminState.draftParsha = createBlankParsha();
+      adminState.editorTrack = 'adults';
+      document.getElementById('ed-set-active').checked = true;
+      switchAdminTab('editor');
+    }
+
+    function adminEditParsha(parshaId) {
+      const found = getParshaById(parshaId);
+      adminState.draftParsha = JSON.parse(JSON.stringify(found));
+      adminState.editorTrack = 'adults';
+      document.getElementById('ed-set-active').checked = Boolean(found.isCurrent);
+      switchAdminTab('editor');
+    }
+
+    function adminSwitchEditorTrack(track) {
+      syncEditorInputsToDraft();
+      adminState.editorTrack = track;
+      renderAdminEditor();
+    }
+
+    function syncEditorInputsToDraft() {
+      if (!adminState.draftParsha) return;
+      const idEl = document.getElementById('ed-parsha-id');
+      if (idEl) adminState.draftParsha.id = idEl.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const nameEl = document.getElementById('ed-parsha-name');
+      if (nameEl) adminState.draftParsha.name = nameEl.value.trim();
+      const dateEl = document.getElementById('ed-parsha-date');
+      if (dateEl) adminState.draftParsha.hebrewDate = dateEl.value.trim();
+    }
+
+    function renderAdminEditor() {
+      if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
+      const p = adminState.draftParsha;
+      document.getElementById('ed-parsha-id').value = p.id || '';
+      document.getElementById('ed-parsha-name').value = p.name || '';
+      document.getElementById('ed-parsha-date').value = p.hebrewDate || '';
+
+      const isKids = adminState.editorTrack === 'kids';
+      document.getElementById('ed-track-adults').className = !isKids
+        ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950'
+        : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white';
+      document.getElementById('ed-track-kids').className = isKids
+        ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-500 text-white'
+        : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white';
+
+      const container = document.getElementById('admin-questions-editor');
+      container.innerHTML = '';
+      const qList = p.tracks[adminState.editorTrack] || [];
+
+      qList.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-2';
+
+        let specificHtml = '';
+        if (q.type === 'mcq' || q.type === 'fill') {
+          const tplHtml = q.type === 'fill' ? `
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">תבנית הפסוק (עם _____ במקום המילה החסרה)</label>
+              <input type="text" value="${escHtml(q.verseTemplate || '')}" oninput="edUpdateField(${idx}, 'verseTemplate', this.value)"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-200 outline-none" />
+            </div>
+          ` : '';
+          const opts = q.options || ['', '', '', ''];
+          specificHtml = tplHtml + `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${opts.map((opt, oi) => `
+                <div class="flex items-center gap-1.5 bg-slate-900 border ${q.correctIndex === oi ? 'border-emerald-400' : 'border-slate-700'} rounded-lg px-2 py-1">
+                  <input type="radio" name="ed-correct-${idx}" ${q.correctIndex === oi ? 'checked' : ''} onchange="edUpdateField(${idx}, 'correctIndex', ${oi}); renderAdminEditor();" title="סמן כתשובה נכונה" />
+                  <input type="text" value="${escHtml(opt)}" placeholder="תשובה ${oi + 1}" oninput="edUpdateArr(${idx}, 'options', ${oi}, this.value)"
+                    class="flex-1 bg-transparent text-xs text-white outline-none" />
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (q.type === 'numeric') {
+          specificHtml = `
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">תשובה מדויקת</label>
+                <input type="number" value="${escHtml(q.answer)}" oninput="edUpdateField(${idx}, 'answer', Number(this.value))"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-300 font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">טווח 75 צעדים (±)</label>
+                <input type="number" value="${escHtml(q.closeRange)}" oninput="edUpdateField(${idx}, 'closeRange', Number(this.value))"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">טווח 50 צעדים (±)</label>
+                <input type="number" value="${escHtml(q.midRange)}" oninput="edUpdateField(${idx}, 'midRange', Number(this.value))"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none" />
+              </div>
+            </div>
+          `;
+        } else if (q.type === 'tf') {
+          const stmts = q.statements || [];
+          specificHtml = `
+            <div class="flex flex-col gap-1.5">
+              ${stmts.map((st, si) => `
+                <div class="flex items-center gap-2">
+                  <input type="text" value="${escHtml(st.text)}" placeholder="היגד ${si + 1}" oninput="edUpdateSub(${idx}, 'statements', ${si}, 'text', this.value)"
+                    class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+                  <select onchange="edUpdateSub(${idx}, 'statements', ${si}, 'isTrue', this.value === 'true')"
+                    class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold ${st.isTrue ? 'text-emerald-400' : 'text-rose-400'}">
+                    <option value="true" ${st.isTrue ? 'selected' : ''}>✓ נכון</option>
+                    <option value="false" ${!st.isTrue ? 'selected' : ''}>✕ לא נכון</option>
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (q.type === 'match') {
+          const pairs = q.pairs || [];
+          specificHtml = `
+            <div class="flex flex-col gap-1.5">
+              ${pairs.map((pr, pi) => `
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input type="text" value="${escHtml(pr.right)}" placeholder="ימין ${pi + 1}" oninput="edUpdateSub(${idx}, 'pairs', ${pi}, 'right', this.value)"
+                    class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200 outline-none" />
+                  <input type="text" value="${escHtml(pr.left)}" placeholder="התאמה ${pi + 1}" oninput="edUpdateSub(${idx}, 'pairs', ${pi}, 'left', this.value)"
+                    class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none" />
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (q.type === 'order') {
+          const items = q.items || ['', '', '', ''];
+          specificHtml = `
+            <div class="flex flex-col gap-1.5">
+              <div class="text-[10px] text-slate-400">הזן בסדר הנכון (מ-1 עד 4 — המשחק יערבב אותם אוטומטית):</div>
+              ${items.map((it, ii) => `
+                <input type="text" value="${escHtml(it)}" placeholder="אירוע ${ii + 1}" oninput="edUpdateArr(${idx}, 'items', ${ii}, this.value)"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+              `).join('')}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-400">שאלה ${idx + 1} מתוך 7</span>
+            <select onchange="edChangeType(${idx}, this.value)"
+              class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-slate-200 outline-none">
+              <option value="mcq" ${q.type === 'mcq' ? 'selected' : ''}>אמריקאית</option>
+              <option value="fill" ${q.type === 'fill' ? 'selected' : ''}>השלם את הפסוק</option>
+              <option value="numeric" ${q.type === 'numeric' ? 'selected' : ''}>הערכה מספרית</option>
+              <option value="tf" ${q.type === 'tf' ? 'selected' : ''}>נכון / לא נכון (4)</option>
+              <option value="match" ${q.type === 'match' ? 'selected' : ''}>התאמת זוגות (4)</option>
+              <option value="order" ${q.type === 'order' ? 'selected' : ''}>סידור אירועים (4)</option>
+            </select>
+          </div>
+          <input type="text" value="${escHtml(q.question || '')}" placeholder="נוסח השאלה..." oninput="edUpdateField(${idx}, 'question', this.value)"
+            class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-lg px-2.5 py-2 text-xs font-bold text-white outline-none" />
+          ${specificHtml}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1 border-t border-slate-800/80">
+            <input type="text" value="${escHtml(q.verse || '')}" placeholder="פסוק מהפרשה" oninput="edUpdateField(${idx}, 'verse', this.value)"
+              class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-100 outline-none" />
+            <input type="text" value="${escHtml(q.source || '')}" placeholder="מקור (למשל: בראשית מ״ח, א׳)" oninput="edUpdateField(${idx}, 'source', this.value)"
+              class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300 outline-none" />
+          </div>
+          <textarea rows="2" placeholder="הסבר קצר למסך הלמידה..." oninput="edUpdateField(${idx}, 'explanation', this.value)"
+            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none">${escHtml(q.explanation || '')}</textarea>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function edChangeType(qIdx, newType) {
+      const oldQ = adminState.draftParsha.tracks[adminState.editorTrack][qIdx];
+      const fresh = createBlankQuestion(newType);
+      fresh.question = oldQ.question || '';
+      fresh.verse = oldQ.verse || '';
+      fresh.source = oldQ.source || '';
+      fresh.explanation = oldQ.explanation || '';
+      adminState.draftParsha.tracks[adminState.editorTrack][qIdx] = fresh;
+      renderAdminEditor();
+    }
+
+    function edUpdateField(qIdx, field, val) {
+      adminState.draftParsha.tracks[adminState.editorTrack][qIdx][field] = val;
+    }
+
+    function edUpdateArr(qIdx, arrField, itemIdx, val) {
+      adminState.draftParsha.tracks[adminState.editorTrack][qIdx][arrField][itemIdx] = val;
+    }
+
+    function edUpdateSub(qIdx, arrField, itemIdx, subKey, val) {
+      adminState.draftParsha.tracks[adminState.editorTrack][qIdx][arrField][itemIdx][subKey] = val;
+    }
+
+    function showEditorMsg(text, isError) {
+      const box = document.getElementById('admin-editor-msg');
+      box.textContent = text;
+      box.className = isError
+        ? 'text-xs font-bold rounded-xl px-3 py-2 bg-rose-500/20 border border-rose-500/40 text-rose-300'
+        : 'text-xs font-bold rounded-xl px-3 py-2 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300';
+      box.classList.remove('hidden');
+    }
+
+    function adminImportJson() {
+      const raw = document.getElementById('admin-json-input').value.trim();
+      if (!raw) {
+        showEditorMsg('יש להדביק JSON בתיבה לפני הטעינה.', true);
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.id || !parsed.name || !parsed.tracks || !Array.isArray(parsed.tracks.adults) || !Array.isArray(parsed.tracks.kids)) {
+          showEditorMsg('מבנה ה-JSON חסר שדות חובה (id, name, tracks.adults, tracks.kids).', true);
+          return;
+        }
+        adminState.draftParsha = parsed;
+        renderAdminEditor();
+        showEditorMsg(`החידון לפרשת ${parsed.name} נטען לעורך! בדוק אותו ולחץ "שמור ופרסם".`, false);
+      } catch (e) {
+        showEditorMsg('שגיאה בפענוח ה-JSON — ודא שהעתקת את כל הטקסט מהסוגר הראשון עד האחרון.', true);
+      }
+    }
+
+    function adminCopyJsonTemplate() {
+      syncEditorInputsToDraft();
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(adminState.draftParsha, null, 2);
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('ה-JSON הועתק ללוח!');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    async function adminSaveParshaToCloud() {
+      syncEditorInputsToDraft();
+      const p = adminState.draftParsha;
+      const setActive = document.getElementById('ed-set-active').checked;
+
+      if (!p.id || !p.name) {
+        showEditorMsg('חובה למלא מזהה באנגלית (למשל vayechi) ושם פרשה בעברית.', true);
+        return;
+      }
+      for (const trackName of ['adults', 'kids']) {
+        const list = p.tracks[trackName];
+        if (!Array.isArray(list) || list.length !== 7) {
+          showEditorMsg(`מסלול ${trackName === 'kids' ? 'ילדים' : 'מבוגרים'} חייב להכיל בדיוק 7 שאלות.`, true);
+          return;
+        }
+        for (let i = 0; i < list.length; i++) {
+          if (!list[i].question || !list[i].question.trim()) {
+            showEditorMsg(`חסר נוסח שאלה במסלול ${trackName === 'kids' ? 'ילדים' : 'מבוגרים'} בשאלה #${i + 1}.`, true);
+            return;
+          }
+        }
+      }
+
+      const btn = document.getElementById('admin-btn-save-parsha');
+      btn.disabled = true;
+      btn.textContent = 'שומר בענן...';
+      try {
+        await window.vayomerCloud.saveParsha(p);
+        if (setActive) {
+          await window.vayomerCloud.setCurrentParsha(p.id);
+        }
+        await syncCloudParshiot();
+        renderAdminParshiotList();
+        showEditorMsg(`פרשת ${p.name} פורסמה בהצלחה לאתר! 🎉`, false);
+        showToast(`פרשת ${p.name} עלתה לאוויר!`);
+      } catch (e) {
+        showEditorMsg('שגיאה בשמירה — ודא שעדכנת את חוקי האבטחה (Rules) ב-Firebase עם האימייל שלך.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 שמור ופרסם לאתר';
+      }
+    }
+
+    /* =========================================================================
+       11. INITIALIZATION ON WINDOW LOAD
+       ========================================================================= */
+    function initCloudHooks() {
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) return;
+      syncCloudParshiot();
+      window.vayomerCloud.onAuthChange(user => {
+        if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+          updateAdminAuthView(user);
+        }
+      });
+    }
+
+    window.addEventListener('vayomerCloudReady', initCloudHooks);
+
     window.onload = function () {
-      document.getElementById('start-logo-slot').innerHTML = createVayomerLogoSVG();
+      const startLogo = document.getElementById('start-logo-slot');
+      startLogo.innerHTML = createVayomerLogoSVG();
+      startLogo.addEventListener('click', handleSecretLogoTap);
       document.getElementById('header-logo-slot').innerHTML = createVayomerLogoSVG();
+
+      document.getElementById('admin-pass-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') adminLogin();
+      });
+
+      const nickInput = document.getElementById('nickname-input');
+      if (nickInput) {
+        nickInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') saveNickname();
+        });
+      }
 
       loadProfile();
       applyModeUI();
@@ -3224,6 +4227,13 @@
       updateHUD();
       updateAltitudeMeter(0);
       animateLoop();
+      initCloudHooks();
+
+      // Open Admin Panel automatically if URL has ?admin or #admin
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('admin') || window.location.hash === '#admin') {
+        openAdminModal();
+      }
     };
   </script>
 </body>
