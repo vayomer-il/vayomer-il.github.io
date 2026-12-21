@@ -693,8 +693,14 @@
         <p class="text-sm text-slate-300 text-center">התחבר עם האימייל והסיסמה שהגדרת ב-Firebase Authentication:</p>
         <input id="admin-email-input" type="email" dir="ltr" placeholder="name@example.com"
           class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <input id="admin-pass-input" type="password" dir="ltr" placeholder="סיסמה"
-          class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <div class="relative w-full">
+          <input id="admin-pass-input" type="password" dir="ltr" placeholder="סיסמה"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none rounded-xl pl-11 pr-3.5 py-2.5 text-sm text-white" />
+          <button id="admin-pass-toggle" type="button" onclick="toggleAdminPassVisibility()" aria-label="הצג או הסתר סיסמה"
+            class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-300 text-sm px-1.5 py-1 cursor-pointer">
+            👁️
+          </button>
+        </div>
         <div id="admin-login-err" class="hidden text-xs font-bold text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-lg px-3 py-2"></div>
         <button id="admin-btn-login" type="button" onclick="adminLogin()"
           class="btn-primary w-full py-3 text-sm font-extrabold">
@@ -871,7 +877,7 @@
     import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyC-nyczSy-L-vXy4S0u8gUw8ItAKkfhaU0",
+      apiKey: "AIzaSyC-nyczSy-L-vXy4SOu8gUw8ItAKkfhaU0",
       authDomain: "vayomer-86a2b.firebaseapp.com",
       projectId: "vayomer-86a2b",
       storageBucket: "vayomer-86a2b.firebasestorage.app",
@@ -3634,25 +3640,13 @@
       document.getElementById('admin-modal').classList.add('hidden');
     }
 
-    function updateAdminAuthView(user) {
-      const loginView = document.getElementById('admin-login-view');
-      const dashView = document.getElementById('admin-dashboard-view');
-      const logoutBtn = document.getElementById('admin-btn-logout');
-      const emailLbl = document.getElementById('admin-user-email');
-
-      if (user) {
-        loginView.classList.add('hidden');
-        dashView.classList.remove('hidden');
-        logoutBtn.classList.remove('hidden');
-        emailLbl.textContent = `מחובר: ${user.email}`;
-        if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
-        refreshAdminData();
-      } else {
-        loginView.classList.remove('hidden');
-        dashView.classList.add('hidden');
-        logoutBtn.classList.add('hidden');
-        emailLbl.textContent = 'כניסה מאובטחת';
-      }
+    function toggleAdminPassVisibility() {
+      const inp = document.getElementById('admin-pass-input');
+      const btn = document.getElementById('admin-pass-toggle');
+      if (!inp || !btn) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
     }
 
     async function adminLogin() {
@@ -3680,7 +3674,19 @@
         updateAdminAuthView(user);
         showToast('התחברת ללוח הבקרה בהצלחה!');
       } catch (e) {
-        errBox.textContent = 'פרטי התחברות שגויים או שאין הרשאה. בדוק אימייל וסיסמה.';
+        console.error('Admin login error:', e);
+        const code = (e && e.code) ? e.code : 'unknown';
+        const hebrewErrors = {
+          'auth/invalid-credential': 'אימייל או סיסמה שגויים. ודא שהסיסמה תואמת למשתמש ב-Firebase.',
+          'auth/wrong-password': 'הסיסמה שהוזנה שגויה.',
+          'auth/user-not-found': 'לא נמצא משתמש עם האימייל הזה ב-Firebase Authentication.',
+          'auth/invalid-email': 'כתובת האימייל אינה תקינה.',
+          'auth/operation-not-allowed': 'שיטת הכניסה Email/Password לא מופעלת ב-Sign-in method ב-Firebase.',
+          'auth/too-many-requests': 'בוצעו יותר מדי ניסיונות כניסה. המתן דקה ונסה שוב.',
+          'auth/network-request-failed': 'שגיאת רשת — בדוק את החיבור לאינטרנט.'
+        };
+        const msg = hebrewErrors[code] || 'שגיאה בהתחברות ללוח הבקרה.';
+        errBox.textContent = `${msg} (${code})`;
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
