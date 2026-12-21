@@ -15,6 +15,12 @@
   <meta property="og:url" content="https://vayomer-il.github.io/" />
   <meta property="og:title" content="ויאמר (VAYOMER) | הטיפוס השבועי להר סיני – חידון פרשת השבוע" />
   <meta property="og:description" content="משחק וחידון פרשת השבוע האינטראקטיבי – 7 שאלות, 700 צעדים לפסגה, מסלול למבוגרים ומסלול לילדים!" />
+  <meta property="og:image" content="https://vayomer-il.github.io/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://vayomer-il.github.io/og-image.png" />
   <meta property="og:locale" content="he_IL" />
   <script type="application/ld+json">
   {
@@ -546,7 +552,7 @@
           </h1>
         </div>
 
-        <!-- Player Profile Bar (Nickname + Streak + Best) -->
+        <!-- Player Profile Bar (Nickname + Streak + Best + Badges) -->
         <div id="profile-display-bar" class="hidden bg-slate-900/70 kids-surface border border-slate-700/60 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
           <div class="flex items-center gap-1.5 font-bold">
             <span>👤</span>
@@ -555,9 +561,14 @@
               ערוך
             </button>
           </div>
-          <div class="flex items-center gap-2.5 font-bold">
+          <div class="flex items-center gap-2 font-bold">
             <span title="רצף שבועי">🔥 <span id="profile-streak-val" class="tabular-nums">0</span></span>
             <span title="שיא אישי">🏆 <span id="profile-best-val" class="tabular-nums">0</span></span>
+            <button type="button" onclick="openBadgesModal()" title="התגים וההישגים שלי"
+              class="flex items-center gap-1 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/45 px-2 py-0.5 rounded-full text-[11px] text-amber-300 kids-dark-text cursor-pointer transition">
+              <span>🏅</span>
+              <span id="profile-badges-val" class="tabular-nums">0/8</span>
+            </button>
           </div>
         </div>
 
@@ -567,6 +578,26 @@
             class="flex-1 bg-transparent outline-none text-sm font-bold px-2 py-1 text-white kids-dark-text placeholder:text-slate-400" />
           <button type="button" onclick="saveNickname()" class="btn-primary px-3 py-1.5 text-xs font-extrabold shrink-0">
             שמור
+          </button>
+        </div>
+
+        <!-- Incoming Friend Challenge Banner (Shown when opened via personal challenge link) -->
+        <div id="challenge-banner" class="hidden bg-gradient-to-l from-amber-500/25 via-rose-500/20 to-purple-500/25 kids-surface border-2 border-amber-400/80 rounded-xl p-3 flex flex-col gap-2 text-right">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg">⚔️</span>
+              <span class="text-xs font-extrabold text-amber-300 kids-dark-text">הוזמנת לאתגר אישי!</span>
+            </div>
+            <button type="button" onclick="dismissIncomingChallenge()" aria-label="סגור אתגר"
+              class="text-xs font-extrabold opacity-75 hover:opacity-100 px-1.5 py-0.5 cursor-pointer bg-transparent border-0 text-slate-200 kids-dark-text">
+              ✕
+            </button>
+          </div>
+          <p id="challenge-banner-text" class="text-xs sm:text-sm font-bold text-white kids-dark-text leading-snug"></p>
+          <button id="btn-accept-challenge" type="button" onclick="acceptIncomingChallenge()"
+            class="btn-primary w-full py-2.5 text-sm font-extrabold flex items-center justify-center gap-2">
+            <span>🔥</span>
+            <span>קבל את האתגר והתחל לטפס!</span>
           </button>
         </div>
 
@@ -722,6 +753,12 @@
           </div>
         </div>
 
+        <!-- Head-to-Head Challenge Result Banner (Shown when finishing a friend's challenge) -->
+        <div id="sum-challenge-result" class="hidden rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center"></div>
+
+        <!-- Newly Unlocked Badges Celebration Banner -->
+        <div id="sum-new-badges" class="hidden bg-gradient-to-l from-amber-500/25 via-yellow-400/20 to-amber-500/25 kids-surface border border-amber-400/75 rounded-xl px-3 py-2.5 flex flex-col gap-1.5 text-center"></div>
+
         <!-- Option B: Player Percentile & Distribution Summary -->
         <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3 py-2 text-xs font-extrabold text-amber-200 kids-dark-text">
           📊 <span id="sum-percentile-text">טיפסת גבוה יותר מ-80% מהשחקנים השבוע!</span>
@@ -752,6 +789,18 @@
             <span>📲</span>
             <span>שתף תוצאה בוואטסאפ</span>
           </button>
+          <button type="button" onclick="openShareCardModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+            <span>🖼️</span>
+            <span>צור כרטיס הישג (תמונה לשיתוף)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="shareChallengeWhatsApp()" class="py-2.5 px-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/60 text-amber-200 kids-dark-text font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <span>⚔️</span><span>אתגר חבר בוואטסאפ</span>
+            </button>
+            <button type="button" onclick="copyChallengeLink()" class="btn-option py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
+              <span>🔗</span><span>העתק קישור אתגר</span>
+            </button>
+          </div>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" onclick="copyShareText()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1">
               <span>📋</span><span>העתק</span>
@@ -901,6 +950,44 @@
             </button>
           </div>
           <div id="admin-parshiot-list" class="flex flex-col gap-2"></div>
+
+          <!-- WhatsApp / Open Graph Preview Image Exporter (1200x630 og-image.png) -->
+          <details id="admin-og-details" ontoggle="if (this.open) drawOgImageCanvas()"
+            class="bg-slate-950/85 border border-amber-400/40 rounded-xl p-3 mt-1">
+            <summary class="text-xs sm:text-sm font-extrabold text-amber-300 cursor-pointer select-none flex items-center justify-between gap-2">
+              <span>🖼️ מחולל תמונת תצוגה מקדימה לוואטסאפ (og-image.png)</span>
+              <span class="text-[11px] text-slate-400">1200×630 • לחץ לפתיחה</span>
+            </summary>
+            <div class="mt-3 flex flex-col gap-3">
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                תגיות ה-<code>og:image</code> כבר הוטמעו בראש האתר. הורד כאן את הקובץ <b>og-image.png</b> והעלה אותו לתיקייה הראשית ב-GitHub (ליד <code>index.html</code>) — וכל שיתוף של הקישור בוואטסאפ יציג את הבאנר הזה!
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input id="og-custom-tagline" type="text" maxlength="54" oninput="drawOgImageCanvas()"
+                  value="7 שאלות • 700 צעדים לפסגה • טבלת מובילים"
+                  placeholder="שורת תגית בבאנר..."
+                  class="flex-1 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none" />
+                <label class="flex items-center gap-1.5 text-xs font-bold text-amber-200 cursor-pointer shrink-0 select-none">
+                  <input id="og-include-parsha" type="checkbox" onchange="drawOgImageCanvas()" class="w-4 h-4 accent-amber-400" />
+                  <span>כלול את שם פרשת השבוע</span>
+                </label>
+              </div>
+
+              <div class="bg-slate-900/90 border border-amber-400/30 rounded-xl p-2 flex items-center justify-center">
+                <canvas id="og-export-canvas" width="1200" height="630" class="w-full h-auto rounded-lg shadow-xl block"></canvas>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-400">רזולוציה רשמית לוואטסאפ ופייסבוק: 1200×630 פיקסלים</span>
+                <button type="button" onclick="downloadOgImage()"
+                  class="btn-primary px-4 py-2 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                  <span>⬇️</span>
+                  <span>הורד og-image.png</span>
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- TAB 3: VISUAL QUIZ EDITOR + QUICK JSON PASTE -->
@@ -1035,6 +1122,18 @@
           <span>ארכיון הפרשות</span>
           <span class="text-[11px] font-normal opacity-75">שחקו בכל פרשות השנה</span>
         </div>
+      </button>
+
+      <button type="button" onclick="drawerAction('badges')"
+        class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center justify-between gap-2">
+        <span class="flex items-center gap-3">
+          <span class="text-lg">🏅</span>
+          <span class="flex flex-col text-right">
+            <span>התגים וההישגים שלי</span>
+            <span class="text-[11px] font-normal opacity-75">8 תגי כבוד במסע להר סיני</span>
+          </span>
+        </span>
+        <span id="drawer-badges-count" class="text-xs font-extrabold text-amber-400 kids-dark-text tabular-nums shrink-0">0/8</span>
       </button>
 
       <button type="button" onclick="drawerAction('shabbat-print')"
@@ -1244,6 +1343,71 @@
           ביטול
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Visual Achievement Share Card Modal -->
+  <div id="share-card-modal" class="hidden fixed inset-0 z-[59] bg-slate-950/88 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
+    <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
+      <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🖼️</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">כרטיס הישג לשיתוף</h3>
+            <p class="text-[11px] font-bold text-slate-300 kids-muted-text">תמונה מעוצבת עם הציון ומשה על הר סיני</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeShareCardModal()" aria-label="סגור"
+          class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-600/60 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-slate-950/75 border border-amber-400/35 rounded-2xl p-2 flex items-center justify-center">
+        <canvas id="share-card-canvas" width="1080" height="1350" class="w-full max-w-[320px] h-auto rounded-xl shadow-2xl block"></canvas>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="shareVisualCard()"
+          class="py-3 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-lg transition cursor-pointer">
+          <span>📲</span><span>שתף תמונה</span>
+        </button>
+        <button type="button" onclick="downloadShareCard()"
+          class="btn-primary py-3 px-2 text-sm font-extrabold flex items-center justify-center gap-1.5">
+          <span>⬇️</span><span>הורד PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal Achievements & Badges Modal -->
+  <div id="badges-modal" class="hidden fixed inset-0 z-[59] bg-slate-950/88 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
+    <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
+      <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🏅</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">התגים וההישגים שלי</h3>
+            <p id="badges-progress-text" class="text-[11px] font-bold text-slate-300 kids-muted-text">פתחת 0 מתוך 8 תגי הישג</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeBadgesModal()" aria-label="סגור"
+          class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-600/60 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Badges Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-900/85 kids-surface rounded-full overflow-hidden border border-amber-400/35">
+        <div id="badges-progress-bar" class="h-full bg-gradient-to-l from-amber-300 via-yellow-400 to-amber-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- 8 Badges Grid -->
+      <div id="badges-grid" class="grid grid-cols-2 gap-2 max-h-[58vh] overflow-y-auto pr-0.5"></div>
+
+      <button type="button" onclick="closeBadgesModal()" class="btn-primary w-full py-2.5 text-sm font-extrabold">
+        סגור
+      </button>
     </div>
   </div>
 
@@ -2062,6 +2226,7 @@
       } finally {
         isSyncingCloudParsha = false;
         renderProfileUI();
+        renderChallengeBanner();
         const archEl = document.getElementById('screen-archive');
         if (archEl && !archEl.classList.contains('hidden')) {
           renderArchive();
@@ -2075,6 +2240,17 @@
     const PROFILE_STORAGE_KEY = 'vayomer_player_profile_v1';
     const STREAK_MAX_GAP_MS = 14 * 24 * 60 * 60 * 1000;
 
+    const BADGES_DEF = [
+      { id: 'first_climb', icon: '🥾', title: 'צעד ראשון במדבר', desc: 'השלם טיפוס אחד בהר סיני' },
+      { id: 'summit_climber', icon: '⛰️', title: 'מעפיל אל הפסגה', desc: 'הגע ל-600 צעדים ומעלה בפרשה' },
+      { id: 'perfect_700', icon: '👑', title: 'לוחות הברית (700/700)', desc: 'השג ניקוד מושלם של 700 צעדים' },
+      { id: 'sinai_blitz', icon: '⚡', title: 'בזק בהר סיני', desc: 'ענה בול (100) על 5 שאלות במשחק' },
+      { id: 'weekly_streak', icon: '🔥', title: 'מתמיד שבועי', desc: 'שמור על רצף של 3 פרשות שבוע' },
+      { id: 'parsha_explorer', icon: '📜', title: 'חוקר הפרשות', desc: 'השלם לפחות 3 פרשות שונות' },
+      { id: 'generations_bridge', icon: '🌟', title: 'גשר בין דורות', desc: 'שחק גם במסלול מבוגרים וגם בילדים' },
+      { id: 'challenge_envoy', icon: '⚔️', title: 'שליח האתגר', desc: 'שלח אתגר אישי לחבר או נצח בדו-קרב' }
+    ];
+
     let playerProfile = {
       name: '',
       mode: 'adults',
@@ -2082,8 +2258,142 @@
       lastStreakParshaId: '',
       lastStreakAt: 0,
       bestSteps: 0,
-      records: {}
+      records: {},
+      badges: {},
+      challengeUsed: false
     };
+
+    function getUnlockedBadgesCount() {
+      const b = playerProfile.badges || {};
+      return BADGES_DEF.filter(def => Boolean(b[def.id])).length;
+    }
+
+    function evaluateBadges(runCtx = {}) {
+      if (!playerProfile.badges || typeof playerProfile.badges !== 'object') {
+        playerProfile.badges = {};
+      }
+      const records = playerProfile.records || {};
+      const recordKeys = Object.keys(records);
+      const uniqueParshiot = new Set();
+      let hasAdults = false;
+      let hasKids = false;
+      let maxRecordedSteps = Number(playerProfile.bestSteps) || 0;
+
+      recordKeys.forEach(k => {
+        const recSteps = Number(records[k] && records[k].steps) || 0;
+        if (recSteps > maxRecordedSteps) maxRecordedSteps = recSteps;
+        if (k.endsWith('_kids')) {
+          hasKids = true;
+          uniqueParshiot.add(k.slice(0, -5));
+        } else if (k.endsWith('_adults')) {
+          hasAdults = true;
+          uniqueParshiot.add(k.slice(0, -7));
+        } else {
+          uniqueParshiot.add(k);
+        }
+      });
+
+      const hasRunSteps = typeof runCtx.runSteps === 'number';
+      const peakSteps = hasRunSteps ? Math.max(maxRecordedSteps, runCtx.runSteps) : maxRecordedSteps;
+      const perfectQs = Number(runCtx.perfectQuestions) || 0;
+      const wonChallenge = Boolean(runCtx.wonChallenge);
+
+      const checks = {
+        first_climb: recordKeys.length >= 1 || hasRunSteps,
+        summit_climber: peakSteps >= 600,
+        perfect_700: peakSteps >= 700,
+        sinai_blitz: perfectQs >= 5,
+        weekly_streak: (Number(playerProfile.streak) || 0) >= 3,
+        parsha_explorer: uniqueParshiot.size >= 3,
+        generations_bridge: hasAdults && hasKids,
+        challenge_envoy: Boolean(playerProfile.challengeUsed) || wonChallenge
+      };
+
+      const newlyUnlocked = [];
+      const now = Date.now();
+      BADGES_DEF.forEach(def => {
+        if (checks[def.id] && !playerProfile.badges[def.id]) {
+          playerProfile.badges[def.id] = { unlockedAt: now };
+          newlyUnlocked.push(def);
+        }
+      });
+
+      if (newlyUnlocked.length > 0) {
+        saveProfile();
+      }
+      return newlyUnlocked;
+    }
+
+    function renderBadgesModal() {
+      const count = getUnlockedBadgesCount();
+      const total = BADGES_DEF.length;
+      const pct = Math.round((count / total) * 100);
+
+      const txtEl = document.getElementById('badges-progress-text');
+      const barEl = document.getElementById('badges-progress-bar');
+      const gridEl = document.getElementById('badges-grid');
+      if (txtEl) txtEl.textContent = `פתחת ${count} מתוך ${total} תגי הישג (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (!gridEl) return;
+
+      const unlockedMap = playerProfile.badges || {};
+      gridEl.innerHTML = BADGES_DEF.map(def => {
+        const entry = unlockedMap[def.id];
+        const unlocked = Boolean(entry);
+        const dateStr = (unlocked && entry.unlockedAt)
+          ? new Date(entry.unlockedAt).toLocaleDateString('he-IL')
+          : '';
+        return `
+          <div class="rounded-xl p-3 flex flex-col items-center text-center gap-1 border transition ${
+            unlocked
+              ? 'bg-amber-400/15 border-amber-400/65 shadow-sm'
+              : 'bg-slate-900/65 kids-surface border-slate-700/50 opacity-65'
+          }">
+            <div class="text-2xl ${unlocked ? '' : 'grayscale opacity-70'}">${def.icon}</div>
+            <div class="text-xs font-extrabold leading-tight ${unlocked ? 'text-amber-300 kids-dark-text' : 'text-slate-300 kids-muted-text'}">${escHtml(def.title)}</div>
+            <div class="text-[11px] leading-snug text-slate-300 kids-muted-text">${escHtml(def.desc)}</div>
+            <div class="mt-0.5 text-[10px] font-extrabold ${unlocked ? 'text-emerald-400 kids-dark-text' : 'text-slate-400'}">
+              ${unlocked ? `✓ נפתח${dateStr ? ` • ${dateStr}` : ''}` : '🔒 נעול'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBadgesModal() {
+      SFX.click();
+      pauseTimerIfRunning();
+      evaluateBadges();
+      renderBadgesModal();
+      const modal = document.getElementById('badges-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeBadgesModal() {
+      const modal = document.getElementById('badges-modal');
+      if (modal) modal.classList.add('hidden');
+      resumeTimerIfPaused();
+    }
+
+    function renderSummaryNewBadges(newlyUnlocked) {
+      const box = document.getElementById('sum-new-badges');
+      if (!box) return;
+      if (!newlyUnlocked || newlyUnlocked.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      const chips = newlyUnlocked.map(b =>
+        `<span class="inline-flex items-center gap-1 bg-amber-400/25 border border-amber-400/65 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-amber-200 kids-dark-text">${b.icon} ${escHtml(b.title)}</span>`
+      ).join('');
+      box.innerHTML = `
+        <div class="text-xs font-extrabold text-amber-300 kids-dark-text">🎉 כל הכבוד! פתחת ${newlyUnlocked.length === 1 ? 'תג הישג חדש' : `${newlyUnlocked.length} תגי הישג חדשים`}!</div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5">${chips}</div>
+        <button type="button" onclick="openBadgesModal()" class="text-[11px] font-extrabold underline text-amber-200 kids-dark-text cursor-pointer bg-transparent border-0 mt-0.5">
+          צפה בכל התגים (${getUnlockedBadgesCount()}/${BADGES_DEF.length}) 🏅
+        </button>
+      `;
+      box.classList.remove('hidden');
+    }
 
     function loadProfile() {
       try {
@@ -2097,7 +2407,9 @@
             lastStreakParshaId: typeof parsed.lastStreakParshaId === 'string' ? parsed.lastStreakParshaId : '',
             lastStreakAt: Number(parsed.lastStreakAt) || 0,
             bestSteps: Number(parsed.bestSteps) || 0,
-            records: (parsed.records && typeof parsed.records === 'object') ? parsed.records : {}
+            records: (parsed.records && typeof parsed.records === 'object') ? parsed.records : {},
+            badges: (parsed.badges && typeof parsed.badges === 'object') ? parsed.badges : {},
+            challengeUsed: Boolean(parsed.challengeUsed)
           };
 
           // Reset weekly streak if more than 14 days passed since last streak update
@@ -2109,6 +2421,7 @@
       } catch (e) {
         console.warn('Could not load profile from localStorage:', e);
       }
+      evaluateBadges();
       renderProfileUI();
     }
 
@@ -2126,6 +2439,7 @@
       const nameLabel = document.getElementById('profile-name-label');
       const streakVal = document.getElementById('profile-streak-val');
       const bestVal = document.getElementById('profile-best-val');
+      const badgesVal = document.getElementById('profile-badges-val');
 
       const hasName = Boolean(playerProfile.name && playerProfile.name.trim());
       if (displayBar && inputBox) {
@@ -2135,6 +2449,7 @@
       if (nameLabel) nameLabel.textContent = playerProfile.name;
       if (streakVal) streakVal.textContent = playerProfile.streak || 0;
       if (bestVal) bestVal.textContent = playerProfile.bestSteps || 0;
+      if (badgesVal) badgesVal.textContent = `${getUnlockedBadgesCount()}/${BADGES_DEF.length}`;
 
       const currentParsha = getParshaById(CURRENT_PARSHA_ID);
       const titleEl = document.getElementById('start-parsha-title');
@@ -2359,6 +2674,11 @@
           ? `${namePart} • 🔥 ${playerProfile.streak || 0} • 🏆 ${playerProfile.bestSteps}`
           : namePart;
       }
+
+      const drawerBadgesEl = document.getElementById('drawer-badges-count');
+      if (drawerBadgesEl) {
+        drawerBadgesEl.textContent = `${getUnlockedBadgesCount()}/${BADGES_DEF.length}`;
+      }
     }
 
     function openSideDrawer() {
@@ -2376,9 +2696,7 @@
       const drawer = document.getElementById('side-drawer');
       if (overlay) overlay.classList.remove('open');
       if (drawer) drawer.classList.remove('open');
-      if (!skipResume) {
-        resumeTimerIfPaused();
-      }
+      if (!skipResume) resumeTimerIfPaused();
     }
 
     function drawerAction(action) {
@@ -2411,6 +2729,8 @@
         } else {
           openArchive();
         }
+      } else if (action === 'badges') {
+        openBadgesModal();
       } else if (action === 'shabbat-print') {
         openShabbatPrintModal();
       } else if (action === 'feedback') {
@@ -2810,6 +3130,16 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const cardModal = document.getElementById('share-card-modal');
+        if (cardModal && !cardModal.classList.contains('hidden')) {
+          closeShareCardModal();
+          return;
+        }
+        const badgesModal = document.getElementById('badges-modal');
+        if (badgesModal && !badgesModal.classList.contains('hidden')) {
+          closeBadgesModal();
+          return;
+        }
         const fbModal = document.getElementById('feedback-modal');
         if (fbModal && !fbModal.classList.contains('hidden')) {
           closeFeedbackModal();
@@ -4786,12 +5116,201 @@
         breakdown.appendChild(tile);
       });
 
+      const wonChallenge = Boolean(
+        incomingChallenge &&
+        state.activeParshaId === incomingChallenge.parshaId &&
+        playerProfile.mode === incomingChallenge.mode &&
+        state.totalSteps > incomingChallenge.steps
+      );
+      const perfectQuestions = state.results.filter(r => r.gained >= 100).length;
+      const newlyUnlockedBadges = evaluateBadges({
+        runSteps: state.totalSteps,
+        perfectQuestions,
+        wonChallenge
+      });
+      renderSummaryNewBadges(newlyUnlockedBadges);
+      renderProfileUI();
+
+      renderSummaryChallengeResult();
       showScreen('screen-summary');
     }
 
     /* =========================================================================
-       9. SPOILER-FREE WHATSAPP SHARE & CLIPBOARD COPY
+       9. SPOILER-FREE WHATSAPP SHARE, FRIEND CHALLENGE LINKS & CLIPBOARD COPY
        ========================================================================= */
+    let incomingChallenge = null;
+
+    function parseIncomingChallenge() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const parshaId = (params.get('p') || '').trim().toLowerCase();
+        const rawSteps = params.get('s');
+        const rawName = (params.get('n') || '').trim();
+        const rawMode = (params.get('m') || '').trim().toLowerCase();
+
+        if (!parshaId || rawSteps === null || isNaN(Number(rawSteps))) {
+          incomingChallenge = null;
+          return;
+        }
+
+        const steps = Math.max(0, Math.min(700, Math.round(Number(rawSteps))));
+        const mode = rawMode === 'kids' ? 'kids' : 'adults';
+        const name = (rawName || 'חבר').slice(0, 20);
+
+        incomingChallenge = { parshaId, mode, name, steps };
+
+        // Match challenger's track automatically so the comparison is fair
+        if (playerProfile.mode !== mode) {
+          playerProfile.mode = mode;
+          saveProfile();
+        }
+      } catch (e) {
+        incomingChallenge = null;
+      }
+    }
+
+    function renderChallengeBanner() {
+      const banner = document.getElementById('challenge-banner');
+      const txtEl = document.getElementById('challenge-banner-text');
+      const btn = document.getElementById('btn-accept-challenge');
+      if (!banner || !txtEl || !btn) return;
+
+      if (!incomingChallenge) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const foundParsha = PARSHIOT_DB.find(p => p.id === incomingChallenge.parshaId);
+      const modeTxt = incomingChallenge.mode === 'kids' ? ' (מצב ילדים 🌟)' : '';
+
+      if (!foundParsha && isSyncingCloudParsha) {
+        txtEl.textContent = `${incomingChallenge.name} מאתגר/ת אותך לעקוף ${incomingChallenge.steps} צעדים — טוען פרשה...`;
+        btn.disabled = true;
+        banner.classList.remove('hidden');
+        return;
+      }
+
+      if (!foundParsha) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      txtEl.textContent = `${incomingChallenge.name} טיפס/ה ${incomingChallenge.steps} מתוך 700 צעדים בפרשת ${foundParsha.name}${modeTxt}. חושב שתצליח לעקוף?`;
+      btn.disabled = false;
+      banner.classList.remove('hidden');
+    }
+
+    function acceptIncomingChallenge() {
+      if (!incomingChallenge) return;
+      if (playerProfile.mode !== incomingChallenge.mode) {
+        playerProfile.mode = incomingChallenge.mode;
+        saveProfile();
+        applyModeUI();
+      }
+      startParsha(incomingChallenge.parshaId);
+    }
+
+    function dismissIncomingChallenge() {
+      SFX.click();
+      incomingChallenge = null;
+      renderChallengeBanner();
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (e) {}
+    }
+
+    function buildChallengeUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams();
+      params.set('c', '1');
+      params.set('p', state.activeParshaId || CURRENT_PARSHA_ID);
+      params.set('m', playerProfile.mode === 'kids' ? 'kids' : 'adults');
+      params.set('n', (playerProfile.name || 'חבר').trim().slice(0, 18));
+      params.set('s', String(Math.max(0, Math.min(700, state.totalSteps || 0))));
+      return `${base}?${params.toString()}`;
+    }
+
+    function buildChallengeMessage() {
+      const parsha = getParshaById(state.activeParshaId);
+      const modeTxt = playerProfile.mode === 'kids' ? ' (מצב ילדים 🌟)' : '';
+      const nameTxt = playerProfile.name ? playerProfile.name.trim() : 'אני';
+      const url = buildChallengeUrl();
+      return [
+        `⚔️ אתגר ויאמר (VAYOMER) — פרשת ${parsha.name}${modeTxt}`,
+        `🏔️ ${nameTxt} טיפס/ה ${state.totalSteps} / 700 צעדים בהר סיני!`,
+        `חושבים שתצליחו לעקוף? כנסו לקישור וקבלו את האתגר 👇`,
+        url
+      ].join('\n');
+    }
+
+    function shareChallengeWhatsApp() {
+      SFX.click();
+      playerProfile.challengeUsed = true;
+      saveProfile();
+      const unlocked = evaluateBadges();
+      if (unlocked.length > 0) {
+        renderProfileUI();
+        showToast(`🏅 נפתח תג חדש: ${unlocked[0].title}!`);
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildChallengeMessage())}`, '_blank');
+    }
+
+    function copyChallengeLink() {
+      SFX.click();
+      playerProfile.challengeUsed = true;
+      saveProfile();
+      const unlocked = evaluateBadges();
+      if (unlocked.length > 0) renderProfileUI();
+
+      const ta = document.createElement('textarea');
+      ta.value = buildChallengeUrl();
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(unlocked.length > 0
+          ? `קישור האתגר הועתק + 🏅 נפתח תג: ${unlocked[0].title}!`
+          : 'קישור האתגר הועתק! שלח לחברים ⚔️');
+      } catch (e) {
+        showToast('לא ניתן להעתיק אוטומטית');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderSummaryChallengeResult() {
+      const box = document.getElementById('sum-challenge-result');
+      if (!box) return;
+
+      if (
+        !incomingChallenge ||
+        state.activeParshaId !== incomingChallenge.parshaId ||
+        playerProfile.mode !== incomingChallenge.mode
+      ) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const diff = state.totalSteps - incomingChallenge.steps;
+      const oppName = escHtml(incomingChallenge.name);
+
+      if (diff > 0) {
+        box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-emerald-500/20 border-emerald-400/70 text-emerald-200 kids-dark-text';
+        box.innerHTML = `🏆 ניצחת את האתגר! עקפת את ${oppName} (${incomingChallenge.steps}) ב-${diff} צעדים — שלח אתגר חזרה!`;
+      } else if (diff === 0) {
+        box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-sky-500/20 border-sky-400/70 text-sky-200 kids-dark-text';
+        box.innerHTML = `🤝 תיקו צמוד עם ${oppName}! שניכם טיפסתם בדיוק ${state.totalSteps} צעדים!`;
+      } else {
+        box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-rose-500/20 border-rose-400/60 text-rose-200 kids-dark-text';
+        box.innerHTML = `⚔️ ${oppName} עדיין מוביל/ה ב-${Math.abs(diff)} צעדים (${incomingChallenge.steps} מול ${state.totalSteps}) — לחץ "אימון" לסיבוב נקמה!`;
+      }
+
+      box.classList.remove('hidden');
+    }
+
     function buildShareText() {
       const parsha = getParshaById(state.activeParshaId);
       const station = getStationForSteps(state.totalSteps);
@@ -4832,6 +5351,509 @@
         showToast('לא ניתן להעתיק אוטומטית');
       }
       document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       9.5. VISUAL ACHIEVEMENT SHARE CARD GENERATOR (1080x1350 PNG Canvas)
+       ========================================================================= */
+    function drawCardRoundedRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.arcTo(x + w, y, x + w, y + h, rad);
+      c.arcTo(x + w, y + h, x, y + h, rad);
+      c.arcTo(x, y + h, x, y, rad);
+      c.arcTo(x, y, x + w, y, rad);
+      c.closePath();
+    }
+
+    function drawCardPixelMoses(c, mx, my, scale, isKids, stepsVal) {
+      const px = (dx, dy, dw, dh, col) => {
+        c.fillStyle = col;
+        c.fillRect(Math.round(mx + dx * scale), Math.round(my + dy * scale), Math.ceil(dw * scale), Math.ceil(dh * scale));
+      };
+
+      const isPerfect = stepsVal >= 700;
+      const isHigh = stepsVal >= 600;
+
+      // Golden glow halo behind Moses on high climb
+      if (isHigh) {
+        px(-14, -46, 28, 48, isPerfect ? 'rgba(253, 224, 71, 0.32)' : 'rgba(253, 224, 71, 0.18)');
+      }
+
+      // Ground shadow
+      px(-8, 0, 16, 3, 'rgba(0,0,0,0.38)');
+
+      // Sandals & feet
+      px(-5, -3, 4, 3, '#78350f');
+      px(1, -3, 4, 3, '#78350f');
+      px(-4, -4, 3, 2, '#fdba74');
+      px(1, -4, 3, 2, '#fdba74');
+
+      // Blue robe & golden sash
+      px(-6, -19, 12, 16, isKids ? '#2563eb' : '#1e3a8a');
+      px(-4, -19, 8, 15, isKids ? '#3b82f6' : '#2563eb');
+      px(-2, -18, 4, 13, '#60a5fa');
+      px(-2, -19, 4, 3, '#fef3c7');
+      px(-6, -12, 12, 2, '#f4b41a');
+
+      // Arms
+      if (isPerfect) {
+        px(-9, -26, 3, 9, '#1d4ed8');
+        px(6, -26, 3, 9, '#1d4ed8');
+        px(-9, -30, 3, 4, '#fdba74');
+        px(6, -30, 3, 4, '#fdba74');
+      } else {
+        px(-9, -18, 3, 6, '#1d4ed8');
+        px(-9, -12, 3, 2, '#fdba74');
+        px(6, -18, 3, 5, '#1d4ed8');
+        px(7, -14, 3, 3, '#fdba74');
+      }
+
+      // Head, eyes & flowing beard
+      const hy = -29;
+      px(-5, hy - 2, 10, 4, '#e2e8f0');
+      px(-6, hy + 1, 2, 5, '#cbd5e1');
+      px(4, hy + 1, 2, 5, '#cbd5e1');
+      px(-4, hy + 1, 8, 7, '#fdba74');
+      px(-3, hy + 2, 2, 1, '#cbd5e1');
+      px(1, hy + 2, 2, 1, '#cbd5e1');
+      px(-3, hy + 3, 2, 2, '#0f172a');
+      px(1, hy + 3, 2, 2, '#0f172a');
+      px(-3, hy + 3, 1, 1, '#ffffff');
+      px(1, hy + 3, 1, 1, '#ffffff');
+      px(-4, hy + 7, 8, 3, '#f8fafc');
+      px(-3, hy + 10, 6, 3, '#e2e8f0');
+      px(-2, hy + 13, 4, 2, '#cbd5e1');
+
+      // Wooden staff
+      const sx = isPerfect ? 13 : 9;
+      px(sx, -30, 2, 30, '#78350f');
+      px(sx, -29, 1, 28, '#b45309');
+      px(sx - 1, -32, 4, 3, '#92400e');
+      px(sx - 1, -33, 3, 2, '#f4b41a');
+
+      // Raised Tablets of the Covenant at 700/700
+      if (isPerfect) {
+        const ty = -46;
+        px(-11, ty, 9, 15, '#e0f2fe');
+        px(2, ty, 9, 15, '#e0f2fe');
+        px(-10, ty - 2, 7, 2, '#bae6fd');
+        px(3, ty - 2, 7, 2, '#bae6fd');
+        for (let r = 0; r < 5; r++) {
+          px(-9, ty + 2 + r * 2.5, 5, 1, '#f4b41a');
+          px(4, ty + 2 + r * 2.5, 5, 1, '#f4b41a');
+        }
+      }
+    }
+
+    function drawCardVayomerLogo(c, centerX, topY, scale = 0.88) {
+      c.save();
+      c.translate(centerX - (560 * scale) / 2, topY);
+      c.scale(scale, scale);
+      c.direction = 'ltr';
+      c.textAlign = 'center';
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = '#f4b41a';
+      c.shadowColor = 'rgba(0, 0, 0, 0.25)';
+      c.shadowBlur = 8;
+      c.shadowOffsetY = 3;
+      c.font = '700 92px Georgia, "Times New Roman", serif';
+
+      const letters = [
+        ['V', 52], ['A', 122], ['Y', 192], ['O', 268],
+        ['M', 356], ['E', 434], ['R', 496]
+      ];
+      letters.forEach(([ch, lx]) => c.fillText(ch, lx, 92));
+
+      // Patach under V
+      drawCardRoundedRect(c, 34, 106, 36, 7, 1);
+      c.fill();
+
+      // Chevron accent under Y
+      c.beginPath();
+      c.moveTo(184, 104);
+      c.lineTo(201, 117);
+      c.lineTo(184, 130);
+      c.strokeStyle = '#f4b41a';
+      c.lineWidth = 6.5;
+      c.lineCap = 'square';
+      c.lineJoin = 'miter';
+      c.stroke();
+
+      // Holam above O, Segol under M, and Colon (:) on the RIGHT of R
+      const dots = [
+        [305, 22, 7],
+        [346, 110, 6],
+        [366, 110, 6],
+        [356, 126, 6],
+        [536, 54, 7.5],
+        [536, 84, 7.5]
+      ];
+      dots.forEach(([dx, dy, dr]) => {
+        c.beginPath();
+        c.arc(dx, dy, dr, 0, Math.PI * 2);
+        c.fill();
+      });
+
+      c.restore();
+    }
+
+    function drawShareCard() {
+      const cardCanvas = document.getElementById('share-card-canvas');
+      if (!cardCanvas) return;
+      const c = cardCanvas.getContext('2d');
+      const W = 1080;
+      const H = 1350;
+      const isKids = playerProfile.mode === 'kids';
+      const parsha = getParshaById(state.activeParshaId);
+      const stepsVal = Math.max(0, Math.min(700, Math.round(state.totalSteps || 0)));
+      const p = stepsVal / 700;
+      const station = getStationForSteps(stepsVal);
+      const playerName = (playerProfile.name || '').trim();
+
+      c.clearRect(0, 0, W, H);
+
+      // 1. Background gradient
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      if (isKids) {
+        bg.addColorStop(0, '#0284c7');
+        bg.addColorStop(0.55, '#0ea5e9');
+        bg.addColorStop(1, '#fef3c7');
+      } else {
+        bg.addColorStop(0, '#070b1a');
+        bg.addColorStop(0.55, '#131d3b');
+        bg.addColorStop(1, '#1e1b38');
+      }
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      // Decorative outer golden border frame
+      drawCardRoundedRect(c, 32, 32, W - 64, H - 64, 42);
+      c.strokeStyle = isKids ? 'rgba(245, 158, 11, 0.85)' : 'rgba(244, 180, 26, 0.55)';
+      c.lineWidth = 4;
+      c.stroke();
+
+      // 2. Top Brand Header (Exact VAYOMER: Logo with Niqqud & Right-Side Colon)
+      drawCardVayomerLogo(c, W / 2, 46, 0.88);
+
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = isKids ? '#fef9c3' : '#cbd5e1';
+      c.font = '700 32px Heebo, sans-serif';
+      c.fillText(isKids ? 'ויאמר • מצב ילדים 🌟' : 'ויאמר • הטיפוס השבועי להר סיני', W / 2, 188);
+
+      // Parsha Title Pill
+      const parshaLabel = `📜 פרשת ${parsha.name}`;
+      drawCardRoundedRect(c, W / 2 - 250, 218, 500, 64, 32);
+      c.fillStyle = isKids ? 'rgba(255, 255, 255, 0.92)' : 'rgba(244, 180, 26, 0.16)';
+      c.fill();
+      c.strokeStyle = isKids ? '#f59e0b' : 'rgba(244, 180, 26, 0.65)';
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      c.fillStyle = isKids ? '#0f172a' : '#fde047';
+      c.font = '800 36px Heebo, sans-serif';
+      c.fillText(parshaLabel, W / 2, 252);
+
+      // 3. Central Mount Sinai Scenic Window
+      const winX = 76;
+      const winY = 308;
+      const winW = W - 152;
+      const winH = 500;
+
+      c.save();
+      drawCardRoundedRect(c, winX, winY, winW, winH, 32);
+      c.clip();
+
+      // Sky inside window
+      const sky = c.createLinearGradient(0, winY, 0, winY + winH);
+      if (isKids) {
+        sky.addColorStop(0, '#0284c7');
+        sky.addColorStop(0.65, '#38bdf8');
+        sky.addColorStop(1, '#fef08a');
+      } else {
+        sky.addColorStop(0, '#0b1026');
+        sky.addColorStop(0.55, '#1e3a6e');
+        sky.addColorStop(1, '#b87a28');
+      }
+      c.fillStyle = sky;
+      c.fillRect(winX, winY, winW, winH);
+
+      // Stars or Sun + Clouds
+      if (isKids) {
+        c.fillStyle = 'rgba(254, 240, 138, 0.35)';
+        c.fillRect(winX + winW - 148, winY + 34, 96, 96);
+        c.fillStyle = '#fde047';
+        c.fillRect(winX + winW - 132, winY + 50, 64, 64);
+
+        // Fluffy clouds
+        c.fillStyle = 'rgba(255,255,255,0.88)';
+        c.fillRect(winX + 70, winY + 72, 130, 28);
+        c.fillRect(winX + 90, winY + 52, 90, 22);
+        c.fillRect(winX + 270, winY + 128, 110, 24);
+        c.fillRect(winX + 286, winY + 112, 74, 18);
+      } else {
+        for (let i = 0; i < 48; i++) {
+          const sx = winX + ((i * 197 + 41) % winW);
+          const sy = winY + ((i * 113 + 23) % Math.round(winH * 0.62));
+          const sz = i % 4 === 0 ? 5 : 3;
+          c.fillStyle = i % 3 === 0 ? 'rgba(254, 249, 195, 0.9)' : 'rgba(254, 249, 195, 0.5)';
+          c.fillRect(sx, sy, sz, sz);
+        }
+      }
+
+      // Summit golden aura
+      const summitX = W / 2;
+      const summitY = winY + 108;
+      const baseY = winY + winH - 36;
+      const spanY = baseY - summitY;
+
+      const aura = c.createRadialGradient(summitX, summitY, 12, summitX, summitY, 185);
+      aura.addColorStop(0, stepsVal >= 600 ? 'rgba(253, 224, 71, 0.55)' : 'rgba(253, 224, 71, 0.25)');
+      aura.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      c.fillStyle = aura;
+      c.fillRect(summitX - 190, summitY - 110, 380, 280);
+
+      // Stepped Mount Sinai Rock Silhouette
+      const slices = 34;
+      for (let i = 0; i <= slices; i++) {
+        const sp = i / slices; // 0 = base, 1 = top
+        const sy = Math.round(baseY - sp * spanY);
+        const sh = Math.ceil(spanY / slices) + 2;
+        const halfW = Math.round(winW * (0.47 - sp * 0.36));
+        const jag = Math.round(Math.sin(i * 1.3) * 14);
+        const lx = summitX - halfW + jag;
+        const tw = halfW * 2;
+
+        c.fillStyle = isKids ? '#b47449' : (sp < 0.65 ? '#6d4c3d' : '#4c3f54');
+        c.fillRect(lx, sy, tw, sh);
+        c.fillStyle = isKids ? '#d99a66' : (sp < 0.65 ? '#8c624d' : '#64526e');
+        c.fillRect(summitX + Math.round(tw * 0.08), sy, Math.round(tw * 0.36), sh);
+        c.fillStyle = isKids ? '#875132' : '#3a2723';
+        c.fillRect(lx, sy, Math.round(tw * 0.22), sh);
+      }
+
+      // Desert base strip
+      c.fillStyle = isKids ? '#eab308' : '#c48d5a';
+      c.fillRect(winX, baseY, winW, winY + winH - baseY + 10);
+      c.fillStyle = isKids ? '#fde047' : '#d9a46c';
+      c.fillRect(winX, baseY, winW, 12);
+
+      // Winding golden stone path from 0 to 700
+      const pathPoint = (prog) => {
+        const py = baseY - prog * spanY;
+        const amp = 185 * (1 - prog * 0.72);
+        const px = summitX + Math.sin(prog * Math.PI * 3.5) * amp;
+        return { x: px, y: py };
+      };
+
+      for (let s = 0; s <= 700; s += 14) {
+        const pt = pathPoint(s / 700);
+        const reached = s <= stepsVal;
+        c.fillStyle = reached ? '#b47c44' : '#573d31';
+        c.fillRect(Math.round(pt.x - 24), Math.round(pt.y), 48, 9);
+        c.fillStyle = reached ? '#f4b41a' : '#85604d';
+        c.fillRect(Math.round(pt.x - 22), Math.round(pt.y), 44, 5);
+      }
+
+      // Summit plateau & floating Tablets (if Moses is not holding them at 700)
+      c.fillStyle = '#d97706';
+      c.fillRect(summitX - 64, summitY - 4, 128, 12);
+      c.fillStyle = '#fde047';
+      c.fillRect(summitX - 54, summitY - 6, 108, 5);
+
+      if (stepsVal < 700) {
+        const tx = summitX;
+        const ty = summitY - 56;
+        c.fillStyle = '#e0f2fe';
+        c.fillRect(tx - 24, ty, 20, 32);
+        c.fillRect(tx + 4, ty, 20, 32);
+        c.fillStyle = '#bae6fd';
+        c.fillRect(tx - 21, ty - 5, 14, 5);
+        c.fillRect(tx + 7, ty - 5, 14, 5);
+        c.fillStyle = '#f4b41a';
+        for (let r = 0; r < 5; r++) {
+          c.fillRect(tx - 19, ty + 5 + r * 5, 10, 2);
+          c.fillRect(tx + 9, ty + 5 + r * 5, 10, 2);
+        }
+      }
+
+      // Draw pixel Moses at exact altitude
+      const mPt = pathPoint(p);
+      drawCardPixelMoses(c, mPt.x, mPt.y + 4, 3.1, isKids, stepsVal);
+
+      c.restore();
+
+      // Scenic window frame stroke
+      drawCardRoundedRect(c, winX, winY, winW, winH, 32);
+      c.strokeStyle = isKids ? 'rgba(245, 158, 11, 0.9)' : 'rgba(244, 180, 26, 0.6)';
+      c.lineWidth = 4;
+      c.stroke();
+
+      // 4. Score & Station Card Panel
+      const panelY = 836;
+      const panelH = 382;
+      drawCardRoundedRect(c, 76, panelY, W - 152, panelH, 32);
+      c.fillStyle = isKids ? 'rgba(255, 255, 255, 0.93)' : 'rgba(11, 18, 40, 0.88)';
+      c.fill();
+      c.strokeStyle = isKids ? 'rgba(245, 158, 11, 0.65)' : 'rgba(244, 180, 26, 0.42)';
+      c.lineWidth = 3;
+      c.stroke();
+
+      // Player Name (if available)
+      let cursorY = panelY + 54;
+      if (playerName) {
+        c.fillStyle = isKids ? '#475569' : '#94a3b8';
+        c.font = '700 30px Heebo, sans-serif';
+        c.fillText(`👤 ${playerName}`, W / 2, cursorY);
+        cursorY += 56;
+      } else {
+        cursorY += 20;
+      }
+
+      // Big Steps Score
+      c.fillStyle = isKids ? '#d97706' : '#f4b41a';
+      c.font = '800 84px Heebo, sans-serif';
+      c.fillText(`${stepsVal} / 700`, W / 2, cursorY + 12);
+
+      c.fillStyle = isKids ? '#334155' : '#cbd5e1';
+      c.font = '700 28px Heebo, sans-serif';
+      c.fillText('צעדים במעלה הר סיני', W / 2, cursorY + 72);
+
+      // Station Pill
+      let badgeTxt = station.label;
+      if (stepsVal >= 700) badgeTxt = '👑 700 עגול • פסגת הר סיני!';
+      else if (stepsVal >= 650) badgeTxt = '✨ קרבת הלוחות • פסגת הר סיני';
+      else if (stepsVal >= 600) badgeTxt = '🙏 תפילה והודיה בפסגה';
+
+      const pillY = cursorY + 104;
+      drawCardRoundedRect(c, W / 2 - 280, pillY, 560, 56, 28);
+      c.fillStyle = isKids ? '#fef3c7' : 'rgba(244, 180, 26, 0.18)';
+      c.fill();
+      c.strokeStyle = isKids ? '#f59e0b' : 'rgba(244, 180, 26, 0.6)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      c.fillStyle = isKids ? '#92400e' : '#fde047';
+      c.font = '800 30px Heebo, sans-serif';
+      c.fillText(badgeTxt, W / 2, pillY + 30);
+
+      // 7-Question Visual Breakdown Tiles (RTL right-to-left #1..#7)
+      const tilesY = panelY + panelH - 96;
+      const tileW = 104;
+      const tileH = 72;
+      const tileGap = 16;
+      const totalRowW = 7 * tileW + 6 * tileGap;
+      const rowStartX = (W - totalRowW) / 2;
+
+      for (let idx = 0; idx < 7; idx++) {
+        const res = state.results[idx] || { gained: 0 };
+        const gained = Number(res.gained) || 0;
+        // RTL layout: #1 on the right, #7 on the left
+        const tx = rowStartX + (6 - idx) * (tileW + tileGap);
+
+        let fillCol = 'rgba(244, 63, 94, 0.22)';
+        let strokeCol = 'rgba(251, 113, 133, 0.7)';
+        let txtCol = isKids ? '#be123c' : '#fda4af';
+        if (gained >= 100) {
+          fillCol = 'rgba(244, 180, 26, 0.26)';
+          strokeCol = 'rgba(250, 204, 21, 0.85)';
+          txtCol = isKids ? '#92400e' : '#fde047';
+        } else if (gained >= 75) {
+          fillCol = 'rgba(168, 85, 247, 0.25)';
+          strokeCol = 'rgba(192, 132, 252, 0.8)';
+          txtCol = isKids ? '#6b21a8' : '#e9d5ff';
+        } else if (gained >= 25) {
+          fillCol = 'rgba(14, 165, 233, 0.25)';
+          strokeCol = 'rgba(56, 189, 248, 0.8)';
+          txtCol = isKids ? '#075985' : '#bae6fd';
+        }
+
+        drawCardRoundedRect(c, tx, tilesY, tileW, tileH, 16);
+        c.fillStyle = fillCol;
+        c.fill();
+        c.strokeStyle = strokeCol;
+        c.lineWidth = 2.5;
+        c.stroke();
+
+        c.fillStyle = txtCol;
+        c.font = '700 20px Heebo, sans-serif';
+        c.fillText(`#${idx + 1}`, tx + tileW / 2, tilesY + 22);
+        c.font = '800 30px Heebo, sans-serif';
+        c.fillText(String(gained), tx + tileW / 2, tilesY + 50);
+      }
+
+      // 5. Footer URL
+      c.fillStyle = isKids ? '#0f172a' : '#e2e8f0';
+      c.font = '800 30px Heebo, sans-serif';
+      c.fillText('בואו לטפס איתנו השבוע • vayomer-il.github.io', W / 2, 1272);
+    }
+
+    function openShareCardModal() {
+      SFX.click();
+      drawShareCard();
+      const modal = document.getElementById('share-card-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeShareCardModal() {
+      const modal = document.getElementById('share-card-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function downloadShareCard() {
+      SFX.click();
+      const cardCanvas = document.getElementById('share-card-canvas');
+      if (!cardCanvas) return;
+      try {
+        const parsha = getParshaById(state.activeParshaId);
+        const link = document.createElement('a');
+        link.download = `vayomer-${parsha.id}-${state.totalSteps}.png`;
+        link.href = cardCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('כרטיס ההישג הורד בהצלחה! ⬇️');
+      } catch (e) {
+        showToast('לא ניתן היה להוריד את התמונה');
+      }
+    }
+
+    function shareVisualCard() {
+      SFX.click();
+      const cardCanvas = document.getElementById('share-card-canvas');
+      if (!cardCanvas) return;
+
+      const parsha = getParshaById(state.activeParshaId);
+      const fileName = `vayomer-${parsha.id}-${state.totalSteps}.png`;
+
+      if (cardCanvas.toBlob && navigator.share && typeof File !== 'undefined') {
+        cardCanvas.toBlob(async (blob) => {
+          if (!blob) {
+            downloadShareCard();
+            return;
+          }
+          try {
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: `ויאמר (VAYOMER) — פרשת ${parsha.name}`,
+                text: buildShareText(),
+                files: [file]
+              });
+              return;
+            }
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+          downloadShareCard();
+          showToast('התמונה נשמרה — אפשר לצרף אותה עכשיו בוואטסאפ 📲');
+        }, 'image/png');
+      } else {
+        downloadShareCard();
+        showToast('התמונה נשמרה — אפשר לצרף אותה עכשיו בוואטסאפ 📲');
+      }
     }
 
     function showToast(msg) {
@@ -5721,6 +6743,201 @@
       }
     }
 
+    /* --- WhatsApp / Open Graph Preview Image Generator (1200x630 PNG) --- */
+    function drawOgImageCanvas() {
+      const ogCanvas = document.getElementById('og-export-canvas');
+      if (!ogCanvas) return;
+      const c = ogCanvas.getContext('2d');
+      const W = 1200;
+      const H = 630;
+
+      const includeParsha = Boolean(document.getElementById('og-include-parsha')?.checked);
+      const rawTagline = (document.getElementById('og-custom-tagline')?.value || '').trim();
+      const curParsha = getParshaById(CURRENT_PARSHA_ID);
+      const pillText = includeParsha && curParsha
+        ? `📜 פרשת ${curParsha.name} • 7 שאלות • 700 צעדים`
+        : (rawTagline || '7 שאלות • 700 צעדים לפסגה • טבלת מובילים');
+
+      c.clearRect(0, 0, W, H);
+
+      // 1. Rich Night-Sky Mount Sinai Gradient
+      const sky = c.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#070c1f');
+      sky.addColorStop(0.55, '#14234a');
+      sky.addColorStop(0.86, '#362a48');
+      sky.addColorStop(1, '#7c4e24');
+      c.fillStyle = sky;
+      c.fillRect(0, 0, W, H);
+
+      // Crisp Twinkling Stars across upper sky
+      for (let i = 0; i < 64; i++) {
+        const sx = (i * 193 + 37) % W;
+        const sy = (i * 89 + 19) % Math.round(H * 0.62);
+        const sz = i % 5 === 0 ? 4 : 2;
+        c.fillStyle = i % 3 === 0 ? 'rgba(254, 249, 195, 0.9)' : 'rgba(254, 249, 195, 0.45)';
+        c.fillRect(sx, sy, sz, sz);
+      }
+
+      // 2. Left-Side Stepped 32-Bit Mount Sinai & Moses at the Summit
+      const summitX = 295;
+      const summitY = 212;
+      const baseY = 582;
+      const spanY = baseY - summitY;
+
+      // Golden Divine Aura & Rays behind Summit
+      c.save();
+      c.translate(summitX, summitY - 12);
+      for (let r = 0; r < 12; r++) {
+        const angle = (r / 12) * Math.PI * 2;
+        c.save();
+        c.rotate(angle);
+        c.fillStyle = 'rgba(253, 224, 71, 0.08)';
+        c.fillRect(-10, -210, 20, 210);
+        c.restore();
+      }
+      c.restore();
+
+      const aura = c.createRadialGradient(summitX, summitY - 10, 14, summitX, summitY - 10, 210);
+      aura.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+      aura.addColorStop(0.55, 'rgba(244, 180, 26, 0.18)');
+      aura.addColorStop(1, 'rgba(244, 180, 26, 0)');
+      c.fillStyle = aura;
+      c.fillRect(summitX - 220, summitY - 220, 440, 440);
+
+      // Stepped Rock Slices
+      const slices = 30;
+      for (let i = 0; i <= slices; i++) {
+        const sp = i / slices;
+        const sy = Math.round(baseY - sp * spanY);
+        const sh = Math.ceil(spanY / slices) + 2;
+        const halfW = Math.round(255 - sp * 185);
+        const jag = Math.round(Math.sin(i * 1.35) * 10);
+        const lx = summitX - halfW + jag;
+        const tw = halfW * 2;
+
+        c.fillStyle = sp < 0.65 ? '#6d4c3d' : '#4c3f54';
+        c.fillRect(lx, sy, tw, sh);
+        c.fillStyle = sp < 0.65 ? '#8c624d' : '#64526e';
+        c.fillRect(summitX + Math.round(tw * 0.08), sy, Math.round(tw * 0.36), sh);
+        c.fillStyle = '#3a2723';
+        c.fillRect(lx, sy, Math.round(tw * 0.22), sh);
+      }
+
+      // Desert Base Strip
+      c.fillStyle = '#c48d5a';
+      c.fillRect(0, baseY, W, H - baseY);
+      c.fillStyle = '#d9a46c';
+      c.fillRect(0, baseY, W, 10);
+
+      // Winding Golden Stone Stairway
+      for (let s = 0; s <= 700; s += 18) {
+        const prog = s / 700;
+        const py = baseY - prog * spanY;
+        const amp = 112 * (1 - prog * 0.72);
+        const px = summitX + Math.sin(prog * Math.PI * 3.5) * amp;
+        c.fillStyle = '#b47c44';
+        c.fillRect(Math.round(px - 20), Math.round(py), 40, 8);
+        c.fillStyle = '#f4b41a';
+        c.fillRect(Math.round(px - 18), Math.round(py), 36, 4);
+      }
+
+      // Golden Summit Plateau
+      c.fillStyle = '#d97706';
+      c.fillRect(summitX - 58, summitY - 4, 116, 10);
+      c.fillStyle = '#fde047';
+      c.fillRect(summitX - 50, summitY - 6, 100, 4);
+
+      // Pixel Moses holding the Tablets at the Summit (700/700 pose)
+      drawCardPixelMoses(c, summitX, summitY + 2, 3.0, false, 700);
+
+      // Subtle Dark Glass Backdrop behind Right-Side Typography for sharp legibility
+      const rightCX = 845;
+      drawCardRoundedRect(c, 545, 58, 600, 502, 32);
+      c.fillStyle = 'rgba(10, 16, 36, 0.78)';
+      c.fill();
+      c.strokeStyle = 'rgba(244, 180, 26, 0.42)';
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      // 3. Right-Side Brand Logo (Exact VAYOMER: with Niqqud & Right-Side Colon)
+      drawCardVayomerLogo(c, rightCX, 78, 0.88);
+
+      // Hebrew Headlines & Feature Badges
+      c.save();
+      c.direction = 'rtl';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+
+      c.fillStyle = '#ffffff';
+      c.font = '800 44px Heebo, sans-serif';
+      c.fillText('הטיפוס השבועי להר סיני', rightCX, 250);
+
+      c.fillStyle = '#fde047';
+      c.font = '700 28px Heebo, sans-serif';
+      c.fillText('משחק וחידון פרשת השבוע', rightCX, 304);
+
+      // Highlight Pill
+      drawCardRoundedRect(c, rightCX - 262, 344, 524, 58, 29);
+      c.fillStyle = 'rgba(244, 180, 26, 0.16)';
+      c.fill();
+      c.strokeStyle = 'rgba(244, 180, 26, 0.65)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      c.fillStyle = '#fef3c7';
+      c.font = '800 23px Heebo, sans-serif';
+      c.fillText(pillText, rightCX, 375);
+
+      // 3 Compact Mode Chips
+      const chips = ['🏔️ מסלול מבוגרים', '🌟 מצב ילדים', '🕯️ דף לשבת'];
+      const chipW = 166;
+      const chipGap = 14;
+      const chipsStartX = rightCX - (3 * chipW + 2 * chipGap) / 2;
+      chips.forEach((lbl, idx) => {
+        const cxChip = chipsStartX + idx * (chipW + chipGap);
+        drawCardRoundedRect(c, cxChip, 426, chipW, 46, 14);
+        c.fillStyle = 'rgba(30, 41, 75, 0.9)';
+        c.fill();
+        c.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        c.lineWidth = 1.5;
+        c.stroke();
+
+        c.fillStyle = '#e2e8f0';
+        c.font = '700 19px Heebo, sans-serif';
+        c.fillText(lbl, cxChip + chipW / 2, 450);
+      });
+
+      // Domain Callout
+      c.fillStyle = '#f4b41a';
+      c.font = '800 24px Heebo, sans-serif';
+      c.fillText('vayomer-il.github.io', rightCX, 518);
+      c.restore();
+
+      // 4. Outer Decorative Gold Frame
+      drawCardRoundedRect(c, 18, 18, W - 36, H - 36, 28);
+      c.strokeStyle = 'rgba(244, 180, 26, 0.52)';
+      c.lineWidth = 3.5;
+      c.stroke();
+    }
+
+    function downloadOgImage() {
+      SFX.click();
+      drawOgImageCanvas();
+      const ogCanvas = document.getElementById('og-export-canvas');
+      if (!ogCanvas) return;
+      try {
+        const link = document.createElement('a');
+        link.download = 'og-image.png';
+        link.href = ogCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('הקובץ og-image.png הורד! העלה אותו ל-GitHub ליד index.html');
+      } catch (e) {
+        showToast('לא ניתן היה להוריד את התמונה');
+      }
+    }
+
     /* =========================================================================
        11. APP INITIALIZATION & CLOUD EVENT BINDINGS
        ========================================================================= */
@@ -5755,7 +6972,9 @@
 
       loadCloudCache();
       loadProfile();
+      parseIncomingChallenge();
       applyModeUI();
+      renderChallengeBanner();
       resizeCanvas();
       animateLoop();
       initCloudBindings();
@@ -5787,6 +7006,7 @@
         if (isSyncingCloudParsha) {
           isSyncingCloudParsha = false;
           renderProfileUI();
+          renderChallengeBanner();
         }
       }, 2200);
 
