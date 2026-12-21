@@ -3,15 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VAYOMER | הטיפוס השבועי להר סיני</title>
+  <title>ויאמר (VAYOMER) | הטיפוס השבועי להר סיני – חידון פרשת השבוע</title>
+  <link rel="canonical" href="https://vayomer-il.github.io/" />
   <meta name="google-site-verification" content="4zAaLsRh9fj7fyq6Vg5d93IZsusikGRO6Je2BmvRs3k" />
-  <meta name="description" content="VAYOMER – משחק הטריוויה השבועי על פרשת השבוע! טפסו עם משה רבנו אל פסגת הר סיני, ענו על 7 שאלות מרתקות (למבוגרים ולילדים) והתחרו בטבלת המובילים." />
+  <meta name="description" content="ויאמר (VAYOMER) – משחק וחידון הטריוויה השבועי על פרשת השבוע! טפסו עם משה רבנו אל פסגת הר סיני, ענו על 7 שאלות מרתקות (למבוגרים ולילדים) והתחרו בטבלת המובילים." />
+  <meta name="keywords" content="ויאמר, VAYOMER, חידון פרשת השבוע, משחק פרשת השבוע, הטיפוס השבועי להר סיני, טריוויה פרשת שבוע, חידון תורה לילדים" />
   <meta name="theme-color" content="#0b1026" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ויאמר – VAYOMER" />
   <meta property="og:url" content="https://vayomer-il.github.io/" />
-  <meta property="og:title" content="VAYOMER | הטיפוס השבועי להר סיני" />
-  <meta property="og:description" content="משחק פרשת השבוע האינטראקטיבי – 7 שאלות, 700 צעדים לפסגה, מסלול למבוגרים ומסלול לילדים!" />
+  <meta property="og:title" content="ויאמר (VAYOMER) | הטיפוס השבועי להר סיני – חידון פרשת השבוע" />
+  <meta property="og:description" content="משחק וחידון פרשת השבוע האינטראקטיבי – 7 שאלות, 700 צעדים לפסגה, מסלול למבוגרים ומסלול לילדים!" />
   <meta property="og:locale" content="he_IL" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ויאמר – VAYOMER",
+    "alternateName": ["VAYOMER", "ויאמר", "הטיפוס השבועי להר סיני", "חידון פרשת השבוע ויאמר"],
+    "url": "https://vayomer-il.github.io/",
+    "inLanguage": "he",
+    "description": "משחק וחידון שבועי אינטראקטיבי על פרשת השבוע למבוגרים ולילדים – הטיפוס השבועי להר סיני."
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -448,9 +462,9 @@
         <!-- Unified Hero SVG Logo Slot -->
         <div class="flex flex-col items-center">
           <div id="start-logo-slot" class="w-full" style="max-width: 265px;"></div>
-          <p id="start-subtitle" class="text-slate-200 kids-dark-text font-bold text-sm -mt-1">
-            הטיפוס השבועי להר סיני
-          </p>
+          <h1 id="start-subtitle" class="text-slate-200 kids-dark-text font-bold text-sm -mt-1">
+            ויאמר • הטיפוס השבועי להר סיני
+          </h1>
         </div>
 
         <!-- Player Profile Bar (Nickname + Streak + Best) -->
@@ -488,7 +502,7 @@
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <h1 id="start-parsha-title" class="text-xl font-extrabold text-white kids-dark-text">פרשת ויגש</h1>
+            <h2 id="start-parsha-title" class="text-xl font-extrabold text-white kids-dark-text">פרשת ויגש</h2>
             <span class="text-xs font-bold text-slate-300 kids-muted-text">7 שאלות • עד 700 צעדים</span>
           </div>
           <button id="btn-start-main" type="button" onclick="startParsha(CURRENT_PARSHA_ID)" class="btn-primary w-full py-3 text-base font-extrabold flex items-center justify-center gap-2">
@@ -502,6 +516,10 @@
           <span>📜</span>
           <span>ארכיון הפרשות</span>
         </button>
+
+        <p class="text-[11px] text-slate-400 kids-muted-text font-medium -mt-1">
+          ויאמר (VAYOMER) • חידון פרשת השבוע למבוגרים ולילדים
+        </p>
       </section>
 
       <!-- ===================================== -->
@@ -1736,7 +1754,7 @@
       } else {
         btnAdults.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow';
         btnKids.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
-        document.getElementById('start-subtitle').textContent = 'הטיפוס השבועי להר סיני';
+        document.getElementById('start-subtitle').textContent = 'ויאמר • הטיפוס השבועי להר סיני';
       }
 
       document.getElementById('hud-mode-tag').classList.toggle('hidden', !isKids);
@@ -2757,10 +2775,10 @@
                 ${rec ? `✓ ${rec.steps}/700` : 'טרם טיפסת'}
               </span>
             </div>
-            <h3 class="font-verse text-2xl font-bold text-amber-950 leading-tight">פרשת ${p.name}</h3>
-            <p class="text-[11px] font-bold text-amber-900/80 mt-0.5">${p.hebrewDate}</p>
+            <h3 class="font-verse text-2xl font-bold text-amber-950 leading-tight">פרשת ${escHtml(p.name)}</h3>
+            <p class="text-[11px] font-bold text-amber-900/80 mt-0.5">${escHtml(p.hebrewDate)}</p>
           </div>
-          <button type="button" onclick="startParsha('${p.id}')"
+          <button type="button" onclick="startParsha('${escHtml(p.id)}')"
             class="w-full py-2 rounded-lg font-extrabold text-xs cursor-pointer transition ${
               rec
                 ? 'bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 border border-amber-800/30'
@@ -2970,7 +2988,7 @@
           btn.type = 'button';
           btn.id = `mcq-opt-${i}`;
           btn.className = 'btn-option w-full p-3.5 text-right font-bold text-sm sm:text-base flex items-center justify-between gap-2';
-          btn.innerHTML = `<span>${opt}</span><span class="text-xs opacity-60 font-normal">${['א׳', 'ב׳', 'ג׳', 'ד׳'][i]}</span>`;
+          btn.innerHTML = `<span>${escHtml(opt)}</span><span class="text-xs opacity-60 font-normal">${['א׳', 'ב׳', 'ג׳', 'ד׳'][i]}</span>`;
           btn.onclick = () => handleMcqChoice(i, btn);
           box.appendChild(btn);
         });
@@ -3144,7 +3162,7 @@
           <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold border ${
             isSelected ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900/60 text-slate-400 border-slate-600'
           }">${isSelected ? orderPos + 1 : '•'}</span>
-          <span class="flex-1 leading-snug">${item.text}</span>
+          <span class="flex-1 leading-snug">${escHtml(item.text)}</span>
         `;
         btn.onclick = () => {
           SFX.click();
@@ -3185,7 +3203,7 @@
         const row = document.createElement('div');
         row.className = 'bg-slate-900/65 kids-surface border border-slate-700/60 rounded-xl p-2.5 flex items-center justify-between gap-2';
         row.innerHTML = `
-          <span class="text-xs sm:text-sm font-bold leading-snug flex-1">${st.text}</span>
+          <span class="text-xs sm:text-sm font-bold leading-snug flex-1">${escHtml(st.text)}</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="pickTF(${idx}, true)"
               class="w-10 h-9 rounded-lg font-extrabold text-sm border transition cursor-pointer ${
@@ -3337,11 +3355,11 @@
       } else if (q.type === 'numeric') {
         ansEl.textContent = q.answer;
       } else if (q.type === 'order') {
-        ansEl.innerHTML = q.items.map((it, idx) => `<div class="text-xs sm:text-sm font-medium">${idx + 1}. ${it}</div>`).join('');
+        ansEl.innerHTML = q.items.map((it, idx) => `<div class="text-xs sm:text-sm font-medium">${idx + 1}. ${escHtml(it)}</div>`).join('');
       } else if (q.type === 'tf') {
-        ansEl.innerHTML = q.statements.map(st => `<div class="text-xs font-medium">${st.isTrue ? '✅' : '❌'} ${st.text}</div>`).join('');
+        ansEl.innerHTML = q.statements.map(st => `<div class="text-xs font-medium">${st.isTrue ? '✅' : '❌'} ${escHtml(st.text)}</div>`).join('');
       } else if (q.type === 'match') {
-        ansEl.innerHTML = q.pairs.map(p => `<div class="text-xs font-medium">• ${p.right} ← ${p.left}</div>`).join('');
+        ansEl.innerHTML = q.pairs.map(p => `<div class="text-xs font-medium">• ${escHtml(p.right)} ← ${escHtml(p.left)}</div>`).join('');
       }
 
       const noteEl = document.getElementById('learn-user-note');
@@ -3448,7 +3466,7 @@
           row.innerHTML = `
             <div class="flex items-center gap-2">
               <span class="w-5 text-center">${medal}</span>
-              <span>${entry.name}${entry.isMe ? ' (את/ה)' : ''}</span>
+              <span>${escHtml(entry.name)}${entry.isMe ? ' (את/ה)' : ''}</span>
             </div>
             <span class="tabular-nums font-extrabold text-amber-400 kids-dark-text">${entry.steps} צעדים</span>
           `;
