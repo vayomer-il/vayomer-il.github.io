@@ -10,6 +10,7 @@
   <meta name="description" content="ויאמר (VAYOMER) – משחק וחידון הטריוויה השבועי על פרשת השבוע! טפסו עם משה רבנו אל פסגת הר סיני, ענו על 7 שאלות מרתקות (למבוגרים ולילדים) והתחרו בטבלת המובילים." />
   <meta name="keywords" content="ויאמר, VAYOMER, חידון פרשת השבוע, משחק פרשת השבוע, הטיפוס השבועי להר סיני, טריוויה פרשת שבוע, חידון תורה לילדים" />
   <meta name="theme-color" content="#0b1026" />
+  <meta name="copyright" content="© 2026 ויאמר (VAYOMER) • כל הזכויות שמורות" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ויאמר – VAYOMER" />
   <meta property="og:url" content="https://vayomer-il.github.io/" />
@@ -345,6 +346,15 @@
       opacity: 1;
     }
 
+    /* Crisp Pixel-Art UI Icons */
+    .px-ico {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+
     /* Hide number input spinners */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
@@ -467,17 +477,18 @@
 
       <!-- Mode Pill, Total Steps & Mute Toggle -->
       <div class="flex items-center gap-1.5">
-        <span id="hud-mode-tag" class="hidden bg-sky-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-          🌟 ילדים
+        <span id="hud-mode-tag" class="hidden bg-sky-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+          <span data-px="star" data-px-size="13" class="inline-flex items-center"></span>
+          <span>ילדים</span>
         </span>
         <div class="bg-slate-900/80 kids-surface border border-amber-400/40 px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-bold text-amber-300">
-          <span>👣</span>
+          <span data-px="footprints" data-px-size="15" class="inline-flex items-center"></span>
           <span id="hud-steps-val" class="tabular-nums">0</span>
           <span class="text-slate-400 font-normal">/700</span>
         </div>
         <button id="btn-mute" type="button" onclick="toggleMute()" aria-label="השתק או הפעל שמע"
           class="w-8 h-8 rounded-full bg-slate-800/85 kids-surface border border-slate-600/60 flex items-center justify-center text-sm hover:border-amber-400/60 transition cursor-pointer">
-          🔊
+          <span data-px="sound_on" data-px-size="16" class="inline-flex items-center"></span>
         </button>
       </div>
     </div>
@@ -507,11 +518,11 @@
       </div>
 
       <div class="flex flex-col justify-between text-[9px] font-bold text-right leading-tight">
-        <div id="alt-st-4" class="text-slate-400 transition-colors">✨ הפסגה</div>
-        <div id="alt-st-3" class="text-slate-400 transition-colors">🔥 הענן והאש</div>
-        <div id="alt-st-2" class="text-slate-400 transition-colors">⛰️ יהושע</div>
-        <div id="alt-st-1" class="text-slate-400 transition-colors">💎 אהרן והזקנים</div>
-        <div id="alt-st-0" class="text-amber-400 transition-colors">⛺ מחנה ישראל</div>
+        <div id="alt-st-4" class="text-slate-400 transition-colors flex items-center gap-1"><span data-px="sparkles" data-px-size="12" class="inline-flex items-center"></span><span>הפסגה</span></div>
+        <div id="alt-st-3" class="text-slate-400 transition-colors flex items-center gap-1"><span data-px="fire" data-px-size="12" class="inline-flex items-center"></span><span>הענן והאש</span></div>
+        <div id="alt-st-2" class="text-slate-400 transition-colors flex items-center gap-1"><span data-px="mountain" data-px-size="12" class="inline-flex items-center"></span><span>יהושע</span></div>
+        <div id="alt-st-1" class="text-slate-400 transition-colors flex items-center gap-1"><span data-px="sapphire" data-px-size="12" class="inline-flex items-center"></span><span>אהרן והזקנים</span></div>
+        <div id="alt-st-0" class="text-amber-400 transition-colors flex items-center gap-1"><span data-px="tent" data-px-size="12" class="inline-flex items-center"></span><span>מחנה ישראל</span></div>
       </div>
     </div>
   </aside>
@@ -535,11 +546,11 @@
           <div class="flex-1 grid grid-cols-2 gap-1.5 bg-slate-900/75 kids-surface p-1 rounded-xl border border-slate-700/60">
             <button id="mode-btn-adults" type="button" onclick="setGameMode('adults')"
               class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow">
-              🏔️ הטיפוס השבועי
+              <span class="inline-flex items-center justify-center gap-1.5"><span data-px="mountain" data-px-size="15" class="inline-flex items-center"></span><span>הטיפוס השבועי</span></span>
             </button>
             <button id="mode-btn-kids" type="button" onclick="setGameMode('kids')"
               class="py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white">
-              🌟 מצב ילדים
+              <span class="inline-flex items-center justify-center gap-1.5"><span data-px="star" data-px-size="15" class="inline-flex items-center"></span><span>מצב ילדים</span></span>
             </button>
           </div>
         </div>
@@ -555,18 +566,18 @@
         <!-- Player Profile Bar (Nickname + Streak + Best + Badges) -->
         <div id="profile-display-bar" class="hidden bg-slate-900/70 kids-surface border border-slate-700/60 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
           <div class="flex items-center gap-1.5 font-bold">
-            <span>👤</span>
+            <span data-px="user" data-px-size="15" class="inline-flex items-center"></span>
             <span id="profile-name-label" class="text-amber-300 kids-dark-text"></span>
             <button type="button" onclick="openNicknameEdit()" class="text-[11px] opacity-70 hover:opacity-100 underline mr-1 cursor-pointer">
               ערוך
             </button>
           </div>
           <div class="flex items-center gap-2 font-bold">
-            <span title="רצף שבועי">🔥 <span id="profile-streak-val" class="tabular-nums">0</span></span>
-            <span title="שיא אישי">🏆 <span id="profile-best-val" class="tabular-nums">0</span></span>
+            <span title="רצף שבועי" class="inline-flex items-center gap-1"><span data-px="fire" data-px-size="14" class="inline-flex items-center"></span><span id="profile-streak-val" class="tabular-nums">0</span></span>
+            <span title="שיא אישי" class="inline-flex items-center gap-1"><span data-px="trophy" data-px-size="14" class="inline-flex items-center"></span><span id="profile-best-val" class="tabular-nums">0</span></span>
             <button type="button" onclick="openBadgesModal()" title="התגים וההישגים שלי"
               class="flex items-center gap-1 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/45 px-2 py-0.5 rounded-full text-[11px] text-amber-300 kids-dark-text cursor-pointer transition">
-              <span>🏅</span>
+              <span data-px="medal" data-px-size="14" class="inline-flex items-center"></span>
               <span id="profile-badges-val" class="tabular-nums">0/8</span>
             </button>
           </div>
@@ -585,7 +596,7 @@
         <div id="challenge-banner" class="hidden bg-gradient-to-l from-amber-500/25 via-rose-500/20 to-purple-500/25 kids-surface border-2 border-amber-400/80 rounded-xl p-3 flex flex-col gap-2 text-right">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <span class="text-lg">⚔️</span>
+              <span data-px="swords" data-px-size="18" class="inline-flex items-center"></span>
               <span class="text-xs font-extrabold text-amber-300 kids-dark-text">הוזמנת לאתגר אישי!</span>
             </div>
             <button type="button" onclick="dismissIncomingChallenge()" aria-label="סגור אתגר"
@@ -596,7 +607,7 @@
           <p id="challenge-banner-text" class="text-xs sm:text-sm font-bold text-white kids-dark-text leading-snug"></p>
           <button id="btn-accept-challenge" type="button" onclick="acceptIncomingChallenge()"
             class="btn-primary w-full py-2.5 text-sm font-extrabold flex items-center justify-center gap-2">
-            <span>🔥</span>
+            <span data-px="fire" data-px-size="16" class="inline-flex items-center"></span>
             <span>קבל את האתגר והתחל לטפס!</span>
           </button>
         </div>
@@ -604,8 +615,9 @@
         <!-- Current Week Parsha Highlight -->
         <div class="bg-slate-900/65 kids-surface border border-amber-400/35 rounded-xl p-3 flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <span class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-              📜 פרשת השבוע
+            <span class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text text-xs font-extrabold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5">
+              <span data-px="scroll" data-px-size="14" class="inline-flex items-center"></span>
+              <span>פרשת השבוע</span>
             </span>
             <span id="start-official-status" class="text-[11px] font-bold text-emerald-300 kids-muted-text">
               ניסיון רשמי פתוח
@@ -620,19 +632,19 @@
             <span>◀</span>
           </button>
           <button id="btn-start-summary" type="button" onclick="openParshaSummary(CURRENT_PARSHA_ID)" class="btn-option w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
-            <span>📖</span>
+            <span data-px="book" data-px-size="17" class="inline-flex items-center"></span>
             <span id="start-summary-btn-text">תקציר פרשת ויגש</span>
           </button>
         </div>
 
         <!-- Archive Button -->
         <button type="button" onclick="openArchive()" class="btn-option w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
-          <span>📜</span>
+          <span data-px="scroll" data-px-size="17" class="inline-flex items-center"></span>
           <span>ארכיון הפרשות</span>
         </button>
 
         <p class="text-[11px] text-slate-400 kids-muted-text font-medium -mt-1">
-          ויאמר (VAYOMER) • חידון פרשת השבוע למבוגרים ולילדים
+          © 2026 ויאמר (VAYOMER) • כל הזכויות שמורות
         </p>
       </section>
 
@@ -642,7 +654,7 @@
       <section id="screen-archive" class="hidden glass-card p-4 sm:p-5 flex flex-col gap-3 fade-up">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-amber-300 kids-dark-text flex items-center gap-1.5">
-            <span>📜</span>
+            <span data-px="scroll" data-px-size="20" class="inline-flex items-center"></span>
             <span>ארכיון הפרשות</span>
           </h2>
           <button type="button" onclick="returnHome()" class="btn-option px-3 py-1.5 text-xs font-bold">
@@ -716,7 +728,7 @@
         <!-- Biblical Verse Box (Frank Ruhl Libre ONLY here) -->
         <div class="verse-box p-3 flex flex-col gap-1.5">
           <div class="flex items-center justify-between text-xs font-bold text-amber-300 kids-dark-text">
-            <span>📜 מתוך הפרשה</span>
+            <span class="inline-flex items-center gap-1.5"><span data-px="scroll" data-px-size="14" class="inline-flex items-center"></span><span>מתוך הפרשה</span></span>
             <span id="learn-verse-source" class="opacity-85"></span>
           </div>
           <blockquote id="learn-verse" class="font-verse text-lg sm:text-xl font-bold leading-relaxed text-amber-50 kids-dark-text">
@@ -747,12 +759,12 @@
             <span id="sum-run-type" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
               ניסיון רשמי
             </span>
-            <span id="sum-duration-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 kids-dark-text border border-sky-400/40 tabular-nums">
-              ⏱️ 0 שנ׳
+            <span id="sum-duration-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 kids-dark-text border border-sky-400/40 tabular-nums inline-flex items-center gap-1">
+              <span data-px="timer" data-px-size="12" class="inline-flex items-center"></span><span>0 שנ׳</span>
             </span>
           </div>
-          <div id="sum-station-badge" class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text font-extrabold text-sm px-4 py-1 rounded-full mt-0.5">
-            ✨ פסגת הר סיני
+          <div id="sum-station-badge" class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text font-extrabold text-sm px-4 py-1 rounded-full mt-0.5 inline-flex items-center justify-center gap-1.5">
+            <span data-px="sparkles" data-px-size="16" class="inline-flex items-center"></span><span>פסגת הר סיני</span>
           </div>
           <div class="flex items-baseline justify-center gap-1.5 mt-0.5">
             <span id="sum-total-steps" class="text-4xl font-extrabold text-amber-400 tabular-nums">0</span>
@@ -767,8 +779,9 @@
         <div id="sum-new-badges" class="hidden bg-gradient-to-l from-amber-500/25 via-yellow-400/20 to-amber-500/25 kids-surface border border-amber-400/75 rounded-xl px-3 py-2.5 flex flex-col gap-1.5 text-center"></div>
 
         <!-- Option B: Player Percentile & Distribution Summary -->
-        <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3 py-2 text-xs font-extrabold text-amber-200 kids-dark-text">
-          📊 <span id="sum-percentile-text">טיפסת גבוה יותר מ-80% מהשחקנים השבוע!</span>
+        <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl px-3 py-2 text-xs font-extrabold text-amber-200 kids-dark-text flex items-center justify-center gap-1.5">
+          <span data-px="chart" data-px-size="16" class="inline-flex items-center"></span>
+          <span id="sum-percentile-text">טיפסת גבוה יותר מ-80% מהשחקנים השבוע!</span>
         </div>
 
         <!-- 7-Question Visual Breakdown -->
@@ -782,10 +795,10 @@
         <!-- Weekly Leaderboard -->
         <div class="bg-slate-900/75 kids-surface border border-slate-700/60 rounded-xl p-3 flex flex-col gap-2 text-right">
           <div class="flex items-center justify-between text-xs font-extrabold">
-            <span class="text-amber-300 kids-dark-text">🏆 טבלת המובילים השבועית</span>
-            <span id="sum-lb-mode" class="text-[10px] text-slate-400">הטיפוס השבועי</span>
+            <span class="text-amber-300 kids-dark-text inline-flex items-center gap-1.5"><span data-px="trophy" data-px-size="16" class="inline-flex items-center"></span><span>טבלת המובילים השבועית</span></span>
+            <span id="sum-lb-mode" class="text-[10px] text-slate-400 inline-flex items-center gap-1">הטיפוס השבועי</span>
           </div>
-          <div class="text-[10px] text-slate-400 kids-muted-text -mt-1">בשוויון צעדים — המהיר יותר מדורג גבוה יותר ⏱️</div>
+          <div class="text-[10px] text-slate-400 kids-muted-text -mt-1 flex items-center gap-1"><span>בשוויון צעדים — המהיר יותר מדורג גבוה יותר</span><span data-px="timer" data-px-size="12" class="inline-flex items-center"></span></div>
           <div id="sum-leaderboard" class="flex flex-col gap-1.5 text-xs">
             <!-- Leaderboard rows -->
           </div>
@@ -798,12 +811,12 @@
             <span>שתף תוצאה בוואטסאפ</span>
           </button>
           <button type="button" onclick="openShareCardModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
-            <span>🖼️</span>
+            <span data-px="card_img" data-px-size="18" class="inline-flex items-center"></span>
             <span>צור כרטיס הישג (תמונה לשיתוף)</span>
           </button>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="shareChallengeWhatsApp()" class="py-2.5 px-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/60 text-amber-200 kids-dark-text font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <span>⚔️</span><span>אתגר חבר בוואטסאפ</span>
+              <span data-px="swords" data-px-size="16" class="inline-flex items-center"></span><span>אתגר חבר בוואטסאפ</span>
             </button>
             <button type="button" onclick="copyChallengeLink()" class="btn-option py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
               <span>🔗</span><span>העתק קישור אתגר</span>
@@ -814,7 +827,7 @@
               <span>📋</span><span>העתק</span>
             </button>
             <button type="button" onclick="openArchive()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1">
-              <span>📜</span><span>ארכיון</span>
+              <span data-px="scroll" data-px-size="15" class="inline-flex items-center"></span><span>ארכיון</span>
             </button>
             <button type="button" onclick="startParsha(state.activeParshaId)" class="btn-primary py-2.5 text-xs font-extrabold flex items-center justify-center gap-1">
               <span>🔄</span><span>אימון</span>
@@ -1153,12 +1166,9 @@
   <nav id="side-drawer" aria-label="תפריט ראשי" dir="rtl">
     <!-- Drawer Header -->
     <div class="px-4 py-3.5 border-b border-amber-400/25 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="text-lg">⛰️</span>
-        <div>
-          <div class="text-sm font-extrabold text-amber-400 kids-dark-text leading-tight">ויאמר • VAYOMER</div>
-          <div id="drawer-player-meta" class="text-[11px] font-bold text-slate-400 kids-muted-text">הטיפוס השבועי להר סיני</div>
-        </div>
+      <div>
+        <div class="text-sm font-extrabold text-amber-400 kids-dark-text leading-tight">ויאמר • VAYOMER</div>
+        <div id="drawer-player-meta" class="text-[11px] font-bold text-slate-400 kids-muted-text">הטיפוס השבועי להר סיני</div>
       </div>
       <button type="button" onclick="closeSideDrawer()" aria-label="סגור תפריט"
         class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-700/70 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text hover:border-amber-400/60 cursor-pointer">
@@ -1170,7 +1180,7 @@
     <div id="side-drawer-items" class="p-3 flex flex-col gap-2 flex-1">
       <button type="button" onclick="drawerAction('home')"
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
-        <span class="text-lg">🏔️</span>
+        <span data-px="mountain" data-px-size="20" class="inline-flex items-center"></span>
         <div class="flex flex-col text-right">
           <span>מסך הבית ופרשת השבוע</span>
           <span id="drawer-current-parsha" class="text-[11px] font-normal opacity-75">פרשת השבוע</span>
@@ -1179,7 +1189,7 @@
 
       <button type="button" onclick="drawerAction('summary')"
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
-        <span class="text-lg">📖</span>
+        <span data-px="book" data-px-size="20" class="inline-flex items-center"></span>
         <div class="flex flex-col text-right">
           <span>תקציר פרשת השבוע</span>
           <span id="drawer-summary-parsha" class="text-[11px] font-normal opacity-75">קריאה מהירה לפני החידון</span>
@@ -1188,26 +1198,17 @@
 
       <button type="button" onclick="drawerAction('archive')"
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
-        <span class="text-lg">📜</span>
+        <span data-px="scroll" data-px-size="20" class="inline-flex items-center"></span>
         <div class="flex flex-col text-right">
           <span>ארכיון הפרשות</span>
           <span class="text-[11px] font-normal opacity-75">שחקו בכל פרשות השנה</span>
         </div>
       </button>
 
-      <button type="button" onclick="drawerAction('parsha-summary')"
-        class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
-        <span class="text-lg">📖</span>
-        <div class="flex flex-col text-right">
-          <span>תקציר פרשת השבוע</span>
-          <span class="text-[11px] font-normal opacity-75">קריאה קלילה של 2 דקות בכף היד</span>
-        </div>
-      </button>
-
       <button type="button" onclick="drawerAction('badges')"
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center justify-between gap-2">
         <span class="flex items-center gap-3">
-          <span class="text-lg">🏅</span>
+          <span data-px="medal" data-px-size="20" class="inline-flex items-center"></span>
           <span class="flex flex-col text-right">
             <span>התגים וההישגים שלי</span>
             <span class="text-[11px] font-normal opacity-75">8 תגי כבוד במסע להר סיני</span>
@@ -1218,7 +1219,7 @@
 
       <button type="button" onclick="drawerAction('shabbat-print')"
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
-        <span class="text-lg">🕯️</span>
+        <span data-px="candles" data-px-size="20" class="inline-flex items-center"></span>
         <div class="flex flex-col text-right">
           <span>מצב שולחן שבת</span>
           <span class="text-[11px] font-normal opacity-75">דף חידון A4 + עמוד תשובות</span>
@@ -1227,7 +1228,7 @@
 
       <button type="button" onclick="drawerAction('feedback')"
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
-        <span class="text-lg">💬</span>
+        <span data-px="chat" data-px-size="20" class="inline-flex items-center"></span>
         <div class="flex flex-col text-right">
           <span>הצעה לשיפור / דיווח על טעות</span>
           <span class="text-[11px] font-normal opacity-75">רעיון חדש או תיקון בשאלה</span>
@@ -1239,7 +1240,7 @@
       <button type="button" onclick="drawerAction('toggle-mode')"
         class="btn-option w-full px-3.5 py-2.5 text-right text-sm font-bold flex items-center justify-between gap-2">
         <span class="flex items-center gap-2.5">
-          <span id="drawer-mode-icon" class="text-base">🌟</span>
+          <span id="drawer-mode-icon" class="inline-flex items-center"><span data-px="star" data-px-size="18" class="inline-flex items-center"></span></span>
           <span id="drawer-mode-label">מעבר למצב ילדים</span>
         </span>
         <span class="text-xs opacity-65">החלף</span>
@@ -1248,7 +1249,7 @@
       <button type="button" onclick="drawerAction('toggle-mute')"
         class="btn-option w-full px-3.5 py-2.5 text-right text-sm font-bold flex items-center justify-between gap-2">
         <span class="flex items-center gap-2.5">
-          <span id="drawer-mute-icon" class="text-base">🔊</span>
+          <span id="drawer-mute-icon" class="inline-flex items-center"><span data-px="sound_on" data-px-size="18" class="inline-flex items-center"></span></span>
           <span id="drawer-mute-label">שמע ואפקטים</span>
         </span>
         <span id="drawer-mute-state" class="text-xs font-extrabold text-emerald-400 kids-dark-text">פעיל</span>
@@ -1257,14 +1258,14 @@
 
     <!-- Drawer Footer -->
     <div class="px-4 py-3 border-t border-slate-800/70 text-[11px] text-slate-400 kids-muted-text text-center font-bold">
-      ויאמר • חידון פרשת השבוע
+      © 2026 ויאמר (VAYOMER) • כל הזכויות שמורות
     </div>
   </nav>
 
   <!-- Exit Mid-Game Confirmation Modal -->
   <div id="exit-confirm-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" dir="rtl">
     <div class="glass-card max-w-sm w-full p-5 text-center flex flex-col gap-3 fade-up">
-      <div class="text-3xl">⛰️</div>
+      <div class="flex justify-center"><span data-px="mountain" data-px-size="36" class="inline-flex items-center"></span></div>
       <h3 class="text-lg font-extrabold text-amber-300 kids-dark-text">לצאת באמצע הטיפוס?</h3>
       <p class="text-xs sm:text-sm text-slate-200 kids-muted-text leading-relaxed">
         אם תחזור עכשיו למסך הראשי, ההתקדמות והצעדים שצברת בסיבוב הנוכחי לא יישמרו.
@@ -1285,7 +1286,7 @@
     <div class="glass-card max-w-lg w-full my-auto p-4 sm:p-5 flex flex-col gap-3.5 fade-up">
       <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="text-2xl">🕯️</span>
+          <span data-px="candles" data-px-size="26" class="inline-flex items-center"></span>
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">מצב שולחן שבת</h3>
             <p class="text-[11px] font-bold text-slate-300 kids-muted-text">דף A4 נקי וחסכוני בדיו למשחק משפחתי בלי מסכים</p>
@@ -1310,11 +1311,11 @@
           <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
             <button id="shabbat-track-adults" type="button" onclick="setShabbatPrintTrack('adults')"
               class="py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950">
-              🏔️ מבוגרים
+              <span class="inline-flex items-center justify-center gap-1"><span data-px="mountain" data-px-size="14" class="inline-flex items-center"></span><span>מבוגרים</span></span>
             </button>
             <button id="shabbat-track-kids" type="button" onclick="setShabbatPrintTrack('kids')"
               class="py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
-              🌟 ילדים
+              <span class="inline-flex items-center justify-center gap-1"><span data-px="star" data-px-size="14" class="inline-flex items-center"></span><span>ילדים</span></span>
             </button>
           </div>
         </div>
@@ -1357,7 +1358,7 @@
     <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
       <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="text-2xl">🖼️</span>
+          <span data-px="card_img" data-px-size="26" class="inline-flex items-center"></span>
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">כרטיס הישג לשיתוף</h3>
             <p class="text-[11px] font-bold text-slate-300 kids-muted-text">תמונה מעוצבת עם הציון ומשה על הר סיני</p>
@@ -1391,7 +1392,7 @@
     <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
       <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="text-2xl">🏅</span>
+          <span data-px="medal" data-px-size="26" class="inline-flex items-center"></span>
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">התגים וההישגים שלי</h3>
             <p id="badges-progress-text" class="text-[11px] font-bold text-slate-300 kids-muted-text">פתחת 0 מתוך 8 תגי הישג</p>
@@ -1422,7 +1423,7 @@
     <div class="glass-card max-w-lg w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
       <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
         <div class="flex items-center gap-2.5">
-          <span class="text-2xl">📖</span>
+          <span data-px="book" data-px-size="26" class="inline-flex items-center"></span>
           <div>
             <h3 id="summary-modal-title" class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">תקציר פרשת השבוע</h3>
             <p id="summary-modal-meta" class="text-[11px] font-bold text-slate-300 kids-muted-text">סיפור הפרשה בקצרה ובגובה העיניים</p>
@@ -1438,11 +1439,11 @@
       <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
         <button id="summary-tab-adults" type="button" onclick="setParshaSummaryTrack('adults')"
           class="py-1.5 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow">
-          🏔️ תקציר קלאסי
+          <span class="inline-flex items-center justify-center gap-1"><span data-px="mountain" data-px-size="14" class="inline-flex items-center"></span><span>תקציר קלאסי</span></span>
         </button>
         <button id="summary-tab-kids" type="button" onclick="setParshaSummaryTrack('kids')"
           class="py-1.5 px-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
-          🌟 גרסה קלילה לילדים
+          <span class="inline-flex items-center justify-center gap-1"><span data-px="star" data-px-size="14" class="inline-flex items-center"></span><span>גרסה קלילה לילדים</span></span>
         </button>
       </div>
 
@@ -1454,7 +1455,7 @@
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
         <button id="btn-summary-start-climb" type="button" onclick="startParshaFromSummary()"
           class="btn-primary flex-1 py-3 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2">
-          <span>🏔️</span>
+          <span data-px="mountain" data-px-size="18" class="inline-flex items-center"></span>
           <span>מוכנים? התחל את הטיפוס!</span>
         </button>
         <button type="button" onclick="closeParshaSummaryModal()"
@@ -1462,6 +1463,62 @@
           סגור
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Feedback & Error Report Modal -->
+  <div id="feedback-modal" class="hidden fixed inset-0 z-[59] bg-slate-950/88 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
+    <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
+      <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span data-px="chat" data-px-size="26" class="inline-flex items-center"></span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">הצעה לשיפור / דיווח על טעות</h3>
+            <p class="text-[11px] font-bold text-slate-300 kids-muted-text">כל הערה עוזרת לנו לשפר את ויאמר</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeFeedbackModal()" aria-label="סגור"
+          class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-600/60 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
+        <button id="fb-cat-suggestion" type="button" onclick="setFeedbackCategory('suggestion')"
+          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow">
+          💡 הצעה לשיפור
+        </button>
+        <button id="fb-cat-bug" type="button" onclick="setFeedbackCategory('bug')"
+          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
+          ⚠️ דיווח על טעות
+        </button>
+      </div>
+
+      <div id="fb-context-box" class="hidden bg-sky-500/15 border border-sky-400/40 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs font-bold text-sky-200 kids-dark-text">
+        <span id="fb-context-text" class="truncate"></span>
+        <button type="button" onclick="clearFeedbackContext()" class="text-[11px] underline shrink-0 cursor-pointer bg-transparent border-0 text-current">הסר</button>
+      </div>
+
+      <input id="fb-name-input" type="text" maxlength="30" placeholder="השם שלך (אופציונלי)"
+        class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl px-3 py-2 text-sm font-bold text-white kids-dark-text outline-none" />
+
+      <div class="flex flex-col gap-1">
+        <textarea id="fb-msg-input" rows="4" maxlength="600" oninput="updateFeedbackCharCount()"
+          placeholder="ספר לנו על רעיון חדש או שיפור שהיית רוצה לראות בויאמר..."
+          class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl p-3 text-sm text-white kids-dark-text outline-none leading-relaxed"></textarea>
+        <div class="flex items-center justify-between text-[11px] text-slate-400 kids-muted-text px-1">
+          <span>ההודעה נשלחת ישירות לצוות ויאמר</span>
+          <span id="fb-char-count" class="tabular-nums">0/600</span>
+        </div>
+      </div>
+
+      <div id="fb-error-box" class="hidden text-xs font-bold text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-lg px-3 py-2"></div>
+
+      <button id="fb-submit-btn" type="button" onclick="submitFeedbackForm()"
+        class="btn-primary w-full py-3 text-sm font-extrabold flex items-center justify-center gap-2">
+        <span>📨</span>
+        <span>שלח הודעה</span>
+      </button>
     </div>
   </div>
 
@@ -1656,656 +1713,935 @@
 
   <script>
     /* =========================================================================
-       1. UNIFIED REUSABLE SVG LOGO (Injected into BOTH Start Screen & Header)
+       1. UNIFIED PIXEL-ART LOGO ENGINE (Start, Header, Cards, OG & Shabbat)
        ========================================================================= */
+    const VAYOMER_LOGO_GLYPHS = {
+      V: [
+        '#######   ######',
+        ' #####     #### ',
+        '  ####     ##   ',
+        '  ####     ##   ',
+        '   ####   ##    ',
+        '   ####   ##    ',
+        '    ####  ##    ',
+        '    ####  ##    ',
+        '    #### ##     ',
+        '     #### ##    ',
+        '     ######     ',
+        '      #####     ',
+        '      #####     ',
+        '       ####     ',
+        '       ###      ',
+        '       ###      ',
+        '        ##      ',
+        '        #       '
+      ],
+      A: [
+        '       #        ',
+        '      ###       ',
+        '      ###       ',
+        '     #####      ',
+        '     #####      ',
+        '    ## ####     ',
+        '    ## ####     ',
+        '   ##   ####    ',
+        '   ##   ####    ',
+        '   ##    ####   ',
+        '  ##     ####   ',
+        '  ###########   ',
+        '  ############  ',
+        ' ##       ####  ',
+        ' ##       ####  ',
+        ' ##       ####  ',
+        '####     ###### ',
+        '#####   ########'
+      ],
+      Y: [
+        '#######   ######',
+        ' #####     #### ',
+        '  ####     ##   ',
+        '  ####    ##    ',
+        '   ####   ##    ',
+        '   ####  ##     ',
+        '    #### ##     ',
+        '    ######      ',
+        '     #####      ',
+        '     ####       ',
+        '     ####       ',
+        '     ####       ',
+        '     ####       ',
+        '     ####       ',
+        '     ####       ',
+        '     ####       ',
+        '    ######      ',
+        '   ########     '
+      ],
+      O: [
+        '    #########    ',
+        '  #############  ',
+        ' #####     ##### ',
+        ' ####       #### ',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        '####         ####',
+        ' ####       #### ',
+        ' #####     ##### ',
+        '  #############  ',
+        '    #########    '
+      ],
+      M: [
+        '#####          #####',
+        '######        ######',
+        ' ######      ###### ',
+        ' ## ####    ## #### ',
+        ' ##  ###   ##  #### ',
+        ' ##  ####  ##  #### ',
+        ' ##   ### ##   #### ',
+        ' ##   ######   #### ',
+        ' ##    #####   #### ',
+        ' ##    #####   #### ',
+        ' ##     ####   #### ',
+        ' ##     ###    #### ',
+        ' ##      ##    #### ',
+        ' ##      #     #### ',
+        ' ##            #### ',
+        ' ##            #### ',
+        '####          ######',
+        '######       #######'
+      ],
+      E: [
+        '#############',
+        '#############',
+        ' ####      ##',
+        ' ####       #',
+        ' ####        ',
+        ' ####        ',
+        ' ####     #  ',
+        ' ####    ##  ',
+        ' ##########  ',
+        ' ##########  ',
+        ' ####    ##  ',
+        ' ####     #  ',
+        ' ####        ',
+        ' ####        ',
+        ' ####       #',
+        ' ####      ##',
+        '#############',
+        '#############'
+      ],
+      R: [
+        '###########     ',
+        '#############   ',
+        ' ####    ####   ',
+        ' ####     ####  ',
+        ' ####     ####  ',
+        ' ####     ####  ',
+        ' ####     ####  ',
+        ' ####    ####   ',
+        ' ###########    ',
+        ' ##########     ',
+        ' ####   ####    ',
+        ' ####    ####   ',
+        ' ####    ####   ',
+        ' ####     ####  ',
+        ' ####     ####  ',
+        ' ####     ####  ',
+        '######    ######',
+        '#######    #####'
+      ],
+      ':': [
+        '    ',
+        '    ',
+        '    ',
+        '    ',
+        '    ',
+        '    ',
+        ' ## ',
+        '####',
+        '####',
+        ' ## ',
+        '    ',
+        '    ',
+        '    ',
+        '    ',
+        ' ## ',
+        '####',
+        '####',
+        ' ## '
+      ]
+    };
+
+    let _vayomerLogoMatrixCache = null;
+    let _vayomerLogoSVGCache = null;
+
+    function buildVayomerPixelMatrix() {
+      if (_vayomerLogoMatrixCache) return _vayomerLogoMatrixCache;
+      const W = 132;
+      const H = 31;
+      const grid = Array.from({ length: H }, () => Array(W).fill(0));
+      const setPx = (x, y) => { if (x >= 0 && x < W && y >= 0 && y < H) grid[y][x] = 1; };
+      const fillRect = (x, y, w, h) => {
+        for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) setPx(x + dx, y + dy);
+      };
+
+      const layout = [
+        { ch: 'V', x: 1 },
+        { ch: 'A', x: 18 },
+        { ch: 'Y', x: 35 },
+        { ch: 'O', x: 53 },
+        { ch: 'M', x: 72 },
+        { ch: 'E', x: 94 },
+        { ch: 'R', x: 109 },
+        { ch: ':', x: 127 }
+      ];
+
+      const topY = 4;
+      layout.forEach(({ ch, x }) => {
+        const rows = VAYOMER_LOGO_GLYPHS[ch];
+        rows.forEach((row, ry) => {
+          for (let rx = 0; rx < row.length; rx++) {
+            if (row[rx] === '#') setPx(x + rx, topY + ry);
+          }
+        });
+      });
+
+      // Patach under V
+      fillRect(6, 24, 7, 2);
+
+      // Pixel Chevron (>) under Y
+      fillRect(41, 24, 2, 1);
+      fillRect(42, 25, 2, 1);
+      fillRect(43, 26, 2, 1);
+      fillRect(42, 27, 2, 1);
+      fillRect(41, 28, 2, 1);
+
+      // Holam above right shoulder of O
+      fillRect(68, 0, 3, 3);
+
+      // Segol under M (3 crisp 3x3 pixel dots)
+      fillRect(78, 24, 3, 3);
+      fillRect(83, 24, 3, 3);
+      fillRect(80, 28, 3, 3);
+
+      _vayomerLogoMatrixCache = { grid, W, H };
+      return _vayomerLogoMatrixCache;
+    }
+
     function createVayomerLogoSVG() {
-      return `
-        <svg viewBox="0 0 560 145" preserveAspectRatio="xMidYMid meet" dir="ltr"
-             style="width:100%; height:auto; display:block; overflow:visible;" aria-label="VAYOMER:">
-          <g fill="#f4b41a" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="92" text-anchor="middle">
-            <text x="52" y="92">V</text>
-            <text x="122" y="92">A</text>
-            <text x="192" y="92">Y</text>
-            <text x="268" y="92">O</text>
-            <text x="356" y="92">M</text>
-            <text x="434" y="92">E</text>
-            <text x="496" y="92">R</text>
-            <rect x="34" y="106" width="36" height="7" rx="1" fill="#f4b41a"/>
-            <polyline points="184,104 201,117 184,130" fill="none" stroke="#f4b41a" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
-            <circle cx="305" cy="22" r="7" fill="#f4b41a"/>
-            <circle cx="346" cy="110" r="6" fill="#f4b41a"/>
-            <circle cx="366" cy="110" r="6" fill="#f4b41a"/>
-            <circle cx="356" cy="126" r="6" fill="#f4b41a"/>
-            <circle cx="536" cy="54" r="7.5" fill="#f4b41a"/>
-            <circle cx="536" cy="84" r="7.5" fill="#f4b41a"/>
-          </g>
-        </svg>
-      `;
+      if (_vayomerLogoSVGCache) return _vayomerLogoSVGCache;
+      const { grid, W, H } = buildVayomerPixelMatrix();
+      const rects = [];
+
+      // Subtle dark-amber pixel drop shadow for crisp legibility on both dark and bright backgrounds
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          if (grid[y][x]) {
+            rects.push(`<rect x="${x + 1}" y="${y + 1}" width="1" height="1" fill="#451a03" opacity="0.48"/>`);
+          }
+        }
+      }
+
+      // Gold beveled foreground matching the approved pixel-art logo
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          if (!grid[y][x]) continue;
+          const up = y > 0 && grid[y - 1][x];
+          const down = y < H - 1 && grid[y + 1][x];
+          const left = x > 0 && grid[y][x - 1];
+          const right = x < W - 1 && grid[y][x + 1];
+
+          let fill = '#f5b818';
+          if (!up && !left) fill = '#fef08a';
+          else if (!up) fill = '#fde047';
+          else if (!down) fill = '#d97706';
+          else if (!right) fill = '#e59a0e';
+
+          rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`);
+        }
+      }
+
+      _vayomerLogoSVGCache = `<svg viewBox="0 0 ${W + 2} ${H + 2}" preserveAspectRatio="xMidYMid meet" dir="ltr" shape-rendering="crispEdges" style="width:100%;height:auto;display:block;image-rendering:pixelated;" aria-label="VAYOMER:">${rects.join('')}</svg>`;
+      return _vayomerLogoSVGCache;
+    }
+
+    /* =========================================================================
+       1.5. APPROVED PIXEL-ART UI ICONS LIBRARY (26 Crisp 16x16 Vector Sprites)
+       ========================================================================= */
+    const PIXEL_ICONS = {
+      mountain: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="1" fill="#fef08a"/><rect x="6" y="2" width="4" height="1" fill="#fde047"/><rect x="7" y="3" width="2" height="2" fill="#f4b41a"/><rect x="6" y="4" width="4" height="2" fill="#8c624d"/><rect x="5" y="6" width="6" height="2" fill="#6d4c3d"/><rect x="4" y="8" width="8" height="2" fill="#6d4c3d"/><rect x="2" y="10" width="12" height="2" fill="#6d4c3d"/><rect x="1" y="12" width="14" height="3" fill="#573d31"/><rect x="8" y="5" width="2" height="2" fill="#b47c44"/><rect x="9" y="7" width="2" height="3" fill="#b47c44"/><rect x="10" y="10" width="3" height="2" fill="#b47c44"/><rect x="11" y="12" width="3" height="2" fill="#8c624d"/><rect x="7" y="7" width="2" height="1" fill="#f4b41a"/><rect x="6" y="9" width="2" height="1" fill="#f4b41a"/><rect x="8" y="11" width="2" height="1" fill="#f4b41a"/><rect x="7" y="13" width="2" height="1" fill="#f4b41a"/></svg>`,
+      star: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2" fill="#b45309"/><rect x="6" y="3" width="4" height="2" fill="#b45309"/><rect x="1" y="5" width="14" height="2" fill="#b45309"/><rect x="2" y="7" width="12" height="2" fill="#b45309"/><rect x="4" y="9" width="8" height="2" fill="#b45309"/><rect x="3" y="11" width="4" height="2" fill="#b45309"/><rect x="9" y="11" width="4" height="2" fill="#b45309"/><rect x="2" y="13" width="3" height="2" fill="#b45309"/><rect x="11" y="13" width="3" height="2" fill="#b45309"/><rect x="7" y="2" width="2" height="3" fill="#f4b41a"/><rect x="2" y="6" width="12" height="1" fill="#f4b41a"/><rect x="3" y="7" width="10" height="2" fill="#f4b41a"/><rect x="5" y="9" width="6" height="2" fill="#f4b41a"/><rect x="4" y="11" width="3" height="2" fill="#f4b41a"/><rect x="9" y="11" width="3" height="2" fill="#f4b41a"/><rect x="3" y="13" width="2" height="1" fill="#f4b41a"/><rect x="11" y="13" width="2" height="1" fill="#f4b41a"/><rect x="7" y="4" width="2" height="4" fill="#fef08a"/><rect x="5" y="6" width="5" height="2" fill="#fef08a"/><rect x="7" y="5" width="1" height="1" fill="#ffffff"/></svg>`,
+      scroll: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="2" height="14" fill="#78350f"/><rect x="12" y="1" width="2" height="14" fill="#78350f"/><rect x="1" y="2" width="4" height="1" fill="#f4b41a"/><rect x="11" y="2" width="4" height="1" fill="#f4b41a"/><rect x="1" y="13" width="4" height="1" fill="#f4b41a"/><rect x="11" y="13" width="4" height="1" fill="#f4b41a"/><rect x="4" y="3" width="8" height="10" fill="#fef3c7"/><rect x="4" y="3" width="8" height="1" fill="#e5cf99"/><rect x="4" y="12" width="8" height="1" fill="#d6b48c"/><rect x="5" y="5" width="6" height="1" fill="#78350f"/><rect x="6" y="7" width="5" height="1" fill="#92400e"/><rect x="5" y="9" width="6" height="1" fill="#78350f"/><rect x="7" y="11" width="4" height="1" fill="#92400e"/></svg>`,
+      book: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="10" fill="#1e3a8a"/><rect x="2" y="3" width="5" height="9" fill="#fef3c7"/><rect x="9" y="3" width="5" height="9" fill="#fde68a"/><rect x="7" y="4" width="2" height="9" fill="#b45309"/><rect x="3" y="5" width="3" height="1" fill="#92400e"/><rect x="3" y="7" width="3" height="1" fill="#92400e"/><rect x="3" y="9" width="3" height="1" fill="#92400e"/><rect x="10" y="5" width="3" height="1" fill="#92400e"/><rect x="10" y="7" width="3" height="1" fill="#92400e"/><rect x="10" y="9" width="3" height="1" fill="#92400e"/><rect x="7" y="12" width="2" height="3" fill="#f43f5e"/><rect x="2" y="12" width="5" height="1" fill="#f4b41a"/><rect x="9" y="12" width="5" height="1" fill="#f4b41a"/></svg>`,
+      candles: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="0" width="2" height="1" fill="#ea580c"/><rect x="3" y="1" width="4" height="3" fill="#f97316"/><rect x="4" y="1" width="2" height="2" fill="#facc15"/><rect x="4" y="2" width="1" height="1" fill="#ffffff"/><rect x="10" y="0" width="2" height="1" fill="#ea580c"/><rect x="9" y="1" width="4" height="3" fill="#f97316"/><rect x="10" y="1" width="2" height="2" fill="#facc15"/><rect x="10" y="2" width="1" height="1" fill="#ffffff"/><rect x="3" y="4" width="4" height="6" fill="#334155"/><rect x="9" y="4" width="4" height="6" fill="#334155"/><rect x="4" y="5" width="2" height="5" fill="#ffffff"/><rect x="5" y="5" width="1" height="5" fill="#cbd5e1"/><rect x="10" y="5" width="2" height="5" fill="#ffffff"/><rect x="11" y="5" width="1" height="5" fill="#cbd5e1"/><rect x="2" y="10" width="6" height="2" fill="#78350f"/><rect x="3" y="10" width="4" height="1" fill="#fde047"/><rect x="3" y="12" width="4" height="2" fill="#78350f"/><rect x="4" y="11" width="2" height="3" fill="#f59e0b"/><rect x="1" y="14" width="7" height="2" fill="#78350f"/><rect x="2" y="14" width="5" height="1" fill="#f59e0b"/><rect x="8" y="10" width="6" height="2" fill="#78350f"/><rect x="9" y="10" width="4" height="1" fill="#fde047"/><rect x="9" y="12" width="4" height="2" fill="#78350f"/><rect x="10" y="11" width="2" height="3" fill="#f59e0b"/><rect x="8" y="14" width="7" height="2" fill="#78350f"/><rect x="9" y="14" width="5" height="1" fill="#f59e0b"/></svg>`,
+      chat: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="9" fill="#0284c7"/><rect x="1" y="3" width="14" height="7" fill="#0284c7"/><rect x="2" y="3" width="12" height="7" fill="#e0f2fe"/><rect x="10" y="11" width="3" height="2" fill="#0284c7"/><rect x="11" y="13" width="2" height="1" fill="#0284c7"/><rect x="11" y="11" width="1" height="1" fill="#e0f2fe"/><rect x="4" y="6" width="2" height="2" fill="#0369a1"/><rect x="7" y="6" width="2" height="2" fill="#0369a1"/><rect x="10" y="6" width="2" height="2" fill="#0369a1"/></svg>`,
+      sound_on: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="4" fill="#64748b"/><rect x="5" y="5" width="1" height="6" fill="#94a3b8"/><rect x="6" y="4" width="1" height="8" fill="#cbd5e1"/><rect x="7" y="3" width="2" height="10" fill="#f4b41a"/><rect x="11" y="6" width="1" height="4" fill="#10b981"/><rect x="10" y="5" width="1" height="1" fill="#10b981"/><rect x="10" y="10" width="1" height="1" fill="#10b981"/><rect x="13" y="4" width="1" height="8" fill="#10b981"/><rect x="12" y="3" width="1" height="1" fill="#10b981"/><rect x="12" y="12" width="1" height="1" fill="#10b981"/></svg>`,
+      sound_off: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="4" fill="#64748b"/><rect x="5" y="5" width="1" height="6" fill="#94a3b8"/><rect x="6" y="4" width="1" height="8" fill="#94a3b8"/><rect x="7" y="3" width="2" height="10" fill="#475569"/><rect x="10" y="5" width="1" height="1" fill="#e11d48"/><rect x="11" y="6" width="1" height="1" fill="#e11d48"/><rect x="12" y="7" width="1" height="2" fill="#e11d48"/><rect x="13" y="6" width="1" height="1" fill="#e11d48"/><rect x="14" y="5" width="1" height="1" fill="#e11d48"/><rect x="11" y="9" width="1" height="1" fill="#e11d48"/><rect x="10" y="10" width="1" height="1" fill="#e11d48"/><rect x="13" y="9" width="1" height="1" fill="#e11d48"/><rect x="14" y="10" width="1" height="1" fill="#e11d48"/></svg>`,
+      footprints: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="2" fill="#d97706"/><rect x="5" y="1" width="1" height="1" fill="#fef08a"/><rect x="3" y="1" width="1" height="2" fill="#d97706"/><rect x="1" y="2" width="1" height="1" fill="#b45309"/><rect x="2" y="4" width="5" height="2" fill="#f59e0b"/><rect x="1" y="5" width="5" height="2" fill="#f59e0b"/><rect x="2" y="7" width="3" height="1" fill="#b45309"/><rect x="3" y="4" width="3" height="2" fill="#fde047"/><rect x="2" y="9" width="4" height="2" fill="#d97706"/><rect x="3" y="9" width="2" height="1" fill="#fde047"/><rect x="3" y="11" width="2" height="1" fill="#92400e"/><rect x="9" y="4" width="2" height="2" fill="#d97706"/><rect x="10" y="4" width="1" height="1" fill="#fef08a"/><rect x="12" y="4" width="1" height="2" fill="#d97706"/><rect x="14" y="5" width="1" height="1" fill="#b45309"/><rect x="9" y="7" width="5" height="2" fill="#f59e0b"/><rect x="10" y="8" width="5" height="2" fill="#f59e0b"/><rect x="11" y="10" width="3" height="1" fill="#b45309"/><rect x="10" y="7" width="3" height="2" fill="#fde047"/><rect x="10" y="12" width="4" height="2" fill="#d97706"/><rect x="11" y="12" width="2" height="1" fill="#fde047"/><rect x="11" y="14" width="2" height="1" fill="#92400e"/></svg>`,
+      user: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="4" fill="#fdba74"/><rect x="5" y="3" width="6" height="2" fill="#fdba74"/><rect x="6" y="1" width="4" height="1" fill="#f4b41a"/><rect x="4" y="8" width="8" height="6" fill="#3b82f6"/><rect x="3" y="9" width="10" height="5" fill="#2563eb"/><rect x="5" y="8" width="6" height="2" fill="#60a5fa"/><rect x="4" y="11" width="8" height="1" fill="#f4b41a"/></svg>`,
+      fire: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2" fill="#ef4444"/><rect x="6" y="3" width="4" height="2" fill="#f97316"/><rect x="4" y="5" width="8" height="3" fill="#f97316"/><rect x="3" y="8" width="10" height="4" fill="#ef4444"/><rect x="4" y="12" width="8" height="2" fill="#dc2626"/><rect x="6" y="14" width="4" height="1" fill="#b91c1c"/><rect x="6" y="6" width="4" height="5" fill="#fde047"/><rect x="5" y="8" width="6" height="4" fill="#facc15"/><rect x="7" y="9" width="2" height="3" fill="#fef9c3"/></svg>`,
+      trophy: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="6" fill="#f4b41a"/><rect x="5" y="2" width="3" height="5" fill="#fde047"/><rect x="2" y="3" width="2" height="3" fill="#d97706"/><rect x="12" y="3" width="2" height="3" fill="#d97706"/><rect x="3" y="6" width="1" height="1" fill="#d97706"/><rect x="12" y="6" width="1" height="1" fill="#d97706"/><rect x="5" y="8" width="6" height="2" fill="#d97706"/><rect x="7" y="10" width="2" height="2" fill="#f4b41a"/><rect x="5" y="12" width="6" height="1" fill="#fde047"/><rect x="4" y="13" width="8" height="2" fill="#78350f"/></svg>`,
+      medal: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="3" height="5" fill="#ef4444"/><rect x="9" y="1" width="3" height="5" fill="#2563eb"/><rect x="6" y="4" width="4" height="2" fill="#64748b"/><rect x="5" y="6" width="6" height="8" fill="#d97706"/><rect x="4" y="7" width="8" height="6" fill="#d97706"/><rect x="5" y="7" width="6" height="6" fill="#fde047"/><rect x="7" y="8" width="2" height="4" fill="#92400e"/><rect x="6" y="9" width="4" height="2" fill="#92400e"/></svg>`,
+      timer: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="1" fill="#d97706"/><rect x="7" y="2" width="2" height="1" fill="#92400e"/><rect x="4" y="3" width="8" height="11" fill="#475569"/><rect x="3" y="5" width="10" height="7" fill="#475569"/><rect x="5" y="4" width="6" height="9" fill="#0f172a"/><rect x="4" y="5" width="8" height="7" fill="#0f172a"/><rect x="7" y="5" width="2" height="4" fill="#38bdf8"/><rect x="8" y="8" width="3" height="1" fill="#fde047"/></svg>`,
+      swords: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="4" height="4" fill="#1e293b"/><rect x="3" y="3" width="4" height="4" fill="#1e293b"/><rect x="5" y="5" width="6" height="6" fill="#1e293b"/><rect x="11" y="1" width="4" height="4" fill="#1e293b"/><rect x="9" y="3" width="4" height="4" fill="#1e293b"/><rect x="3" y="9" width="4" height="4" fill="#1e293b"/><rect x="9" y="9" width="4" height="4" fill="#1e293b"/><rect x="2" y="2" width="2" height="2" fill="#f8fafc"/><rect x="4" y="4" width="2" height="2" fill="#cbd5e1"/><rect x="6" y="6" width="4" height="4" fill="#e2e8f0"/><rect x="7" y="7" width="2" height="2" fill="#ffffff"/><rect x="12" y="2" width="2" height="2" fill="#f8fafc"/><rect x="10" y="4" width="2" height="2" fill="#94a3b8"/><rect x="4" y="10" width="2" height="2" fill="#94a3b8"/><rect x="10" y="10" width="2" height="2" fill="#cbd5e1"/><rect x="1" y="9" width="5" height="3" fill="#78350f"/><rect x="2" y="10" width="4" height="1" fill="#fde047"/><rect x="10" y="9" width="5" height="3" fill="#78350f"/><rect x="10" y="10" width="4" height="1" fill="#fde047"/><rect x="1" y="12" width="3" height="3" fill="#78350f"/><rect x="2" y="12" width="2" height="2" fill="#b45309"/><rect x="1" y="13" width="2" height="2" fill="#dc2626"/><rect x="12" y="12" width="3" height="3" fill="#78350f"/><rect x="12" y="12" width="2" height="2" fill="#b45309"/><rect x="13" y="13" width="2" height="2" fill="#dc2626"/></svg>`,
+      chart: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="13" width="14" height="1" fill="#64748b"/><rect x="2" y="9" width="3" height="4" fill="#0284c7"/><rect x="6" y="6" width="4" height="7" fill="#9333ea"/><rect x="11" y="2" width="3" height="11" fill="#d97706"/><rect x="11" y="2" width="3" height="2" fill="#fde047"/></svg>`,
+      card_img: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="12" fill="#d97706"/><rect x="2" y="3" width="12" height="10" fill="#1e3a8a"/><rect x="10" y="4" width="2" height="2" fill="#fde047"/><rect x="4" y="9" width="6" height="4" fill="#8c624d"/><rect x="5" y="7" width="4" height="2" fill="#b47c44"/><rect x="6" y="6" width="2" height="1" fill="#f4b41a"/><rect x="2" y="12" width="12" height="1" fill="#d9a46c"/></svg>`,
+      tent: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="2" fill="#d97706"/><rect x="5" y="4" width="6" height="2" fill="#f5e6cc"/><rect x="3" y="6" width="10" height="3" fill="#e7cfa8"/><rect x="1" y="9" width="14" height="5" fill="#c29568"/><rect x="6" y="9" width="4" height="5" fill="#451a03"/><rect x="7" y="8" width="2" height="1" fill="#451a03"/></svg>`,
+      sapphire: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="2" fill="#7dd3fc"/><rect x="3" y="4" width="10" height="3" fill="#38bdf8"/><rect x="2" y="6" width="12" height="2" fill="#0284c7"/><rect x="4" y="8" width="8" height="2" fill="#0284c7"/><rect x="6" y="10" width="4" height="2" fill="#0369a1"/><rect x="7" y="12" width="2" height="2" fill="#0369a1"/><rect x="5" y="4" width="2" height="2" fill="#ffffff"/><rect x="7" y="6" width="2" height="2" fill="#bae6fd"/></svg>`,
+      sparkles: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="14" fill="#d97706"/><rect x="1" y="7" width="14" height="2" fill="#d97706"/><rect x="5" y="5" width="6" height="6" fill="#facc15"/><rect x="7" y="6" width="2" height="4" fill="#ffffff"/><rect x="6" y="7" width="4" height="2" fill="#ffffff"/><rect x="2" y="2" width="2" height="2" fill="#f59e0b"/><rect x="12" y="12" width="2" height="2" fill="#f59e0b"/></svg>`,
+      sandal: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="4" width="3" height="6" fill="#92400e"/><rect x="4" y="7" width="6" height="3" fill="#b45309"/><rect x="5" y="8" width="7" height="2" fill="#d97706"/><rect x="2" y="10" width="12" height="3" fill="#78350f"/><rect x="3" y="12" width="10" height="1" fill="#451a03"/><rect x="5" y="6" width="2" height="1" fill="#f4b41a"/><rect x="8" y="8" width="2" height="1" fill="#f4b41a"/></svg>`,
+      tablets: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#d97706"/><rect x="7" y="0" width="2" height="1" fill="#fde047"/><rect x="2" y="4" width="5" height="1" fill="#38bdf8"/><rect x="9" y="4" width="5" height="1" fill="#38bdf8"/><rect x="1" y="5" width="6" height="10" fill="#bae6fd"/><rect x="9" y="5" width="6" height="10" fill="#bae6fd"/><rect x="2" y="7" width="4" height="1" fill="#b45309"/><rect x="2" y="9" width="4" height="1" fill="#b45309"/><rect x="2" y="11" width="4" height="1" fill="#b45309"/><rect x="2" y="13" width="4" height="1" fill="#b45309"/><rect x="10" y="7" width="4" height="1" fill="#b45309"/><rect x="10" y="9" width="4" height="1" fill="#b45309"/><rect x="10" y="11" width="4" height="1" fill="#b45309"/><rect x="10" y="13" width="4" height="1" fill="#b45309"/></svg>`,
+      bolt: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="4" height="2" fill="#d97706"/><rect x="5" y="3" width="5" height="2" fill="#facc15"/><rect x="3" y="5" width="5" height="2" fill="#facc15"/><rect x="3" y="7" width="9" height="2" fill="#f59e0b"/><rect x="7" y="9" width="5" height="2" fill="#facc15"/><rect x="6" y="11" width="4" height="2" fill="#f59e0b"/><rect x="5" y="13" width="3" height="2" fill="#b45309"/><rect x="6" y="4" width="2" height="3" fill="#ffffff"/><rect x="7" y="8" width="2" height="3" fill="#ffffff"/></svg>`,
+      medal_gold: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#ef4444"/><rect x="4" y="4" width="8" height="10" fill="#d97706"/><rect x="3" y="6" width="10" height="6" fill="#d97706"/><rect x="5" y="5" width="6" height="8" fill="#fde047"/><rect x="7" y="6" width="2" height="6" fill="#92400e"/><rect x="6" y="7" width="1" height="1" fill="#92400e"/><rect x="6" y="11" width="4" height="1" fill="#92400e"/></svg>`,
+      medal_silver: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#3b82f6"/><rect x="4" y="4" width="8" height="10" fill="#64748b"/><rect x="3" y="6" width="10" height="6" fill="#64748b"/><rect x="5" y="5" width="6" height="8" fill="#e2e8f0"/><rect x="6" y="6" width="4" height="1" fill="#334155"/><rect x="9" y="7" width="1" height="2" fill="#334155"/><rect x="6" y="9" width="4" height="1" fill="#334155"/><rect x="6" y="10" width="1" height="1" fill="#334155"/><rect x="6" y="11" width="4" height="1" fill="#334155"/></svg>`,
+      medal_bronze: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#10b981"/><rect x="4" y="4" width="8" height="10" fill="#92400e"/><rect x="3" y="6" width="10" height="6" fill="#92400e"/><rect x="5" y="5" width="6" height="8" fill="#f59e0b"/><rect x="6" y="6" width="4" height="1" fill="#451a03"/><rect x="9" y="7" width="1" height="4" fill="#451a03"/><rect x="7" y="8" width="2" height="1" fill="#451a03"/><rect x="6" y="11" width="4" height="1" fill="#451a03"/></svg>`
+    };
+
+    function pxIcon(name, size = 18, extraClass = '') {
+      const svg = PIXEL_ICONS[name];
+      if (!svg) return '';
+      const cls = extraClass ? `px-ico ${extraClass}` : 'px-ico';
+      return svg.replace('<svg ', `<svg width="${size}" height="${size}" class="${cls}" aria-hidden="true" `);
+    }
+
+    function hydratePixelIcons(root = document) {
+      root.querySelectorAll('[data-px]').forEach(el => {
+        const key = el.getAttribute('data-px');
+        const size = Number(el.getAttribute('data-px-size')) || 18;
+        const extra = el.getAttribute('data-px-class') || '';
+        const markup = pxIcon(key, size, extra);
+        if (markup) el.innerHTML = markup;
+      });
     }
 
     /* =========================================================================
        2. MULTI-PARSHA ARCHIVE DATABASE (Adults & Kids Tracks, 6 Question Types)
-          All scoring strictly uniform: 100 / 75 / 50 / 25 / 0
        ========================================================================= */
-    let CURRENT_PARSHA_ID = "vayigash";
-
     const BUILTIN_PARSHIOT = [
       {
-        id: "vayigash",
-        name: "ויגש",
-        hebrewDate: "פרשת השבוע • בראשית מ״ד–מ״ז",
+        id: 'vayigash',
+        name: 'ויגש',
+        hebrewDate: 'פרשת השבוע • בראשית מ״ד–מ״ז',
+        chumash: 'bereshit',
         isCurrent: true,
         summary: {
           adults: [
-            "הפרשה נפתחת ברגע שיא דרמטי: גביע הכסף נמצא בשקו של בנימין, ושליט מצרים דורש להשאיר אותו כעבד. יהודה מתייצב מול השליט, מתאר את כאבו של אביו הזקן יעקב ומבקש להישאר עבד במקום אחיו הצעיר.",
-            "המסירות של יהודה שוברת את חומת ההסתרה — יוסף מוציא את כל המצרים מהחדר, פורץ בבכי וחושף בפני האחים הנדהמים: 'אני יוסף, העוד אבי חי?'. הוא מרגיע אותם ומסביר כי ירידתו למצרים הייתה חלק מתוכנית ההשגחה להציל את המשפחה מהרעב.",
-            "האחים חוזרים לכנען עם בשורת החיים ועם העגלות ששלח יוסף, ורוחו של יעקב שבה לחיים. המשפחה כולה יוצאת לדרך, ובמראה הלילה בבאר שבע מבטיח ה׳ ליעקב שילווה אותו למצרים ויהפוך את צאצאיו לגוי גדול.",
-            "במצרים מתרחש המפגש המרגש בין יעקב ליוסף לאחר עשרים ושתיים שנות פרידה. יעקב מברך את פרעה, והמשפחה מתיישבת בארץ גושן הפורייה — בעוד יוסף מנהל בחוכמה את כלכלת מצרים בשנות הרעב הכבד."
+            'יהודה ניגש אל שליט מצרים בנאום אמיץ ומטלטל, ומציע להישאר עבד במקום בנימין כדי להציל את אביו יעקב מצער מוות.',
+            'יוסף אינו יכול עוד להתאפק — הוא מוציא את כל המצרים מהחדר, פורץ בבכי וחושף בפני אחיו: "אני יוסף, העוד אבי חי?".',
+            'יוסף מרגיע את אחיו ומסביר כי ההשגחה העליונה שלחה אותו לפניהם למחיה, ושולח עגלות מלכותיות להביא את יעקב וכל המשפחה למצרים.',
+            'יעקב שומע שיוסף עדיין חי, רוחו שבה אליו, והוא יורד עם שבעים נפש אל ארץ גושן שם מתאחד עם יוסף במפגש מרגש.',
+            'הרעב הכבד במצרים נמשך, ויוסף מנהל בחכמה את משק המזון והאדמות למען פרעה תוך הבטחת פרנסתם של בני ישראל בארץ גושן.'
           ],
           kids: [
-            "אחרי שגביע הכסף נמצא בשק של בנימין, יהודה עומד באומץ מול שליט מצרים ומבקש להישאר במקומו כדי לשמור על אחיו הקטן ולשמח את אבא יעקב.",
-            "יוסף מתרגש מאוד מהאהבה של האחים זה לזה, בוכה משמחה ומגלה להם את הסוד הגדול: 'אני יוסף, אחיכם!' — והם מתחבקים וסולחים על מה שקרה פעם.",
-            "יוסף שולח לאבא יעקב עגלות ומתנות כדי שיאמין שהוא באמת חי. כשיעקב רואה את העגלות, הוא שמח מאוד וכל המשפחה אורזת ונוסעת למצרים.",
-            "יעקב ויוסף נפגשים בחיבוק גדול ומרגש, ופרעה המלך נותן למשפחה בית טוב ורחב בארץ גושן, שם יש להם אוכל ומקום לצאן גם בזמן הרעב."
+            'יהודה עמד באומץ מול השליט של מצרים וביקש להישאר במקום אחיו הקטן בנימין, כדי שאבא יעקב לא יהיה עצוב.',
+            'יוסף כל כך התרגש שהוא כבר לא יכול היה להסתיר את הסוד! הוא בכה ואמר לאחים שלו: "אני יוסף אחיכם!".',
+            'יוסף חיבק את בנימין ואת כל האחים, ושלח עגלות מלאות מתנות ואוכל כדי להביא את סבא יעקב למצרים.',
+            'יעקב וכל המשפחה ירדו למצרים וגרו בארץ גושן היפה, ושם יוסף דאג להם לכל מה שהיו צריכים בזמן הרעב.'
           ]
         },
         mockLeaderboard: {
           adults: [
-            { name: "דוד כהן", steps: 700 },
-            { name: "נועה לוי", steps: 675 },
-            { name: "אביחי", steps: 625 },
-            { name: "משפחת שפירא", steps: 550 },
-            { name: "תמר מ.", steps: 475 }
+            { name: 'יעל', steps: 675, durationSec: 78 },
+            { name: 'אורי', steps: 625, durationSec: 92 },
+            { name: 'נועם', steps: 550, durationSec: 105 },
+            { name: 'דנה', steps: 475, durationSec: 118 }
           ],
           kids: [
-            { name: "איתי הגיבור", steps: 700 },
-            { name: "יעל הקטנה", steps: 650 },
-            { name: "עומר", steps: 575 },
-            { name: "שירה", steps: 500 }
+            { name: 'איתן', steps: 650, durationSec: 84 },
+            { name: 'תמר', steps: 600, durationSec: 96 },
+            { name: 'אריאל', steps: 525, durationSec: 110 }
           ]
         },
         tracks: {
           adults: [
             {
-              type: "mcq",
-              question: "מי מהאחים ניגש אל יוסף ומתחנן להישאר עבד במקומו של בנימין?",
-              options: ["ראובן", "יהודה", "לוי", "שמעון"],
-              correctIndex: 1,
-              verse: "וַיִּגַּשׁ אֵלָיו יְהוּדָה וַיֹּאמֶר בִּי אֲדֹנִי יְדַבֶּר נָא עַבְדְּךָ דָבָר בְּאָזְנֵי אֲדֹנִי",
-              source: "בראשית מ״ד, י״ח",
-              explanation: "יהודה ערב אישית בפני יעקב להחזיר את בנימין, ולכן הוא מתייצב מול שליט מצרים ומוכן להקריב את חירותו כדי להציל את אחיו."
+              type: 'mcq',
+              question: 'מי מהאחים ניגש אל יוסף ונושא את הנאום המרגש לשחרור בנימין?',
+              options: ['יהודה', 'ראובן', 'שמעון', 'לוי'],
+              correctIndex: 0,
+              verse: 'וַיִּגַּשׁ אֵלָיו יְהוּדָה וַיֹּאמֶר בִּי אֲדֹנִי יְדַבֶּר נָא עַבְדְּךָ דָבָר בְּאָזְנֵי אֲדֹנִי',
+              source: 'בראשית מ״ד, י״ח',
+              explanation: 'יהודה, שלקח אחריות וערב אישית לבנימין בפני יעקב, מתייצב מול שליט מצרים ומוכן להיות עבד במקומו.'
             },
             {
-              type: "numeric",
-              question: "כמה נפשות מנתה משפחת יעקב בסך הכול בבואה למצרים?",
+              type: 'numeric',
+              question: 'כמה נפשות מבית יעקב באו בסך הכול למצרים (כולל יוסף ושני בניו)?',
               answer: 70,
-              closeRange: 10,
-              midRange: 25,
-              verse: "כָּל הַנֶּפֶשׁ לְבֵית יַעֲקֹב הַבָּאָה מִצְרַיְמָה שִׁבְעִים",
-              source: "בראשית מ״ו, כ״ז",
-              explanation: "התורה מפרטת את שמות צאצאי יעקב שירדו למצרים ומסכמת את המניין ב-70 נפש (כולל יוסף ושני בניו)."
+              closeRange: 5,
+              midRange: 15,
+              verse: 'כָּל הַנֶּפֶשׁ לְבֵית יַעֲקֹב הַבָּאָה מִצְרַיְמָה שִׁבְעִים',
+              source: 'בראשית מ״ו, כ״ז',
+              explanation: 'שישים ושש נפש באו עם יעקב, ובתוספת יעקב, יוסף, מנשה ואפרים — מניין כל בית יעקב הוא שבעים נפש.'
             },
             {
-              type: "tf",
-              question: "נכון או לא נכון? סמנו על כל אחד מ-4 ההיגדים בפרשת ויגש:",
+              type: 'tf',
+              question: 'נכון או לא נכון — סמנו על כל אחד מ-4 ההיגדים מפרשת ויגש:',
               statements: [
-                { text: "יוסף שלח לאביו יעקב עגלות כסימן שהוא חי", isTrue: true },
-                { text: "בני ישראל התיישבו בבירת מצרים ליד ארמון פרעה", isTrue: false },
-                { text: "יעקב ברך את פרעה כשנכנס לפניו", isTrue: true },
-                { text: "יוסף גבה מס של עשירית (10%) מיבול המצרים", isTrue: false }
+                { text: 'יוסף הוציא את כל המצרים מהחדר לפני שהתוודע לאחיו', isTrue: true },
+                { text: 'יוסף שלח לבנימין חמש חליפות שמלות ושלוש מאות כסף', isTrue: true },
+                { text: 'יעקב אמר לפרעה ששנות חייו היו רבות וטובות מאוד', isTrue: false },
+                { text: 'יוסף הקצה למשפחתו את ארץ גושן למגורים', isTrue: true }
               ],
-              verse: "וַיְבָרֶךְ יַעֲקֹב אֶת פַּרְעֹה וַיֵּצֵא מִלִּפְנֵי פַּרְעֹה",
-              source: "בראשית מ״ז, י׳",
-              explanation: "יוסף שלח עגלות, יעקב בירך את פרעה, המשפחה התיישבה בארץ גושן (ולא ליד הארמון), והמס שקבע יוסף היה חמישית (20%)."
+              verse: 'וַיֹּאמֶר יוֹסֵף הוֹצִיאוּ כָל אִישׁ מֵעָלָי וְלֹא עָמַד אִישׁ אִתּוֹ בְּהִתְוַדַּע יוֹסֵף אֶל אֶחָיו',
+              source: 'בראשית מ״ה, א׳',
+              explanation: 'יעקב דווקא השיב לפרעה "מעט ורעים היו ימי שני חיי". שאר שלושת ההיגדים מדויקים לחלוטין.'
             },
             {
-              type: "match",
-              question: "התאימו כל דמות בפרשה לפעולה או לתפקיד שלה:",
+              type: 'match',
+              question: 'חברו בין הדמות או המושג בפרשה לבין ההקשר המדויק שלו:',
               pairs: [
-                { right: "יהודה", left: "נשלח לפני יעקב להורות גושנה" },
-                { right: "יוסף", left: "קנה את אדמות מצרים לפרעה" },
-                { right: "בנימין", left: "קיבל חמש חליפות שמלות" },
-                { right: "יעקב", left: "השיב לפרעה כי הוא בן 130" }
+                { right: 'באר שבע', left: 'מקום הזבחים של יעקב והתגלות ה׳ בלילה' },
+                { right: 'ארץ גושן', left: 'האזור הפורה שניתן למשפחת יעקב במצרים' },
+                { right: 'עגלות', left: 'הרמז ששלח יוסף ליעקב והשיב את רוחו' },
+                { right: 'חמישית', left: 'חלק התבואה שהמצרים התחייבו לתת לפרעה' }
               ],
-              verse: "וְאֶת יְהוּדָה שָׁלַח לְפָנָיו אֶל יוֹסֵף לְהוֹרֹת לְפָנָיו גֹּשְׁנָה",
-              source: "בראשית מ״ו, כ״ח",
-              explanation: "יהודה נשלח להכין את מקום המגורים בגושן, בנימין קיבל 300 כסף וחמש חליפות שמלות, ויעקב התייצב לפני פרעה בגיל 130."
+              verse: 'וַיַּרְא אֶת הָעֲגָלוֹת אֲשֶׁר שָׁלַח יוֹסֵף לָשֵׂאת אֹתוֹ וַתְּחִי רוּחַ יַעֲקֹב אֲבִיהֶם',
+              source: 'בראשית מ״ה, כ״ז',
+              explanation: 'חז״ל מסבירים כי העגלות הזכירו ליעקב את פרשת עגלה ערופה שבה עסק עם יוסף לפני שנפרדו.'
             },
             {
-              type: "fill",
-              question: "השלימו את המילה החסרה בפסוק המפורסם של יוסף לאחיו:",
-              verseTemplate: "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף _____ אָבִי חָי",
-              options: ["הַאִם", "הַעוֹד", "מָתַי", "אַיֵּה"],
-              correctIndex: 1,
-              verse: "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף הַעוֹד אָבִי חָי",
-              source: "בראשית מ״ה, ג׳",
-              explanation: "זהו רגע השיא של הפרשה — האחים נבהלים מפניו ואינם מסוגלים לענות כשהוא חושף את זהותו האמיתית."
+              type: 'fill',
+              question: 'השלימו את המילה החסרה בדברי יוסף המרגיעים לאחיו:',
+              verseTemplate: 'כִּי לְ_____ שְׁלָחַנִי אֱלֹהִים לִפְנֵיכֶם',
+              options: ['מִחְיָה', 'מְלוּכָה', 'שָׁלוֹם', 'גְּדוּלָּה'],
+              correctIndex: 0,
+              verse: 'וְעַתָּה אַל תֵּעָצְבוּ וְאַל יִחַר בְּעֵינֵיכֶם כִּי מְכַרְתֶּם אֹתִי הֵנָּה כִּי לְמִחְיָה שְׁלָחַנִי אֱלֹהִים לִפְנֵיכֶם',
+              source: 'בראשית מ״ה, ה׳',
+              explanation: 'יוסף מרים את המבט מעבר לכאב האישי ומזהה את יד ההשגחה שדאגה למזון ומחיה למשפחה כולה.'
             },
             {
-              type: "order",
-              question: "סדרו את האירועים בפרשת ויגש מהראשון (1) לאחרון (4) לפי סדר הלחיצה:",
+              type: 'order',
+              question: 'סדרו את 4 האירועים המרכזיים בפרשת ויגש לפי סדר התרחשותם:',
               items: [
-                "יהודה נושא את נאום התחנונים שלו",
-                "יוסף מתוודע לאחיו ואומר 'אני יוסף'",
-                "יעקב ומשפחתו יורדים למצרים",
-                "יוסף מושיב את משפחתו בארץ גושן"
+                'יהודה נושא את נאומו ומבקש להישאר עבד במקום בנימין',
+                'יוסף מתוודע לאחיו ומחבק את בנימין בבכי',
+                'יעקב זובח זבחים בבאר שבע ויורד עם ביתו למצרים',
+                'יעקב מברך את פרעה ומתיישב עם משפחתו בארץ גושן'
               ],
-              verse: "בְּמֵיטַב הָאָרֶץ הוֹשֵׁב אֶת אָבִיךָ וְאֶת אַחֶיךָ יֵשְׁבוּ בְּאֶרֶץ גֹּשֶׁן",
-              source: "בראשית מ״ז, ו׳",
-              explanation: "נאומו של יהודה פותח את ההתגלות של יוסף, לאחריה יורדת כל המשפחה למצרים ומתיישבת בארץ גושן."
+              verse: 'וַיְבָרֶךְ יַעֲקֹב אֶת פַּרְעֹה וַיֵּצֵא מִלִּפְנֵי פַרְעֹה',
+              source: 'בראשית מ״ז, י׳',
+              explanation: 'הפרשה נפתחת בנאום יהודה, ממשיכה בהתוודעות יוסף, ירידת יעקב דרך באר שבע, ומסתיימת בברכת פרעה וההתיישבות בגושן.'
             },
             {
-              type: "numeric",
-              question: "בן כמה היה יעקב כשעמד לפני פרעה ונשאל 'כמה ימי שני חייך'?",
-              answer: 130,
-              closeRange: 15,
-              midRange: 30,
-              verse: "וַיֹּאמֶר יַעֲקֹב אֶל פַּרְעֹה יְמֵי שְׁנֵי מְגוּרַי שְׁלֹשִׁים וּמְאַת שָׁנָה",
-              source: "בראשית מ״ז, ט׳",
-              explanation: "יעקב עונה לפרעה שהוא בן 130 שנה ומציין שימי חייו היו מלאי תלאות לעומת אבותיו."
+              type: 'mcq',
+              question: 'בן כמה היה יעקב אבינו כשעמד לפני פרעה מלך מצרים?',
+              options: ['120 שנה', '130 שנה', '147 שנה', '110 שנה'],
+              correctIndex: 1,
+              verse: 'וַיֹּאמֶר יַעֲקֹב אֶל פַּרְעֹה יְמֵי שְׁנֵי מְגוּרַי שְׁלֹשִׁים וּמְאַת שָׁנָה',
+              source: 'בראשית מ״ז, ט׳',
+              explanation: 'יעקב הגיע למצרים בגיל 130 וחי שם עוד 17 שנה עד פטירתו בגיל 147.'
             }
           ],
           kids: [
             {
-              type: "mcq",
-              question: "מי מהאחים עמד באומץ מול יוסף כדי להגן על בנימין?",
-              options: ["יהודה", "דן", "אשר", "זבולון"],
+              type: 'mcq',
+              question: 'מי מהאחים עמד באומץ מול יוסף וביקש להישאר במקומו של בנימין?',
+              options: ['יהודה', 'ראובן', 'דן', 'גד'],
               correctIndex: 0,
-              verse: "וַיִּגַּשׁ אֵלָיו יְהוּדָה",
-              source: "בראשית מ״ד, י״ח",
-              explanation: "יהודה הבטיח לאבא יעקב לשמור על בנימין, ולכן הוא ניגש באומץ וביקש להישאר במקומו."
+              verse: 'וַיִּגַּשׁ אֵלָיו יְהוּדָה וַיֹּאמֶר בִּי אֲדֹנִי',
+              source: 'בראשית מ״ד, י״ח',
+              explanation: 'יהודה הבטיח לאבא יעקב שישמור על בנימין, ولכן היה מוכן אפילו להישאר עבד במקומו.'
             },
             {
-              type: "fill",
-              question: "השלימו את המשפט המרגש שאמר יוסף לאחיו:",
-              verseTemplate: "אֲנִי יוֹסֵף, הַעוֹד _____ חָי?",
-              options: ["אֲחִי", "אָבִי", "בְּנִי", "דּוֹדִי"],
-              correctIndex: 1,
-              verse: "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף הַעוֹד אָבִי חָי",
-              source: "בראשית מ״ה, ג׳",
-              explanation: "הדבר הראשון שיוסף רצה לדעת אחרי שגילה לאחיו מי הוא — האם אבא יעקב עדיין חי ובריא."
-            },
-            {
-              type: "mcq",
-              question: "מה שלח יוסף לאבא יעקב כדי שישמח ויאמין שהוא באמת חי?",
-              options: ["עגלות גדולות", "ספינה", "ארמון זהב", "חליל"],
+              type: 'fill',
+              question: 'השלימו את המשפט המרגש שאמר יוסף לאחיו:',
+              verseTemplate: 'אֲנִי _____ הַעוֹד אָבִי חָי',
+              options: ['יוֹסֵף', 'בִּנְיָמִין', 'מֹשֶׁה', 'יַעֲקֹב'],
               correctIndex: 0,
-              verse: "וַיַּרְא אֶת הָעֲגָלוֹת אֲשֶׁר שָׁלַח יוֹסֵף",
-              source: "בראשית מ״ה, כ״ז",
-              explanation: "כשיעקב ראה את העגלות ששלח יוסף, הוא התרגש מאוד וידע שבנו האהוב באמת חי במצרים."
+              verse: 'וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף הַעוֹד אָבִי חָי',
+              source: 'בראשית מ״ה, ג׳',
+              explanation: 'מיד כשיוסף גילה את הסוד לאחיו, הדבר הראשון ששאל היה מה שלום אבא יעקב!'
             },
             {
-              type: "tf",
-              question: "נכון או לא נכון על פרשת ויגש?",
+              type: 'tf',
+              question: 'נכון או לא נכון על הסיפור של פרשת ויגש:',
               statements: [
-                { text: "יוסף חיבק ובכה מהתרגשות כשפגש את אחיו", isTrue: true },
-                { text: "יעקב סירב לרדת למצרים לפגוש את יוסף", isTrue: false },
-                { text: "יוסף ואבא יעקב נפגשו ובכו משמחה", isTrue: true },
-                { text: "האחים היו דייגים בים", isTrue: false }
+                { text: 'יוסף כעס על אחיו ושלח אותם לכלא', isTrue: false },
+                { text: 'יוסף חיבק את אחיו הקטן בנימין ובכה מהתרגשות', isTrue: true },
+                { text: 'יוסף שלח עגלות כדי להביא את יעקב למצרים', isTrue: true },
+                { text: 'יעקב ומשפחתו הלכו לגור בארץ גושן', isTrue: true }
               ],
-              verse: "וַיִּפֹּל עַל צַוָּארָיו וַיֵּבְךְּ עַל צַוָּארָיו עוֹד",
-              source: "בראשית מ״ו, כ״ט",
-              explanation: "המפגש בין יוסף לאחיו ולאביו יעקב היה מרגש מאוד, והאחים היו רועי צאן בארץ גושן."
+              verse: 'וַיִּפֹּל עַל צַוְּארֵי בִנְיָמִן אָחִיו וַיֵּבְךְּ',
+              source: 'בראשית מ״ה, י״ד',
+              explanation: 'יוסף סלח לאחיו מכל הלב, חיבק אותם ודאג להביא את כל המשפחה לארץ גושן.'
             },
             {
-              type: "numeric",
-              question: "כמה אנשים היו במשפחת יעקב כשבאו למצרים?",
-              answer: 70,
-              closeRange: 15,
-              midRange: 30,
-              verse: "כָּל הַנֶּפֶשׁ לְבֵית יַעֲקֹב הַבָּאָה מִצְרַיְמָה שִׁבְעִים",
-              source: "בראשית מ״ו, כ״ז",
-              explanation: "כל משפחת יעקב יחד מנתה 70 אנשים כשהגיעו לגור במצרים."
+              type: 'numeric',
+              question: 'כמה שנות רעב נשארו עוד במצרים כשיוסף התגלה לאחיו?',
+              answer: 5,
+              closeRange: 1,
+              midRange: 2,
+              verse: 'כִּי זֶה שְׁנָתַיִם הָרָעָב בְּקֶרֶב הָאָרֶץ וְעוֹד חָמֵשׁ שָׁנִים אֲשֶׁר אֵין חָרִישׁ וְקָצִיר',
+              source: 'בראשית מ״ה, ו׳',
+              explanation: 'עברו רק שנתיים מתוך שבע שנות הרעב, ונשארו עוד 5 שנים קשות.'
             },
             {
-              type: "match",
-              question: "חברו בין הדמות למה ששייך לה:",
+              type: 'match',
+              question: 'התאימו בין כל פריט או מקום בפרשה לבין הסיפור שלו:',
               pairs: [
-                { right: "יוסף", left: "השליט של מצרים" },
-                { right: "יעקב", left: "אבא של כל האחים" },
-                { right: "ארץ גושן", left: "המקום שבו גרו בני ישראל" },
-                { right: "פרעה", left: "מלך מצרים" }
+                { right: 'יהודה', left: 'דיבר באומץ להציל את בנימין' },
+                { right: 'יוסף', left: 'התגלה לאחיו וסלח להם' },
+                { right: 'העגלות', left: 'שימחו את יעקב כשהבין שיוסף חי' },
+                { right: 'ארץ גושן', left: 'המקום היפה שבו גרה המשפחה במצרים' }
               ],
-              verse: "וַיֹּשֶׁב יוֹסֵף אֶת אָבִיו וְאֶת אֶחָיו בְּאֶרֶץ גֹּשֶׁן",
-              source: "בראשית מ״ז, י״א",
-              explanation: "פרעה המלך ויוסף השליט דאגו לאבא יעקב ולכל המשפחה לבית טוב ורחב בארץ גושן."
+              verse: 'וַתְּחִי רוּחַ יַעֲקֹב אֲבִיהֶם',
+              source: 'בראשית מ״ה, כ״ז',
+              explanation: 'כשיעקב ראה את העגלות שיוסף שלח, הוא התמלא שמחה והאמין שיוסף באמת חי.'
             },
             {
-              type: "order",
-              question: "סדרו את הסיפור מההתחלה (1) ועד הסוף (4):",
+              type: 'order',
+              question: 'סדרו את סיפור הפרשה מההתחלה ועד הסוף:',
               items: [
-                "יהודה מבקש לשחרר את בנימין",
-                "יוסף מגלה לאחים שהוא אחיהם",
-                "יעקב רואה את העגלות ושמח",
-                "כל המשפחה עוברת לגור בארץ גושן"
+                'יהודה מבקש מהשליט לשחרר את בנימין',
+                'יוסף מגלה לאחים: "אני יוסף!"',
+                'האחים חוזרים ומספרים ליעקב שיוסף חי',
+                'יעקב ויוסף נפגשים ומתחבקים במצרים'
               ],
-              verse: "וַיֵּשֶׁב יִשְׂרָאֵל בְּאֶרֶץ מִצְרַיִם בְּאֶרֶץ גֹּשֶׁן",
-              source: "בראשית מ״ז, כ״ז",
-              explanation: "כך נגמרת הפרידה הארוכה וכל משפחת יעקב מתאחדת מחדש בארץ גושן."
+              verse: 'וַיֵּרָא אֵלָיו וַיִּפֹּל עַל צַוָּארָיו וַיֵּבְךְּ עַל צַוָּארָיו עוֹד',
+              source: 'בראשית מ״ו, כ״ט',
+              explanation: 'איזה סוף מרגש! אחרי 22 שנה שבהן לא התראו, יעקב ויוסף שוב יחד.'
+            },
+            {
+              type: 'mcq',
+              question: 'מה עשה יעקב כשהגיע לפגוש את פרעה מלך מצרים?',
+              options: ['ברך את פרעה', 'נתן לו כתר', 'ביקש ממנו סוסים', 'חזר מיד הביתה'],
+              correctIndex: 0,
+              verse: 'וַיְבָרֶךְ יַעֲקֹב אֶת פַּרְעֹה',
+              source: 'בראשית מ״ז, ז׳',
+              explanation: 'יעקב בירך את פרעה שהנילוס יעלה וישקה את הארץ, ובאמת בזכותו הרעב פסק מוקדם יותר!'
             }
           ]
         }
       },
       {
-        id: "miketz",
-        name: "מקץ",
-        hebrewDate: "ארכיון • בראשית מ״א–מ״ד",
+        id: 'miketz',
+        name: 'מקץ',
+        hebrewDate: 'ארכיון • בראשית מ״א–מ״ד',
+        chumash: 'bereshit',
         isCurrent: false,
         summary: {
           adults: [
-            "מקץ שנתיים שבהן יוסף עדיין בבית הסוהר, חולם פרעה שני חלומות מטרידים על פרות ועל שיבולים שאיש מחרטומי מצרים אינו מצליח לפתור. שר המשקים נזכר ביוסף, ויוסף מובא במהירות מן הבור אל ארמון המלך.",
-            "יוסף פותר את החלומות ומבשר כי לפני מצרים שבע שנות שובע אדירות ואחריהן שבע שנות רעב כבד, ומציע למנות אדם חכם שיצבור תבואה. פרעה מתפעל מחוכמתו וממנה את יוסף עצמו למשנה למלך מצרים.",
-            "כאשר הרעב מתפשט גם לארץ כנען, יורדים עשרת אחי יוסף למצרים לקנות אוכל. יוסף מזהה אותם מיד, אך הם אינם מזהים אותו; הוא בוחן את נאמנותם, מדבר איתם קשות ודורש שיביאו בפעם הבאה את אחיהם הצעיר בנימין.",
-            "במסע השני מגיעים האחים עם בנימין ומתארחים בסעודה מפוארת בבית יוסף. בבוקר היציאה מטמין יוסף את גביע הכסף בשקו של בנימין, והפרשה מסתיימת במתח רב כשהאחים נאלצים לשוב אל הארמון."
+            'מקץ שנתיים לחלום שר המשקים, פרעה חולם שני חלומות מסתוריים על שבע פרות ושבע שיבולים — ואף חרטום אינו מצליח לפתור אותם.',
+            'יוסף מוזעק מבית הסוהר, פותר את החלומות כשבע שנות שובע שאחריהן שבע שנות רעב, ומתמנה למשנה למלך מצרים ("צפנת פענח").',
+            'כשהרעב מגיע לארץ כנען, עשרת אחי יוסף יורדים לשבור בר במצרים. יוסף מכיר אותם אך מתנכר אליהם, מאשים אותם בריגול ואוסר את שמעון.',
+            'האחים נאלצים להביא בפעם השנייה את בנימין. יוסף עורך להם סעודה מלכותית, אך מטמין את גביע הכסף שלו באמתחת בנימין כדי להעמיד את אחוותם במבחן.'
           ],
           kids: [
-            "פרעה מלך מצרים חולם שני חלומות מוזרים על פרות שמנות ורזות ועל שיבולים, ואף אחד בארמון לא מצליח להסביר מה הם אומרים — עד ששר המשקים נזכר ביוסף החכם.",
-            "יוסף מסביר לפרעה שיהיו שבע שנים עם המון אוכל ואז שבע שנים של רעב, ופרעה שמח כל כך שהוא ממנה את יוסף להיות השליט הגדול של מצרים!",
-            "כשמתחיל הרעב, האחים של יוסף מגיעים למצרים לקנות אוכל. יוסף מזהה אותם מיד, אבל הם לא מזהים שהוא אחיהם, והוא מבקש שיביאו אליו את בנימין האח הקטן.",
-            "האחים חוזרים עם בנימין ואוכלים יחד ארוחה חגיגית, ואז יוסף מעמיד אותם במבחן מיוחד עם גביע הכסף כדי לבדוק אם הם שומרים על בנימין."
+            'פרעה מלך מצרים חלם שני חלומות מוזרים על פרות רזות ושמנות ועל שיבולים, ולא הבין מה הם אומרים.',
+            'יוסף יצא מבית הסוהר, פתר לפרעה את החלומות בחכמה והפך למשנה למלך של כל מצרים!',
+            'כשהתחיל הרעב, האחים של יוסף באו לקנות אוכל. יוסף הכיר אותם, אבל הם לא זיהו אותו.',
+            'בפעם השנייה הם הביאו גם את בנימין הקטן, ויוסף החביא את גביע הכסף שלו בשק של בנימין כדי לבדוק אם האחים השתנו ושומרים עליו.'
           ]
         },
         mockLeaderboard: {
           adults: [
-            { name: "יונתן", steps: 675 },
-            { name: "מיכל א.", steps: 625 },
-            { name: "רועי", steps: 550 },
-            { name: "הדס", steps: 475 }
+            { name: 'איתמר', steps: 650, durationSec: 86 },
+            { name: 'שירה', steps: 575, durationSec: 98 },
+            { name: 'יונתן', steps: 500, durationSec: 112 }
           ],
           kids: [
-            { name: "נועם", steps: 650 },
-            { name: "מאיה", steps: 600 },
-            { name: "אורי", steps: 525 }
+            { name: 'נועה', steps: 625, durationSec: 90 },
+            { name: 'עידו', steps: 550, durationSec: 104 }
           ]
         },
         tracks: {
           adults: [
             {
-              type: "numeric",
-              question: "כמה שנים של רעב וכמה שנים של שובע יחד ניבא יוסף בפתרון חלומות פרעה?",
-              answer: 14,
-              closeRange: 3,
-              midRange: 6,
-              verse: "שֶׁבַע שְׁנֵי שָׂבָע ... וְקָמוּ שֶׁבַע שְׁנֵי רָעָב אַחֲרֵיהֶן",
-              source: "בראשית מ״א, כ״ט–ל׳",
-              explanation: "שבע שנים של שובע גדול ושבע שנים של רעב כבד — 14 שנים בסך הכול."
+              type: 'mcq',
+              question: 'איזה שם מצרי העניק פרעה ליוסף כשמינה אותו למשנה למלך?',
+              options: ['צפנת פענח', 'פוטיפרע', 'אברך', 'רעמסס'],
+              correctIndex: 0,
+              verse: 'וַיִּקְרָא פַרְעֹה שֵׁם יוֹסֵף צָפְנַת פַּעְנֵחַ',
+              source: 'בראשית מ״א, מ״ה',
+              explanation: 'צפנת פענח פירושו "מגלה צפונות ונסתרות" — על שום פתרון החלומות הנבואי של יוסף.'
             },
             {
-              type: "mcq",
-              question: "מה היה שמו המצרי שנתן פרעה ליוסף לאחר שמינה אותו למשנה למלך?",
-              options: ["פוטיפרע", "צפנת פענח", "אברך", "רעמסס"],
-              correctIndex: 1,
-              verse: "וַיִּקְרָא פַרְעֹה שֵׁם יוֹסֵף צָפְנַת פַּעְנֵחַ",
-              source: "בראשית מ״א, מ״ה",
-              explanation: "צפנת פענח — שפירושו לפי רש״י 'מפרש הצפונות', על שם חוכמתו בפתרון חלומות."
-            },
-            {
-              type: "tf",
-              question: "נכון או לא נכון על פרשת מקץ?",
-              statements: [
-                { text: "פרעה חלם על 7 פרות ועל 7 שיבולים", isTrue: true },
-                { text: "יוסף קרא לבנו הבכור אפרים ולשני מנשה", isTrue: false },
-                { text: "שמעון נאסר במצרים עד שהאחים יביאו את בנימין", isTrue: true },
-                { text: "גביע הכסף של יוסף נמצא באמתחתו של יהודה", isTrue: false }
-              ],
-              verse: "וַיִּקְרָא יוֹסֵף אֶת שֵׁם הַבְּכוֹר מְנַשֶּׁה ... וְאֵת שֵׁם הַשֵּׁנִי קָרָא אֶפְרָיִם",
-              source: "בראשית מ״א, נ״א–נ״ב",
-              explanation: "מנשה היה הבכור ואפרים השני, וגביע הכסף הוטמן באמתחתו של בנימין."
-            },
-            {
-              type: "match",
-              question: "התאימו בין החפץ או הדמות למשמעותם בפרשת מקץ:",
-              pairs: [
-                { right: "גביע הכסף", left: "הוטמן בשק של בנימין" },
-                { right: "שמעון", left: "נשאר כבן ערובה במצרים" },
-                { right: "מנשה", left: "בנו הבכור של יוסף" },
-                { right: "שר המשקים", left: "נזכר ביוסף אחרי שנתיים" }
-              ],
-              verse: "וַיְדַבֵּר שַׂר הַמַּשְׁקִים אֶת פַּרְעֹה לֵאמֹר אֶת חֲטָאַי אֲנִי מַזְכִּיר הַיּוֹם",
-              source: "בראשית מ״א, ט׳",
-              explanation: "שר המשקים נזכר ביוסף לאחר שנתיים מלאות ופתח את הדרך לעלייתו לגדולה."
-            },
-            {
-              type: "numeric",
-              question: "בן כמה היה יוסף כשעמד לפני פרעה ומונה למשנה למלך מצרים?",
+              type: 'numeric',
+              question: 'בן כמה היה יוסף כשעמד לפני פרעה ופתר את חלומותיו?',
               answer: 30,
-              closeRange: 5,
-              midRange: 12,
-              verse: "וְיוֹסֵף בֶּן שְׁלֹשִׁים שָׁנָה בְּעָמְדוֹ לִפְנֵי פַּרְעֹה מֶלֶךְ מִצְרָיִם",
-              source: "בראשית מ״א, מ״ו",
-              explanation: "יוסף נמכר בגיל 17, ולאחר 13 שנות עבדות ומאסר עלה לגדולה בדיוק בגיל 30."
+              closeRange: 3,
+              midRange: 7,
+              verse: 'וְיוֹסֵף בֶּן שְׁלֹשִׁים שָׁנָה בְּעָמְדוֹ לִפְנֵי פַרְעֹה מֶלֶךְ מִצְרָיִם',
+              source: 'בראשית מ״א, מ״ו',
+              explanation: 'יוסף נמכר בגיל 17, עבד ושהה בבור 13 שנה, ועלה לגדולה בגיל 30.'
             },
             {
-              type: "order",
-              question: "סדרו את האירועים בפרשת מקץ מהראשון (1) לאחרון (4):",
-              items: [
-                "פרעה חולם על הפרות והשיבולים",
-                "יוסף ממונה למשנה למלך מצרים",
-                "האחים יורדים למצרים לשבור אוכל",
-                "גביע הכסף נמצא בשק של בנימין"
+              type: 'tf',
+              question: 'נכון או לא נכון — בדקו את הפרטים בפרשת מקץ:',
+              statements: [
+                { text: 'יוסף קרא לבכורו מנשה ולבנו השני אפרים', isTrue: true },
+                { text: 'שמעון הוא האח שנשאר אסור במצרים עד בוא בנימין', isTrue: true },
+                { text: 'בסעודה אצל יוסף קיבל בנימין מנה כפולה בדיוק משאר האחים', isTrue: false },
+                { text: 'גביע הכסף של יוסף נמצא באמתחתו של בנימין', isTrue: true }
               ],
-              verse: "וַיִּמָּצֵא הַגָּבִיעַ בְּאַמְתַּחַת בִּנְיָמִן",
-              source: "בראשית מ״ד, י״ב",
-              explanation: "פתרון החלומות מוביל למינוי יוסף, הרעב מביא את האחים למצרים, והפרשה מסתיימת במתח של גביע הכסף."
+              verse: 'וַתֵּרֶב מַשְׂאַת בִּנְיָמִן מִמַּשְׂאֹת כֻּלָּם חָמֵשׁ יָדוֹת',
+              source: 'בראשית מ״ג, ל״ד',
+              explanation: 'בנימין קיבל פי חמישה (חמש ידות) משאר האחים, לא פי שניים!'
             },
             {
-              type: "mcq",
-              question: "פי כמה גדולה הייתה מנת האוכל שנתן יוסף לבנימין בסעודה לעומת אחיו?",
-              options: ["פי שניים", "פי שלושה", "פי חמישה", "פי שבעה"],
-              correctIndex: 2,
-              verse: "וַתֵּרֶב מַשְׂאַת בִּנְיָמִן מִמַּשְׂאֹת כֻּלָּם חָמֵשׁ יָדוֹת",
-              source: "בראשית מ״ג, ל״ד",
-              explanation: "יוסף העניק לבנימין מנה גדולה פי חמישה כדי לבחון האם האחים מקנאים בו כפי שקינאו ביוסף."
+              type: 'match',
+              question: 'חברו בין הדמות או הסמל לבין חלקו בפרשת מקץ:',
+              pairs: [
+                { right: 'אסנת', left: 'אשת יוסף ובת פוטיפרע כהן און' },
+                { right: 'מנשה', left: 'הבן הבכור שנקרא על שם שכחת העמל' },
+                { right: 'אפרים', left: 'הבן השני שנקרא על פריון בארץ העוני' },
+                { right: 'שמעון', left: 'האח שנאסר במצרים כעירבון לבנימין' }
+              ],
+              verse: 'וַיִּקְרָא יוֹסֵף אֶת שֵׁם הַבְּכוֹר מְנַשֶּׁה... וְאֵת שֵׁם הַשֵּׁנִי קָרָא אֶפְרָיִם',
+              source: 'בראשית מ״א, נ״א–נ״ב',
+              explanation: 'שמות בני יוסף משקפים את המסע שלו מכאב ההשכחה אל צמיחה ושגשוג.'
+            },
+            {
+              type: 'fill',
+              question: 'השלימו את תשובת הענווה של יוסף לפרעה:',
+              verseTemplate: 'בִּלְעָדָי _____ יַעֲנֶה אֶת שְׁלוֹם פַּרְעֹה',
+              options: ['אֱלֹהִים', 'הַמֶּלֶךְ', 'חֲלוֹמְךָ', 'הַנָּבִיא'],
+              correctIndex: 0,
+              verse: 'וַיַּעַן יוֹסֵף אֶת פַּרְעֹה לֵאמֹר בִּלְעָדָי אֱלֹהִים יַעֲנֶה אֶת שְׁלוֹם פַּרְעֹה',
+              source: 'בראשית מ״א, ט״ז',
+              explanation: 'יוסף אינו מייחס את החכמה לעצמו אלא מכריז מיד שהפתרון הוא מאת ה׳.'
+            },
+            {
+              type: 'order',
+              question: 'סדרו את 4 שלבי העלילה בפרשת מקץ לפי הסדר:',
+              items: [
+                'פרעה חולם על שבע הפרות ושבע השיבולים',
+                'יוסף פותר את החלומות ומתמנה למשנה למלך',
+                'עשרת האחים יורדים למצרים ושמעון נאסר',
+                'האחים חוזרים עם בנימין וגביע הכסף נמצא בשקו'
+              ],
+              verse: 'וַיִּמָּצֵא הַגָּבִיעַ בְּאַמְתַּחַת בִּנְיָמִן',
+              source: 'בראשית מ״ד, י״ב',
+              explanation: 'פרשת מקץ מסתיימת ברגע שיא מותח במיוחד — בדיוק לפני נאום יהודה בפתיחת פרשת ויגש.'
+            },
+            {
+              type: 'mcq',
+              question: 'מה אמר יוסף לאחים כדי להצדיק את המעצר והחקירה בפגישה הראשונה?',
+              options: ['שאתם מרגלים לראות את ערוות הארץ', 'שגנבתם תבואה מהאוצר', 'שלא שילמתם מס לפרעה', 'שבאתם למכור סחורה אסורה'],
+              correctIndex: 0,
+              verse: 'וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם',
+              source: 'בראשית מ״ב, ט׳',
+              explanation: 'האשמת הריגול אילצה את האחים לספר על משפחתם, על אביהם ועל אחיהם הקטן בנימין.'
             }
           ],
           kids: [
             {
-              type: "mcq",
-              question: "על אילו בעלי חיים חלם פרעה בחלום הראשון שלו?",
-              options: ["פרות", "אריות", "גמלים", "סוסים"],
+              type: 'mcq',
+              question: 'על מה חלם פרעה מלך מצרים בשני החלומות שלו?',
+              options: ['פרות ושיבולים', 'כוכבים ושמש', 'אריות ונשרים', 'דגים וספינות'],
               correctIndex: 0,
-              verse: "וְהִנֵּה מִן הַיְאֹר עֹלֹת שֶׁבַע פָּרוֹת",
-              source: "בראשית מ״א, ב׳",
-              explanation: "פרעה חלם על שבע פרות שמנות ויפות ואחריהן שבע פרות רזות שבלעו אותן."
+              verse: 'וַתֹּאכַלְנָה הַפָּרוֹת רָעוֹת הַמַּרְאֶה וְדַקֹּת הַבָּשָׂר אֵת שֶׁבַע הַפָּרוֹת יְפֹת הַמַּרְאֶה',
+              source: 'בראשית מ״א, ד׳',
+              explanation: 'פרעה חלם על 7 פרות שמנות ו-7 רזות, ואחר כך על 7 שיבולים מלאות ו-7 דקות.'
             },
             {
-              type: "numeric",
-              question: "כמה פרות שמנות וכמה פרות רזות ראה פרעה בכל קבוצה?",
+              type: 'numeric',
+              question: 'כמה שנות שובע היו אמורות להיות במצרים לפי הפתרון של יוסף?',
               answer: 7,
-              closeRange: 2,
-              midRange: 4,
-              verse: "שֶׁבַע פָּרוֹת יְפוֹת מַרְאֶה וּבְרִיאֹת בָּשָׂר",
-              source: "בראשית מ״א, ב׳",
-              explanation: "המספר 7 חזר גם בפרות וגם בשיבולים וסימל שבע שנות שובע ושבע שנות רעב."
+              closeRange: 1,
+              midRange: 2,
+              verse: 'הִנֵּה שֶׁבַע שָׁנִים בָּאוֹת שָׂבָע גָּדוֹל בְּכָל אֶרֶץ מִצְרָיִם',
+              source: 'בראשית מ״א, כ״ט',
+              explanation: 'שבע שנות שובע ושפע, ואחריהן שבע שנות רעב כבד.'
             },
             {
-              type: "tf",
-              question: "נכון או לא נכון על יוסף ופרעה?",
+              type: 'tf',
+              question: 'נכון או לא נכון על יוסף ואחיו בפרשת מקץ:',
               statements: [
-                { text: "יוסף הצליח לפתור את החלומות של פרעה", isTrue: true },
-                { text: "פרעה מינה את יוסף לשליט על מצרים", isTrue: true },
-                { text: "האחים זיהו את יוסף מיד כשראו אותו", isTrue: false },
-                { text: "יוסף שם את גביע הכסף בשק של בנימין", isTrue: true }
+                { text: 'פרעה נתן ליוסף טבעת ומינה אותו לאחראי על כל מצרים', isTrue: true },
+                { text: 'האחים של יוסף זיהו אותו מיד כשהגיעו למצרים', isTrue: false },
+                { text: 'בפעם הראשונה יעקב לא הסכים לשלוח את בנימין', isTrue: true },
+                { text: 'גביע הכסף של יוסף נמצא בשק של בנימין', isTrue: true }
               ],
-              verse: "וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ",
-              source: "בראשית מ״ב, ח׳",
-              explanation: "יוסף זיהה מיד את אחיו, אבל הם לא זיהו אותו כי הוא כבר גדל והתלבש כמו שליט מצרים."
+              verse: 'וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ',
+              source: 'בראשית מ״ב, ח׳',
+              explanation: 'יוסף גדל, גידל זקן והיה לבוש כמו מלך, לכן אחיו בכלל לא זיהו אותו!'
             },
             {
-              type: "mcq",
-              question: "מה החביא יוסף בתוך השק של אחיו הקטן בנימין?",
-              options: ["גביע כסף", "כתר זהב", "חרב", "מטבע נחושת"],
+              type: 'fill',
+              question: 'השלימו מה החביא יוסף בתוך השק של בנימין:',
+              verseTemplate: 'וְאֶת גְּבִיעִי גְּבִיעַ הַ_____ תָּשִׂים בְּפִי אַמְתַּחַת הַקָּטֹן',
+              options: ['כֶּסֶף', 'זָהָב', 'זְכוּכִית', 'עֵץ'],
               correctIndex: 0,
-              verse: "וְאֶת גְּבִיעִי גְּבִיעַ הַכֶּסֶף תָּשִׂים בְּפִי אַמְתַּחַת הַקָּטֹן",
-              source: "בראשית מ״ד, ב׳",
-              explanation: "יוסף רצה לבדוק אם האחים ישמרו על בנימין ולא יעזבו אותו בצרה."
+              verse: 'וְאֶת גְּבִיעִי גְּבִיעַ הַכֶּסֶף תָּשִׂים בְּפִי אַמְתַּחַת הַקָּטֹן',
+              source: 'בראשית מ״ד, ב׳',
+              explanation: 'יוסף הטמין את גביע הכסף שלו בשק של בנימין כדי לבדוק אם האחים יגנו על אחיהם הקטן.'
             },
             {
-              type: "match",
-              question: "חברו בין הדבר למשמעות שלו בחלום:",
+              type: 'match',
+              question: 'התאימו בין כל דמות לסיפור שלה בפרשה:',
               pairs: [
-                { right: "7 פרות שמנות", left: "שבע שנים עם הרבה אוכל" },
-                { right: "7 פרות רזות", left: "שבע שנים של רעב" },
-                { right: "יוסף", left: "פותר החלומות החכם" },
-                { right: "בנימין", left: "האח הצעיר ביותר" }
+                { right: 'פרעה', left: 'חלם חלומות שאף אחד לא הצליח לפתור' },
+                { right: 'יוסף', left: 'אגר תבואה והציל את מצרים מרעב' },
+                { right: 'שמעון', left: 'נשאר במצרים עד שבנימין הגיע' },
+                { right: 'בנימין', left: 'האח הצעיר שגביע הכסף נמצא בשקו' }
               ],
-              verse: "וַיֹּאמֶר יוֹסֵף אֶל פַּרְעֹה חֲלוֹם פַּרְעֹה אֶחָד הוּא",
-              source: "בראשית מ״א, כ״ה",
-              explanation: "שני החלומות של פרעה העבירו את אותו המסר החשוב כדי שיתכוננו לרעב."
+              verse: 'וַיִּצְבֹּר יוֹסֵף בָּר כְּחוֹל הַיָּם הַרְבֵּה מְאֹד',
+              source: 'בראשית מ״א, מ״ט',
+              explanation: 'יוסף אסף כל כך הרבה חיטה בשנות השובע עד שאי אפשר היה לספור אותה!'
             },
             {
-              type: "order",
-              question: "סדרו את סיפור פרשת מקץ (1 עד 4):",
+              type: 'order',
+              question: 'סדרו את האירועים של פרשת מקץ לפי הסדר:',
               items: [
-                "פרעה חולם שני חלומות מוזרים",
-                "יוסף פותר את החלומות",
-                "יוסף אוסף הרבה תבואה לאסמים",
-                "האחים מגיעים למצרים לקנות אוכל"
+                'פרעה חולם על הפרות והשיבולים',
+                'יוסף פותר את החלום והופך למשנה למלך',
+                'האחים באים לקנות אוכל במצרים',
+                'הגביע נמצא בשק של בנימין'
               ],
-              verse: "וַיִּצְבֹּר יוֹסֵף בָּר כְּחוֹל הַיָּם",
-              source: "בראשית מ״א, מ״ט",
-              explanation: "בזכות ההכנה החכמה של יוסף היה אוכל במצרים גם לכל הארצות מסביב."
+              verse: 'וַיָּסַר פַּרְעֹה אֶת טַבַּעְתּוֹ מֵעַל יָדוֹ וַיִּתֵּן אֹתָהּ עַל יַד יוֹסֵף',
+              source: 'בראשית מ״א, מ״ב',
+              explanation: 'ביום אחד הפך יוסף מאסיר בבור לשליט החזק ביותר במצרים אחרי פרעה.'
             },
             {
-              type: "mcq",
-              question: "מה שם פרעה על האצבע של יוסף כשמינה אותו לשליט?",
-              options: ["את הטבעת שלו", "צמיד עץ", "חוט כחול", "מפתח"],
+              type: 'mcq',
+              question: 'מי היו שני הבנים שנולדו ליוסף במצרים?',
+              options: ['מנשה ואפרים', 'ראובן ושמעון', 'יעקב ועשו', 'גרשום ואליעזר'],
               correctIndex: 0,
-              verse: "וַיָּסַר פַּרְעֹה אֶת טַבַּעְתּוֹ מֵעַל יָדוֹ וַיִּתֵּן אֹתָהּ עַל יַד יוֹסֵף",
-              source: "בראשית מ״א, מ״ב",
-              explanation: "טבעת המלך הייתה סימן הכבוד והסמכות של המשנה למלך מצרים."
+              verse: 'וּלְיוֹסֵף יֻלַּד שְׁנֵי בָנִים... מְנַשֶּׁה וְאֶפְרָיִם',
+              source: 'בראשית מ״א, נ׳–נ״ב',
+              explanation: 'עד היום מברכים הורים את ילדיהם בליל שבת: "ישימך אלהים כאפרים וכמנשה"!'
             }
           ]
         }
       },
       {
-        id: "vayeshev",
-        name: "וישב",
-        hebrewDate: "ארכיון • בראשית ל״ז–מ׳",
+        id: 'vayeshev',
+        name: 'וישב',
+        hebrewDate: 'ארכיון • בראשית ל״ז–מ׳',
+        chumash: 'bereshit',
         isCurrent: false,
         summary: {
           adults: [
-            "יעקב מתיישב בארץ כנען ומעניק לבנו יוסף חיבה מיוחדת וכתונת פסים, דבר שמעורר קנאה בלב אחיו. המתח מתגבר כשיוסף מספר להם על שני חלומותיו — על האלומות ועל הכוכבים המשתחווים לו.",
-            "כאשר יעקב שולח את יוסף לבדוק את שלום אחיו הרועים את הצאן, האחים משליכים אותו לבור ובהמשך מוכרים אותו לשיירת סוחרים היורדת למצרים. את הכתונת הטבולה בדם הם מביאים ליעקב, שמתאבל על בנו.",
-            "במצרים נמכר יוסף לבית פוטיפר ומצליח בכל מעשיו עד שהוא מופקד על כל הבית, אך בעקבות עלילת שווא מצד אשת פוטיפר הוא מושלך לבית הסוהר.",
-            "גם בכלא שומר יוסף על יושרו ואמונתו, שם לב למצוקתם של שר המשקים ושר האופים ופותר את חלומותיהם בדיוק — אך עם שחרורו שוכח שר המשקים להזכיר את יוסף לפני פרעה."
+            'יעקב יושב בארץ כנען ומעניק לבנו האהוב יוסף כתונת פסים. יוסף חולם שני חלומות — על האלומות ועל השמש, הירח ואחד עשר הכוכבים — המעוררים את קנאת אחיו.',
+            'יעקב שולח את יוסף לבדוק את שלום אחיו בשכם, והוא מוצא אותם בדותן. האחים משליכים אותו לבור ובהצעת יהודה מוכרים אותו לישמעאלים היורדים מצרימה.',
+            'במצרים נמכר יוסף לפוטיפר שר הטבחים, מצליח בכל מעשיו ומתמנה על ביתו. לאחר שהוא עומד בניסיון מול אשת פוטיפר, הוא מושלך בעלילת שווא לבית הסוהר.',
+            'בבית הסוהר פוגש יוסף את שר המשקים ושר האופים של פרעה ופותר במדויק את חלומותיהם, אך שר המשקים שוכח להזכיר אותו בפני פרעה.'
           ],
           kids: [
-            "אבא יעקב אוהב מאוד את יוסף ומכין לו מתנה צבעונית ומיוחדת: כתונת פסים. יוסף חולם חלומות מיוחדים על אלומות חיטה ועל כוכבים, והאחים קצת מקנאים בו.",
-            "יום אחד יוסף הולך לחפש את אחיו בשדה, והם מחליטים להרחיק אותו ומוכרים אותו לשיירה של גמלים שנוסעת הרחק לארץ מצרים.",
-            "במצרים יוסף עובד בחריצות ובהגינות ומצליח מאוד, אבל בגלל סיפור לא נכון שסיפרו עליו הוא מגיע לבית הסוהר.",
-            "גם בבית הסוהר יוסף נשאר טוב לב ועוזר לכולם — הוא פותר את החלומות של שר המשקים ושל שר האופים, וממתין בסבלנות ליום שבו ייצא לחופשי."
+            'יעקב אהב מאוד את יוסף ותפר לו בגד צבעוני ומיוחד — כתונת פסים. יוסף חלם שני חלומות מיוחדים על אלומות חיטה ועל כוכבים.',
+            'האחים של יוסף קינאו בו מאוד, זרקו אותו לבור ומכרו אותו לשיירה שנסעה למצרים.',
+            'במצרים אלוהים היה עם יוסף והוא הצליח בכל עבודה שעשה, וגם כשהוכנס בטעות לבית הסוהר הוא עזר שם לכולם.',
+            'בבית הסוהר יוסף פתר את החלומות של שר המשקים ושל שר האופים, וביקש משר המשקים לזכור אותו — אבל שר המשקים שכח.'
           ]
         },
         mockLeaderboard: {
           adults: [
-            { name: "עידן", steps: 700 },
-            { name: "שירלי", steps: 600 },
-            { name: "גיא", steps: 525 }
+            { name: 'תומר', steps: 625, durationSec: 91 },
+            { name: 'מיכל', steps: 550, durationSec: 103 },
+            { name: 'עומר', steps: 475, durationSec: 115 }
           ],
           kids: [
-            { name: "ליה", steps: 675 },
-            { name: "אריאל", steps: 550 }
+            { name: 'מאיה', steps: 600, durationSec: 88 },
+            { name: 'יוני', steps: 525, durationSec: 102 }
           ]
         },
         tracks: {
           adults: [
             {
-              type: "numeric",
-              question: "כמה כוכבים ראה יוסף משתחווים לו בחלומו השני (יחד עם השמש והירח)?",
-              answer: 11,
-              closeRange: 2,
-              midRange: 4,
-              verse: "וְהִנֵּה הַשֶּׁמֶשׁ וְהַיָּרֵחַ וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי",
-              source: "בראשית ל״ז, ט׳",
-              explanation: "11 הכוכבים סימלו את אחד עשר אחיו של יוסף."
+              type: 'mcq',
+              question: 'באיזה מקום מצא יוסף את אחיו רועים את הצאן לפני שנמכר?',
+              options: ['דותן', 'חברון', 'בית אל', 'באר שבע'],
+              correctIndex: 0,
+              verse: 'וַיֵּלֶךְ יוֹסֵף אַחַר אֶחָיו וַיִּמְצָאֵם בְּדֹתָן',
+              source: 'בראשית ל״ז, י״ז',
+              explanation: 'יוסף חיפש את אחיו תחילה בשכם, ושם איש כיוון אותו אל דותן.'
             },
             {
-              type: "mcq",
-              question: "מי מהאחים הציע להשליך את יוסף לבור במטרה להציל אותו ולהשיבו לאביו?",
-              options: ["יהודה", "ראובן", "שמעון", "גד"],
-              correctIndex: 1,
-              verse: "וַיִּשְׁמַע רְאוּבֵן וַיַּצִּלֵהוּ מִיָּדָם ... לְמַעַן הַצִּיל אֹתוֹ מִיָּדָם לַהֲשִׁיבוֹ אֶל אָבִיו",
-              source: "בראשית ל״ז, כ״א–כ״ב",
-              explanation: "ראובן הבכור תכנן לחזור בסתר ולהוציא את יוסף מהבור."
-            },
-            {
-              type: "numeric",
-              question: "בכמה מטבעות כסף נמכר יוסף לישמעאלים?",
+              type: 'numeric',
+              question: 'בכמה שקלי כסף נמכר יוסף על ידי אחיו לישמעאלים?',
               answer: 20,
-              closeRange: 5,
-              midRange: 10,
-              verse: "וַיִּמְכְּרוּ אֶת יוֹסֵף לַיִּשְׁמְעֵאלִים בְּעֶשְׂרִים כָּסֶף",
-              source: "בראשית ל״ז, כ״ח",
-              explanation: "האחים מכרו את יוסף ב-20 כסף והישמעאלים הורידו אותו למצרים."
+              closeRange: 3,
+              midRange: 8,
+              verse: 'וַיִּמְכְּרוּ אֶת יוֹסֵף לַיִּשְׁמְעֵאלִים בְּעֶשְׂרִים כָּסֶף',
+              source: 'בראשית ל״ז, כ״ח',
+              explanation: 'יוסף נמכר בעשרים כסף — שני שקלי כסף לכל אחד מעשרת האחים שהיו שם.'
             },
             {
-              type: "tf",
-              question: "נכון או לא נכון על פרשת וישב?",
+              type: 'tf',
+              question: 'נכון או לא נכון — בדקו את הפרטים בפרשת וישב:',
               statements: [
-                { text: "יוסף היה בן 17 בתחילת הפרשה", isTrue: true },
-                { text: "יעקב הכין ליוסף כתונת פסים", isTrue: true },
-                { text: "שר האופים חלם על גפן עם שלושה שריגים", isTrue: false },
-                { text: "שר המשקים זכר את יוסף מיד כשיצא מהכלא", isTrue: false }
+                { text: 'ראובן הציע להשליך את יוסף לבור כדי להציל אותו ולהשיבו לאביו', isTrue: true },
+                { text: 'הבור שאליו הושלך יוסף היה מלא מים', isTrue: false },
+                { text: 'שר המשקים חלם על גפן ובה שלושה שריגים', isTrue: true },
+                { text: 'שר המשקים זכר מיד את יוסף כשחזר לארמון פרעה', isTrue: false }
               ],
-              verse: "וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ",
-              source: "בראשית מ׳, כ״ג",
-              explanation: "שר המשקים חלם על הגפן (ושר האופים על סלי הלחם), והוא שכח את יוסף למשך שנתיים."
+              verse: 'וְהַבּוֹר רֵק אֵין בּוֹ מָיִם',
+              source: 'בראשית ל״ז, כ״ד',
+              explanation: 'הבור היה ריק ממים (וחז״ל מוסיפים: מים אין בו, אבל נחשים ועקרבים יש בו), ושר המשקים שכח את יוסף.'
             },
             {
-              type: "match",
-              question: "התאימו בין הדמות לסיפור שלה בפרשת וישב:",
+              type: 'match',
+              question: 'חברו בין הדמות לבין תפקידה בפרשת וישב:',
               pairs: [
-                { right: "שר המשקים", left: "חלם על גפן וענבים" },
-                { right: "שר האופים", left: "חלם על 3 סלי לחם" },
-                { right: "פוטיפר", left: "שר הטבחים שקנה את יוסף" },
-                { right: "ראובן", left: "ביקש לא לשפוך דם" }
+                { right: 'ראובן', left: 'ביקש לא לשפוך דם ולהשליך לבור' },
+                { right: 'יהודה', left: 'הציע למכור את יוסף לישמעאלים' },
+                { right: 'פוטיפר', left: 'שר הטבחים שקנה את יוסף במצרים' },
+                { right: 'שר המשקים', left: 'חלם על שלושה שריגי גפן וחזר לתפקידו' }
               ],
-              verse: "וַיֹּאמֶר אֲלֵהֶם יוֹסֵף הֲלוֹא לֵאלֹהִים פִּתְרֹנִים סַפְּרוּ נָא לִי",
-              source: "בראשית מ׳, ח׳",
-              explanation: "גם בבית הסוהר יוסף שם לב לפני השרים העצובים ופתר את חלומותיהם."
+              verse: 'וַיֹּאמֶר יְהוּדָה אֶל אֶחָיו מַה בֶּצַע כִּי נַהֲרֹג אֶת אָחִינוּ',
+              source: 'בראשית ל״ז, כ״ו',
+              explanation: 'כל אחת מהדמויות האלה מניעה את סיפור ירידת יוסף למצרים ואת תחילת עלייתו.'
             },
             {
-              type: "order",
-              question: "סדרו את האירועים בפרשת וישב (1 עד 4):",
+              type: 'fill',
+              question: 'השלימו את דברי יוסף שחיפש את אחיו בשדה:',
+              verseTemplate: 'אֶת _____ אָנֹכִי מְבַקֵּשׁ',
+              options: ['אַחַי', 'צֹאנִי', 'אָבִי', 'דַּרְכִּי'],
+              correctIndex: 0,
+              verse: 'וַיֹּאמֶר אֶת אַחַי אָנֹכִי מְבַקֵּשׁ הַגִּידָה נָּא לִי אֵיפֹה הֵם רֹעִים',
+              source: 'בראשית ל״ז, ט״ז',
+              explanation: 'גם כשהאחים מתנכרים לו, יוסף ממשיך לכנות אותם "אחַי" ולדרוש בשלומם.'
+            },
+            {
+              type: 'order',
+              question: 'סדרו את 4 האירועים מפרשת וישב לפי סדר התרחשותם:',
               items: [
-                "יעקב נותן ליוסף כתונת פסים",
-                "יוסף חולם על האלומות והכוכבים",
-                "האחים משליכים את יוסף לבור",
-                "יוסף פותר את חלומות השרים בכלא"
+                'יעקב עושה ליוסף כתונת פסים ויוסף חולם שני חלומות',
+                'האחים משליכים את יוסף לבור ומוכרים אותו למצרים',
+                'יוסף עובד בבית פוטיפר ומושלך בעלילה לבית הסוהר',
+                'יוסף פותר את חלומות שר המשקים ושר האופים'
               ],
-              verse: "וַיְהִי ה׳ אֶת יוֹסֵף וַיְהִי אִישׁ מַצְלִיחַ",
-              source: "בראשית ל״ט, ב׳",
-              explanation: "למרות הירידה מבית אביו אל הבור והכלא, ההשגחה מלווה את יוסף בכל שלב."
+              verse: 'וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ',
+              source: 'בראשית מ׳, כ״ג',
+              explanation: 'הפרשה מסתיימת בשכחת שר המשקים — שמכינה את הקרקע לשנתיים הנוספות עד פרשת מקץ.'
             },
             {
-              type: "mcq",
-              question: "באיזה מקום מצא יוסף לבסוף את אחיו רועים את הצאן?",
-              options: ["חברון", "שכם", "דותן", "באר שבע"],
-              correctIndex: 2,
-              verse: "וַיֵּלֶךְ יוֹסֵף אַחַר אֶחָיו וַיִּמְצָאֵם בְּדֹתָן",
-              source: "בראשית ל״ז, י״ז",
-              explanation: "יוסף חיפש אותם בשכם, ואיש שפגש בדרך סיפר לו שהם המשיכו לדותן."
+              type: 'mcq',
+              question: 'במה טבלו האחים את כתונת הפסים לפני ששלחו אותה אל יעקב?',
+              options: ['בדם שעיר עיזים', 'בדם כבש', 'בבוץ מהבור', 'במי באר'],
+              correctIndex: 0,
+              verse: 'וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים וַיִּטְבְּלוּ אֶת הַכֻּתֹּנֶת בַּדָּם',
+              source: 'בראשית ל״ז, ל״א',
+              explanation: 'האחים טבלו את הכתונת בדם שעיר עיזים ושלחו אותה לאביהם בשאלה "הכר נא".'
             }
           ],
           kids: [
             {
-              type: "mcq",
-              question: "איזו מתנה מיוחדת נתן אבא יעקב ליוסף?",
-              options: ["כתונת פסים צבעונית", "נעלי זהב", "אוהל גדול", "כובע מלכותי"],
+              type: 'mcq',
+              question: 'איזו מתנה מיוחדת הכין יעקב אבינו ליוסף?',
+              options: ['כתונת פסים', 'חרב מזהב', 'כובע מלכות', 'טבעת יהלום'],
               correctIndex: 0,
-              verse: "וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים",
-              source: "בראשית ל״ז, ג׳",
-              explanation: "יעקב אהב מאוד את יוסף והכין לו בגד מיוחד וצבעוני — כתונת פסים."
+              verse: 'וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים',
+              source: 'בראשית ל״ז, ג׳',
+              explanation: 'יעקב הכין ליוסף כתונת פסים יפהפייה ומיוחדת, וזה גרם לאחיו לקנא בו.'
             },
             {
-              type: "numeric",
-              question: "כמה כוכבים ראה יוסף בחלום השני שלו?",
+              type: 'numeric',
+              question: 'כמה כוכבים השתחוו ליוסף בחלום השני שלו?',
               answer: 11,
-              closeRange: 2,
-              midRange: 4,
-              verse: "וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי",
-              source: "בראשית ל״ז, ט׳",
-              explanation: "11 הכוכבים בחלום סימלו את 11 האחים של יוסף."
+              closeRange: 1,
+              midRange: 3,
+              verse: 'וְהִנֵּה הַשֶּׁמֶשׁ וְהַיָּרֵחַ וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי',
+              source: 'בראשית ל״ז, ט׳',
+              explanation: 'אחד עשר הכוכבים בחלום סימלו את אחד עשר האחים של יוסף.'
             },
             {
-              type: "tf",
-              question: "נכון או לא נכון על פרשת וישב?",
+              type: 'tf',
+              question: 'נכון או לא נכון על סיפור פרשת וישב:',
               statements: [
-                { text: "יוסף חלם חלומות על אלומות ועל כוכבים", isTrue: true },
-                { text: "הבור שהאחים שמו בו את יוסף היה מלא מים", isTrue: false },
-                { text: "יוסף הגיע לארץ מצרים", isTrue: true },
-                { text: "יוסף פתר את החלומות של שני שרים", isTrue: true }
+                { text: 'בחלום הראשון של יוסף האלומות של אחיו השתחוו לאלומה שלו', isTrue: true },
+                { text: 'ראובן רצה להציל את יוסף ולהחזיר אותו לאבא יעקב', isTrue: true },
+                { text: 'בבית הסוהר יוסף פתר חלומות לשר המשקים ושר האופים', isTrue: true },
+                { text: 'שר המשקים הוציא מיד את יוסף מבית הסוהר', isTrue: false }
               ],
-              verse: "וְהַבּוֹר רֵק אֵין בּוֹ מָיִם",
-              source: "בראשית ל״ז, כ״ד",
-              explanation: "התורה מציינת שהבור היה ריק ממים, ובהמשך יוסף הגיע למצרים ופתר שם את חלומות השרים."
+              verse: 'וְלֹא זָכַר שַׂר הַמַּשְׁקִים אֶת יוֹסֵף וַיִּשְׁכָּחֵהוּ',
+              source: 'בראשית מ׳, כ״ג',
+              explanation: 'שר המשקים חזר לארמון פרעה ושכח את יוסף לשנתיים שלמות!'
             },
             {
-              type: "mcq",
-              question: "מה חלם שר המשקים שצמח וגדל מול עיניו?",
-              options: ["גפן עם ענבים", "עץ תפוחים", "שדה חמניות", "דקל תמרים"],
+              type: 'fill',
+              question: 'השלימו מה ראו יוסף והאחים בחלום הראשון:',
+              verseTemplate: 'וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים _____ בְּתוֹךְ הַשָּׂדֶה',
+              options: ['אֲלֻמִּים', 'כּוֹכָבִים', 'תַּפּוּחִים', 'עֵצִים'],
               correctIndex: 0,
-              verse: "וַיְסַפֵּר שַׂר הַמַּשְׁקִים אֶת חֲלֹמוֹ לְיוֹסֵף ... וְהִנֵּה גֶפֶן לְפָנָי",
-              source: "בראשית מ׳, ט׳",
-              explanation: "שר המשקים חלם שהוא סוחט ענבים מגפן לתוך הכוס של פרעה."
+              verse: 'וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים בְּתוֹךְ הַשָּׂדֶה',
+              source: 'בראשית ל״ז, ז׳',
+              explanation: 'האלומות (חבילות החיטה) סימלו שיום יבוא והאחים יבואו לקנות אוכל מיוסף במצרים.'
             },
             {
-              type: "match",
-              question: "חברו בין הדמות לסימן שלה:",
+              type: 'match',
+              question: 'התאימו בין כל חלום או חפץ לבין הסיפור שלו:',
               pairs: [
-                { right: "יוסף", left: "כתונת הפסים" },
-                { right: "11 כוכבים", left: "אחיו של יוסף" },
-                { right: "שר המשקים", left: "גפן וענבים" },
-                { right: "שר האופים", left: "סלים של לחם" }
+                { right: 'כתונת פסים', left: 'המתנה שיעקב נתן ליוסף' },
+                { right: 'שמש, ירח וכוכבים', left: 'החלום השני של יוסף' },
+                { right: 'גפן וענבים', left: 'החלום של שר המשקים' },
+                { right: 'סלים עם מאפים', left: 'החלום של שר האופים' }
               ],
-              verse: "וַיַּחֲלֹם יוֹסֵף חֲלוֹם וַיַּגֵּד לְאֶחָיו",
-              source: "בראשית ל״ז, ה׳",
-              explanation: "כל חלום בפרשה רמז על מה שעומד לקרות בעתיד."
+              verse: 'וַיַּחַלְמוּ חֲלוֹם שְׁנֵיהֶם אִישׁ חֲלֹמוֹ בְּלַיְלָה אֶחָד',
+              source: 'בראשית מ׳, ה׳',
+              explanation: 'יוסף ידע לפתור את שני החלומות במדויק כי ה׳ נתן לו חכמה מיוחדת.'
             },
             {
-              type: "order",
-              question: "סדרו את סיפור יוסף (1 עד 4):",
+              type: 'order',
+              question: 'סדרו את סיפור יוסף בפרשת וישב:',
               items: [
-                "יעקב נותן ליוסף כתונת פסים",
-                "יוסף מספר לאחים על החלומות",
-                "יוסף מגיע למצרים",
-                "יוסף פותר את חלום שר המשקים"
+                'יוסף מקבל כתונת פסים וחולם חלומות',
+                'האחים מוכרים את יוסף למצרים',
+                'יוסף מגיע לבית הסוהר במצרים',
+                'יוסף פותר את חלום שר המשקים'
               ],
-              verse: "וַיְהִי ה׳ אֶת יוֹסֵף",
-              source: "בראשית ל״ט, ב׳",
-              explanation: "למרות הדרך הקשה, יוסף תמיד שמר על אמונה ועזר לאחרים."
+              verse: 'וַיְהִי ה׳ אֶת יוֹסֵף וַיְהִי אִישׁ מַצְלִיחַ',
+              source: 'בראשית ל״ט, ב׳',
+              explanation: 'בכל מקום שאליו הגיע יוסף — גם בקושי הכי גדול — ה׳ היה איתו.'
             },
             {
-              type: "mcq",
-              question: "על מה חלם יוסף בחלום הראשון שלו בשדה?",
-              options: ["אלומות חיטה", "דגים בים", "ציפורים בשמיים", "הרים גבוהים"],
+              type: 'mcq',
+              question: 'כמה ימים לאחר החלום חזר שר המשקים לתפקידו בארמון פרעה?',
+              options: ['3 ימים', '7 ימים', '10 ימים', '30 ימים'],
               correctIndex: 0,
-              verse: "וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים בְּתוֹךְ הַשָּׂדֶה",
-              source: "בראשית ל״ז, ז׳",
-              explanation: "יוסף חלם שאלומת החיטה שלו נעמדת ישר ואלומות האחים משתחווות לה."
+              verse: 'בְּעוֹד שְׁלֹשֶׁת יָמִים יִשָּׂא פַרְעֹה אֶת רֹאשֶׁךָ וַהֲשִׁיבְךָ עַל כַּנֶּךָ',
+              source: 'בראשית מ׳, י״ג',
+              explanation: 'שלושת השריגים בגפן סימלו שלושה ימים — ובדיוק ביום ההולדת של פרעה שר המשקים שוחרר!'
             }
           ]
         }
       }
     ];
 
-    let PARSHIOT_DB = BUILTIN_PARSHIOT.map(p => ({ ...p }));
-    const CLOUD_CACHE_KEY = 'vayomer_cloud_cache_v1';
+    let PARSHIOT_DB = BUILTIN_PARSHIOT.map(p => JSON.parse(JSON.stringify(p)));
+    let CURRENT_PARSHA_ID = 'vayigash';
     let isSyncingCloudParsha = true;
-    let hasCloudCache = false;
+    const CLOUD_CACHE_KEY = 'vayomer_cloud_cache_v1';
 
     function getParshaById(id) {
-      return PARSHIOT_DB.find(p => p.id === id) || PARSHIOT_DB[0];
+      return PARSHIOT_DB.find(p => p.id === id) || PARSHIOT_DB.find(p => p.isCurrent) || PARSHIOT_DB[0];
     }
 
-    function mergeParshiotData(cloudParshiot, activeId) {
-      const map = new Map();
-      BUILTIN_PARSHIOT.forEach(p => map.set(p.id, { ...p, fromCloud: false }));
+    function mergeParshiotData(cloudParshiot = [], activeId = null) {
+      const mergedMap = new Map();
+      BUILTIN_PARSHIOT.forEach(p => {
+        mergedMap.set(p.id, { ...JSON.parse(JSON.stringify(p)), fromCloud: false });
+      });
       (cloudParshiot || []).forEach(cp => {
         if (cp && cp.id && cp.tracks) {
-          const base = map.get(cp.id);
-          map.set(cp.id, {
-            ...cp,
-            summary: cp.summary || (base && base.summary) || '',
-            kidsSummary: cp.kidsSummary || (base && base.kidsSummary) || '',
-            fromCloud: true
-          });
+          const prev = mergedMap.get(cp.id) || {};
+          mergedMap.set(cp.id, { ...prev, ...cp, fromCloud: true });
         }
       });
 
-      const merged = Array.from(map.values());
-      if (activeId && map.has(activeId)) {
-        CURRENT_PARSHA_ID = activeId;
-      }
-      merged.forEach(p => { p.isCurrent = (p.id === CURRENT_PARSHA_ID); });
-      merged.sort((a, b) => {
+      const list = Array.from(mergedMap.values());
+      const resolvedActiveId = (activeId && mergedMap.has(activeId))
+        ? activeId
+        : (list.find(p => p.isCurrent)?.id || (list[0] ? list[0].id : 'vayigash'));
+
+      CURRENT_PARSHA_ID = resolvedActiveId;
+      list.forEach(p => { p.isCurrent = (p.id === CURRENT_PARSHA_ID); });
+
+      // Put current week's parsha first, then newest cloud parshiot
+      list.sort((a, b) => {
         if (a.isCurrent && !b.isCurrent) return -1;
         if (!a.isCurrent && b.isCurrent) return 1;
-        return (b.updatedAt || 0) - (a.updatedAt || 0);
+        return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
       });
 
-      PARSHIOT_DB = merged;
+      PARSHIOT_DB = list;
     }
 
     function loadCloudCache() {
@@ -2313,63 +2649,153 @@
         const raw = localStorage.getItem(CLOUD_CACHE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (parsed && (Array.isArray(parsed.cloudParshiot) || parsed.activeId)) {
-          hasCloudCache = true;
-          mergeParshiotData(parsed.cloudParshiot || [], parsed.activeId || null);
+        if (parsed && Array.isArray(parsed.cloudParshiot)) {
+          mergeParshiotData(parsed.cloudParshiot, parsed.activeId || null);
         }
-      } catch (e) {
-        console.warn('Could not load cloud cache:', e);
-      }
+      } catch (e) {}
     }
 
     async function syncCloudParshiot() {
-      if (!window.vayomerCloud || !window.vayomerCloud.ready) return;
+      if (!window.vayomerCloud || !window.vayomerCloud.ready) {
+        isSyncingCloudParsha = false;
+        renderProfileUI();
+        renderChallengeBanner();
+        return;
+      }
       try {
         const { cloudParshiot, activeId } = await window.vayomerCloud.fetchCloudContent();
         mergeParshiotData(cloudParshiot, activeId);
-        hasCloudCache = true;
         try {
           localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({
-            cloudParshiot: cloudParshiot || [],
+            cloudParshiot,
             activeId: CURRENT_PARSHA_ID,
             savedAt: Date.now()
           }));
         } catch (e) {}
       } catch (e) {
-        console.warn('Cloud sync error:', e);
+        console.warn('Cloud parshiot sync failed:', e);
       } finally {
         isSyncingCloudParsha = false;
         renderProfileUI();
         renderChallengeBanner();
-        const archEl = document.getElementById('screen-archive');
-        if (archEl && !archEl.classList.contains('hidden')) {
-          renderArchive();
-        }
+        if (state && state.activeScreen === 'screen-archive') renderArchive();
       }
     }
 
     /* =========================================================================
-       3. PLAYER PROFILE & LOCAL PERSISTENCE (Nickname, Streak, Best, Records)
+       3. WEB AUDIO SYNTHESIZED SOUND EFFECTS (Zero External Audio Files)
        ========================================================================= */
-    const PROFILE_STORAGE_KEY = 'vayomer_player_profile_v1';
-    const STREAK_MAX_GAP_MS = 14 * 24 * 60 * 60 * 1000;
+    let audioCtx = null;
 
-    const BADGES_DEF = [
-      { id: 'first_climb', icon: '🥾', title: 'צעד ראשון במדבר', desc: 'השלם טיפוס אחד בהר סיני' },
-      { id: 'summit_climber', icon: '⛰️', title: 'מעפיל אל הפסגה', desc: 'הגע ל-600 צעדים ומעלה בפרשה' },
-      { id: 'perfect_700', icon: '👑', title: 'לוחות הברית (700/700)', desc: 'השג ניקוד מושלם של 700 צעדים' },
-      { id: 'sinai_blitz', icon: '⚡', title: 'בזק בהר סיני', desc: 'ענה בול (100) על 5 שאלות במשחק' },
-      { id: 'weekly_streak', icon: '🔥', title: 'מתמיד שבועי', desc: 'שמור על רצף של 3 פרשות שבוע' },
-      { id: 'parsha_explorer', icon: '📜', title: 'חוקר הפרשות', desc: 'השלם לפחות 3 פרשות שונות' },
-      { id: 'generations_bridge', icon: '🌟', title: 'גשר בין דורות', desc: 'שחק גם במסלול מבוגרים וגם בילדים' },
-      { id: 'challenge_envoy', icon: '⚔️', title: 'שליח האתגר', desc: 'שלח אתגר אישי לחבר או נצח בדו-קרב' }
-    ];
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+      if (playerProfile && playerProfile.muted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      click() { playTone(520, 0.055, 'triangle', 0.05, 0, 660); },
+      correct() {
+        playTone(523.25, 0.11, 'triangle', 0.08, 0);
+        playTone(659.25, 0.14, 'triangle', 0.08, 0.08);
+        playTone(783.99, 0.2, 'triangle', 0.09, 0.16);
+      },
+      wrong() {
+        playTone(220, 0.16, 'sawtooth', 0.05, 0, 165);
+        playTone(170, 0.2, 'sawtooth', 0.045, 0.12, 130);
+      },
+      charge() {
+        playTone(260, 0.45, 'sine', 0.05, 0, 520);
+        playTone(390, 0.45, 'triangle', 0.045, 0.25, 780);
+      },
+      chargePurple() { playTone(310, 0.32, 'sine', 0.05, 0, 560); },
+      chargeBlue() { playTone(280, 0.22, 'sine', 0.045, 0, 420); },
+      burst() {
+        playTone(587.33, 0.14, 'triangle', 0.08, 0);
+        playTone(880, 0.24, 'triangle', 0.08, 0.07);
+      },
+      step(pitchStep = 0, isSlow = false) {
+        const base = isSlow ? 180 : 240 + Math.min(18, pitchStep) * 18;
+        playTone(base, 0.06, 'triangle', 0.045, 0, base * 1.12);
+      },
+      stuck() {
+        playTone(200, 0.12, 'square', 0.035, 0, 150);
+        playTone(150, 0.18, 'square', 0.03, 0.14, 110);
+      },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.08, i * 0.1));
+      },
+      perfectSummit() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.34, 'triangle', 0.09, i * 0.11));
+      },
+      modestSummit() {
+        [440, 554.37, 659.25, 880].forEach((f, i) => playTone(f, 0.26, 'triangle', 0.08, i * 0.11));
+      },
+      prayerChime() {
+        [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, 0.3, 'sine', 0.07, i * 0.13));
+      }
+    };
+
+    function toggleMute() {
+      playerProfile.muted = !playerProfile.muted;
+      saveProfile();
+      updateMuteUI();
+      if (!playerProfile.muted) SFX.click();
+    }
+
+    function updateMuteUI() {
+      const btn = document.getElementById('btn-mute');
+      if (btn) btn.innerHTML = pxIcon(playerProfile.muted ? 'sound_off' : 'sound_on', 16);
+      const dIcon = document.getElementById('drawer-mute-icon');
+      const dState = document.getElementById('drawer-mute-state');
+      if (dIcon) dIcon.innerHTML = pxIcon(playerProfile.muted ? 'sound_off' : 'sound_on', 18);
+      if (dState) {
+        dState.textContent = playerProfile.muted ? 'מושתק' : 'פעיל';
+        dState.className = playerProfile.muted
+          ? 'text-xs font-extrabold text-rose-400 kids-dark-text'
+          : 'text-xs font-extrabold text-emerald-400 kids-dark-text';
+      }
+    }
+
+    /* =========================================================================
+       4. PLAYER PROFILE, GAME MODES & LOCAL STORAGE
+       ========================================================================= */
+    const PROFILE_STORAGE_KEY = 'vayomer_profile_v2';
+    const STREAK_MAX_GAP_MS = 14 * 24 * 60 * 60 * 1000;
 
     let playerProfile = {
       name: '',
       mode: 'adults',
+      muted: false,
       streak: 0,
-      lastStreakParshaId: '',
+      lastStreakParshaId: null,
       lastStreakAt: 0,
       bestSteps: 0,
       records: {},
@@ -2377,108 +2803,276 @@
       challengeUsed: false
     };
 
-    function getUnlockedBadgesCount() {
-      const b = playerProfile.badges || {};
-      return BADGES_DEF.filter(def => Boolean(b[def.id])).length;
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          playerProfile = {
+            ...playerProfile,
+            ...parsed,
+            records: (parsed && parsed.records && typeof parsed.records === 'object') ? parsed.records : {},
+            badges: (parsed && parsed.badges && typeof parsed.badges === 'object') ? parsed.badges : {}
+          };
+        }
+      } catch (e) {}
+      evaluateBadges();
     }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(playerProfile));
+      } catch (e) {}
+    }
+
+    function saveNickname() {
+      SFX.click();
+      const inp = document.getElementById('nickname-input');
+      if (!inp) return;
+      const val = inp.value.trim().slice(0, 18);
+      if (!val) {
+        showToast('נא להקליד כינוי קצר');
+        inp.focus();
+        return;
+      }
+      playerProfile.name = val;
+      saveProfile();
+      renderProfileUI();
+      showToast(`ברוך הבא, ${val}! 🏔️`);
+    }
+
+    function openNicknameEdit() {
+      SFX.click();
+      const disp = document.getElementById('profile-display-bar');
+      const box = document.getElementById('profile-input-box');
+      const inp = document.getElementById('nickname-input');
+      if (disp) disp.classList.add('hidden');
+      if (box) box.classList.remove('hidden');
+      if (inp) {
+        inp.value = playerProfile.name || '';
+        inp.focus();
+      }
+    }
+
+    function setGameMode(mode) {
+      SFX.click();
+      playerProfile.mode = mode === 'kids' ? 'kids' : 'adults';
+      saveProfile();
+      applyModeUI();
+      if (state && state.activeScreen === 'screen-archive') renderArchive();
+    }
+
+    function applyModeUI() {
+      const isKids = playerProfile.mode === 'kids';
+      document.body.classList.toggle('kids-mode', isKids);
+
+      const btnA = document.getElementById('mode-btn-adults');
+      const btnK = document.getElementById('mode-btn-kids');
+      if (btnA) {
+        btnA.className = !isKids
+          ? 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow'
+          : 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-950';
+      }
+      if (btnK) {
+        btnK.className = isKids
+          ? 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-sky-500 text-white shadow'
+          : 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
+      }
+
+      const sub = document.getElementById('start-subtitle');
+      if (sub) {
+        sub.innerHTML = isKids
+          ? `ויאמר • מצב ילדים ${pxIcon('star', 16)} מסע חווייתי להר סיני`
+          : 'ויאמר • הטיפוס השבועי להר סיני';
+      }
+
+      const hudTag = document.getElementById('hud-mode-tag');
+      if (hudTag) hudTag.classList.toggle('hidden', !isKids);
+
+      const dModeIcon = document.getElementById('drawer-mode-icon');
+      const dModeLbl = document.getElementById('drawer-mode-label');
+      if (dModeIcon) dModeIcon.innerHTML = pxIcon(isKids ? 'mountain' : 'star', 18);
+      if (dModeLbl) dModeLbl.textContent = isKids ? 'מעבר למסלול מבוגרים' : 'מעבר למצב ילדים';
+
+      updateMuteUI();
+      renderProfileUI();
+    }
+
+    function renderProfileUI() {
+      const hasName = Boolean(playerProfile.name && playerProfile.name.trim());
+      const disp = document.getElementById('profile-display-bar');
+      const box = document.getElementById('profile-input-box');
+      if (disp) disp.classList.toggle('hidden', !hasName);
+      if (box) box.classList.toggle('hidden', hasName);
+
+      const nameEl = document.getElementById('profile-name-label');
+      const streakEl = document.getElementById('profile-streak-val');
+      const bestEl = document.getElementById('profile-best-val');
+      const badgesValEl = document.getElementById('profile-badges-val');
+      const unlockedCount = Object.keys(playerProfile.badges || {}).length;
+
+      if (nameEl) nameEl.textContent = playerProfile.name || '';
+      if (streakEl) streakEl.textContent = playerProfile.streak || 0;
+      if (bestEl) bestEl.textContent = playerProfile.bestSteps || 0;
+      if (badgesValEl) badgesValEl.textContent = `${unlockedCount}/${BADGES_DEF.length}`;
+
+      const curParsha = getParshaById(CURRENT_PARSHA_ID);
+      const titleEl = document.getElementById('start-parsha-title');
+      const statusEl = document.getElementById('start-official-status');
+      const startBtn = document.getElementById('btn-start-main');
+      const sumBtnTxt = document.getElementById('start-summary-btn-text');
+
+      if (titleEl && curParsha) titleEl.textContent = `פרשת ${curParsha.name}`;
+      if (sumBtnTxt && curParsha) sumBtnTxt.textContent = `תקציר פרשת ${curParsha.name}`;
+
+      if (curParsha) {
+        const rec = playerProfile.records[`${curParsha.id}_${playerProfile.mode}`];
+        if (statusEl) {
+          if (isSyncingCloudParsha) {
+            statusEl.textContent = 'טוען פרשה...';
+            statusEl.className = 'text-[11px] font-bold text-amber-300 kids-muted-text';
+          } else if (rec) {
+            statusEl.textContent = `הושלם (${rec.steps}/700) • מצב אימון`;
+            statusEl.className = 'text-[11px] font-bold text-sky-300 kids-muted-text';
+          } else {
+            statusEl.textContent = 'ניסיון רשמי פתוח';
+            statusEl.className = 'text-[11px] font-bold text-emerald-300 kids-muted-text';
+          }
+        }
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.innerHTML = rec
+            ? '<span>🔄 שחק שוב (מצב אימון)</span>'
+            : '<span>התחלת הטיפוס</span><span>◀</span>';
+        }
+      }
+
+      const dMeta = document.getElementById('drawer-player-meta');
+      const dCur = document.getElementById('drawer-current-parsha');
+      const dSum = document.getElementById('drawer-summary-parsha');
+      const dBadges = document.getElementById('drawer-badges-count');
+      if (dMeta) {
+        dMeta.textContent = hasName
+          ? `שלום ${playerProfile.name} • שיא ${playerProfile.bestSteps || 0} צעדים`
+          : 'הטיפוס השבועי להר סיני';
+      }
+      if (dCur && curParsha) dCur.textContent = `פרשת ${curParsha.name}`;
+      if (dSum && curParsha) dSum.textContent = `פרשת ${curParsha.name} • קריאה מהירה`;
+      if (dBadges) dBadges.textContent = `${unlockedCount}/${BADGES_DEF.length}`;
+    }
+
+    /* =========================================================================
+       5. PERSONAL ACHIEVEMENTS & BADGES SYSTEM (8 Sinai Milestones)
+       ========================================================================= */
+    const BADGES_DEF = [
+      { id: 'first_climb', icon: '🥾', px: 'sandal', title: 'צעד ראשון במדבר', desc: 'השלמת את הטיפוס הראשון שלך בהר סיני' },
+      { id: 'summit_climber', icon: '⛰️', px: 'mountain', title: 'מעפיל אל הפסגה', desc: 'הגעת ל-600 צעדים ומעלה בפרשה אחת' },
+      { id: 'perfect_tablets', icon: '👑', px: 'tablets', title: 'לוחות הברית', desc: 'ציון מושלם של 700 מתוך 700 צעדים' },
+      { id: 'sinai_blitz', icon: '⚡', px: 'bolt', title: 'בזק בהר סיני', desc: 'ענית בול (100 צעדים) על 5 שאלות לפחות במשחק אחד' },
+      { id: 'weekly_streak', icon: '🔥', px: 'fire', title: 'מתמיד שבועי', desc: 'שמרת על רצף של 3 פרשות שבוע ברציפות' },
+      { id: 'parsha_explorer', icon: '📜', px: 'scroll', title: 'חוקר הפרשות', desc: 'השלמת לפחות 3 פרשות שונות (כולל מהארכיון)' },
+      { id: 'generations_bridge', icon: '🌟', px: 'star', title: 'גשר בין דורות', desc: 'השלמת חידון גם במסלול מבוגרים וגם במצב ילדים' },
+      { id: 'challenge_envoy', icon: '⚔️', px: 'swords', title: 'שליח האתגר', desc: 'שלחת אתגר אישי לחבר או ניצחת בדו-קרב' }
+    ];
 
     function evaluateBadges(runCtx = {}) {
       if (!playerProfile.badges || typeof playerProfile.badges !== 'object') {
         playerProfile.badges = {};
       }
       const records = playerProfile.records || {};
-      const recordKeys = Object.keys(records);
-      const uniqueParshiot = new Set();
-      let hasAdults = false;
-      let hasKids = false;
-      let maxRecordedSteps = Number(playerProfile.bestSteps) || 0;
-
-      recordKeys.forEach(k => {
-        const recSteps = Number(records[k] && records[k].steps) || 0;
-        if (recSteps > maxRecordedSteps) maxRecordedSteps = recSteps;
-        if (k.endsWith('_kids')) {
-          hasKids = true;
-          uniqueParshiot.add(k.slice(0, -5));
-        } else if (k.endsWith('_adults')) {
-          hasAdults = true;
-          uniqueParshiot.add(k.slice(0, -7));
-        } else {
-          uniqueParshiot.add(k);
-        }
-      });
-
-      const hasRunSteps = typeof runCtx.runSteps === 'number';
-      const peakSteps = hasRunSteps ? Math.max(maxRecordedSteps, runCtx.runSteps) : maxRecordedSteps;
-      const perfectQs = Number(runCtx.perfectQuestions) || 0;
-      const wonChallenge = Boolean(runCtx.wonChallenge);
+      const recEntries = Object.entries(records);
+      const distinctParshiot = new Set(recEntries.map(([k]) => k.replace(/_(adults|kids)$/, '')));
+      const playedAdults = recEntries.some(([k]) => k.endsWith('_adults'));
+      const playedKids = recEntries.some(([k]) => k.endsWith('_kids'));
+      const maxSteps = Math.max(
+        Number(playerProfile.bestSteps) || 0,
+        Number(runCtx.runSteps) || 0,
+        ...recEntries.map(([, v]) => Number(v && v.steps) || 0)
+      );
 
       const checks = {
-        first_climb: recordKeys.length >= 1 || hasRunSteps,
-        summit_climber: peakSteps >= 600,
-        perfect_700: peakSteps >= 700,
-        sinai_blitz: perfectQs >= 5,
+        first_climb: recEntries.length > 0 || typeof runCtx.runSteps === 'number',
+        summit_climber: maxSteps >= 600,
+        perfect_tablets: maxSteps >= 700,
+        sinai_blitz: (Number(runCtx.perfectQuestions) || 0) >= 5 || maxSteps >= 700,
         weekly_streak: (Number(playerProfile.streak) || 0) >= 3,
-        parsha_explorer: uniqueParshiot.size >= 3,
-        generations_bridge: hasAdults && hasKids,
-        challenge_envoy: Boolean(playerProfile.challengeUsed) || wonChallenge
+        parsha_explorer: distinctParshiot.size >= 3,
+        generations_bridge: playedAdults && playedKids,
+        challenge_envoy: Boolean(playerProfile.challengeUsed || runCtx.wonChallenge)
       };
 
       const newlyUnlocked = [];
-      const now = Date.now();
-      BADGES_DEF.forEach(def => {
-        if (checks[def.id] && !playerProfile.badges[def.id]) {
-          playerProfile.badges[def.id] = { unlockedAt: now };
-          newlyUnlocked.push(def);
+      let changed = false;
+      BADGES_DEF.forEach(b => {
+        if (checks[b.id] && !playerProfile.badges[b.id]) {
+          playerProfile.badges[b.id] = Date.now();
+          newlyUnlocked.push(b);
+          changed = true;
         }
       });
 
-      if (newlyUnlocked.length > 0) {
-        saveProfile();
-      }
+      if (changed) saveProfile();
       return newlyUnlocked;
     }
 
-    function renderBadgesModal() {
-      const count = getUnlockedBadgesCount();
-      const total = BADGES_DEF.length;
-      const pct = Math.round((count / total) * 100);
-
-      const txtEl = document.getElementById('badges-progress-text');
-      const barEl = document.getElementById('badges-progress-bar');
-      const gridEl = document.getElementById('badges-grid');
-      if (txtEl) txtEl.textContent = `פתחת ${count} מתוך ${total} תגי הישג (${pct}%)`;
-      if (barEl) barEl.style.width = `${pct}%`;
-      if (!gridEl) return;
-
-      const unlockedMap = playerProfile.badges || {};
-      gridEl.innerHTML = BADGES_DEF.map(def => {
-        const entry = unlockedMap[def.id];
-        const unlocked = Boolean(entry);
-        const dateStr = (unlocked && entry.unlockedAt)
-          ? new Date(entry.unlockedAt).toLocaleDateString('he-IL')
-          : '';
-        return `
-          <div class="rounded-xl p-3 flex flex-col items-center text-center gap-1 border transition ${
-            unlocked
-              ? 'bg-amber-400/15 border-amber-400/65 shadow-sm'
-              : 'bg-slate-900/65 kids-surface border-slate-700/50 opacity-65'
-          }">
-            <div class="text-2xl ${unlocked ? '' : 'grayscale opacity-70'}">${def.icon}</div>
-            <div class="text-xs font-extrabold leading-tight ${unlocked ? 'text-amber-300 kids-dark-text' : 'text-slate-300 kids-muted-text'}">${escHtml(def.title)}</div>
-            <div class="text-[11px] leading-snug text-slate-300 kids-muted-text">${escHtml(def.desc)}</div>
-            <div class="mt-0.5 text-[10px] font-extrabold ${unlocked ? 'text-emerald-400 kids-dark-text' : 'text-slate-400'}">
-              ${unlocked ? `✓ נפתח${dateStr ? ` • ${dateStr}` : ''}` : '🔒 נעול'}
-            </div>
-          </div>
-        `;
-      }).join('');
+    function renderSummaryNewBadges(newlyUnlocked) {
+      const box = document.getElementById('sum-new-badges');
+      if (!box) return;
+      if (!newlyUnlocked || newlyUnlocked.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.innerHTML = `
+        <div class="text-xs font-extrabold text-amber-300 kids-dark-text">🎉 כל הכבוד! פתחת ${newlyUnlocked.length === 1 ? 'תג הישג חדש' : `${newlyUnlocked.length} תגי הישג חדשים`}:</div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          ${newlyUnlocked.map(b => `
+            <span class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-400/60 px-2.5 py-1 rounded-full text-xs font-extrabold text-white kids-dark-text">
+              ${pxIcon(b.px, 16)}<span>${escHtml(b.title)}</span>
+            </span>
+          `).join('')}
+        </div>
+      `;
+      box.classList.remove('hidden');
     }
 
     function openBadgesModal() {
       SFX.click();
       pauseTimerIfRunning();
       evaluateBadges();
-      renderBadgesModal();
+
+      const badges = playerProfile.badges || {};
+      const unlockedCount = Object.keys(badges).length;
+      const total = BADGES_DEF.length;
+
+      const progTxt = document.getElementById('badges-progress-text');
+      const progBar = document.getElementById('badges-progress-bar');
+      const grid = document.getElementById('badges-grid');
+
+      if (progTxt) progTxt.textContent = `פתחת ${unlockedCount} מתוך ${total} תגי הישג`;
+      if (progBar) progBar.style.width = `${Math.round((unlockedCount / total) * 100)}%`;
+
+      if (grid) {
+        grid.innerHTML = BADGES_DEF.map(b => {
+          const ts = badges[b.id];
+          const unlocked = Boolean(ts);
+          const dateStr = unlocked ? new Date(ts).toLocaleDateString('he-IL') : '';
+          return `
+            <div class="rounded-xl p-3 border flex flex-col gap-1 text-center transition ${
+              unlocked
+                ? 'bg-amber-400/15 border-amber-400/65 text-white kids-dark-text'
+                : 'bg-slate-900/60 kids-surface border-slate-700/50 opacity-65'
+            }">
+              <div class="flex justify-center my-0.5 ${unlocked ? '' : 'grayscale'}">${pxIcon(b.px, 32)}</div>
+              <div class="text-xs font-extrabold ${unlocked ? 'text-amber-300 kids-dark-text' : 'text-slate-300 kids-muted-text'}">${escHtml(b.title)}</div>
+              <div class="text-[10px] leading-snug text-slate-300 kids-muted-text">${escHtml(b.desc)}</div>
+              <div class="text-[9px] font-bold mt-auto pt-1 ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">
+                ${unlocked ? `✓ הושג ${dateStr}` : '🔒 נעול'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       const modal = document.getElementById('badges-modal');
       if (modal) modal.classList.remove('hidden');
     }
@@ -2489,330 +3083,14 @@
       resumeTimerIfPaused();
     }
 
-    function renderSummaryNewBadges(newlyUnlocked) {
-      const box = document.getElementById('sum-new-badges');
-      if (!box) return;
-      if (!newlyUnlocked || newlyUnlocked.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
-      const chips = newlyUnlocked.map(b =>
-        `<span class="inline-flex items-center gap-1 bg-amber-400/25 border border-amber-400/65 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-amber-200 kids-dark-text">${b.icon} ${escHtml(b.title)}</span>`
-      ).join('');
-      box.innerHTML = `
-        <div class="text-xs font-extrabold text-amber-300 kids-dark-text">🎉 כל הכבוד! פתחת ${newlyUnlocked.length === 1 ? 'תג הישג חדש' : `${newlyUnlocked.length} תגי הישג חדשים`}!</div>
-        <div class="flex flex-wrap items-center justify-center gap-1.5">${chips}</div>
-        <button type="button" onclick="openBadgesModal()" class="text-[11px] font-extrabold underline text-amber-200 kids-dark-text cursor-pointer bg-transparent border-0 mt-0.5">
-          צפה בכל התגים (${getUnlockedBadgesCount()}/${BADGES_DEF.length}) 🏅
-        </button>
-      `;
-      box.classList.remove('hidden');
-    }
-
-    function loadProfile() {
-      try {
-        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          playerProfile = {
-            name: typeof parsed.name === 'string' ? parsed.name : '',
-            mode: parsed.mode === 'kids' ? 'kids' : 'adults',
-            streak: Number(parsed.streak) || 0,
-            lastStreakParshaId: typeof parsed.lastStreakParshaId === 'string' ? parsed.lastStreakParshaId : '',
-            lastStreakAt: Number(parsed.lastStreakAt) || 0,
-            bestSteps: Number(parsed.bestSteps) || 0,
-            records: (parsed.records && typeof parsed.records === 'object') ? parsed.records : {},
-            badges: (parsed.badges && typeof parsed.badges === 'object') ? parsed.badges : {},
-            challengeUsed: Boolean(parsed.challengeUsed)
-          };
-
-          // Reset weekly streak if more than 14 days passed since last streak update
-          if (playerProfile.streak > 0 && playerProfile.lastStreakAt > 0 && (Date.now() - playerProfile.lastStreakAt) > STREAK_MAX_GAP_MS) {
-            playerProfile.streak = 0;
-            saveProfile();
-          }
-        }
-      } catch (e) {
-        console.warn('Could not load profile from localStorage:', e);
-      }
-      evaluateBadges();
-      renderProfileUI();
-    }
-
-    function saveProfile() {
-      try {
-        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(playerProfile));
-      } catch (e) {
-        console.warn('Could not save profile to localStorage:', e);
-      }
-    }
-
-    function renderProfileUI() {
-      const displayBar = document.getElementById('profile-display-bar');
-      const inputBox = document.getElementById('profile-input-box');
-      const nameLabel = document.getElementById('profile-name-label');
-      const streakVal = document.getElementById('profile-streak-val');
-      const bestVal = document.getElementById('profile-best-val');
-      const badgesVal = document.getElementById('profile-badges-val');
-
-      const hasName = Boolean(playerProfile.name && playerProfile.name.trim());
-      if (displayBar && inputBox) {
-        displayBar.classList.toggle('hidden', !hasName);
-        inputBox.classList.toggle('hidden', hasName);
-      }
-      if (nameLabel) nameLabel.textContent = playerProfile.name;
-      if (streakVal) streakVal.textContent = playerProfile.streak || 0;
-      if (bestVal) bestVal.textContent = playerProfile.bestSteps || 0;
-      if (badgesVal) badgesVal.textContent = `${getUnlockedBadgesCount()}/${BADGES_DEF.length}`;
-
-      const currentParsha = getParshaById(CURRENT_PARSHA_ID);
-      const titleEl = document.getElementById('start-parsha-title');
-      const statusEl = document.getElementById('start-official-status');
-      const btnStart = document.getElementById('btn-start-main');
-      const btnSummary = document.getElementById('btn-start-summary');
-      const summaryBtnText = document.getElementById('start-summary-btn-text');
-
-      if (isSyncingCloudParsha) {
-        if (titleEl) {
-          titleEl.textContent = (hasCloudCache && currentParsha) ? `פרשת ${currentParsha.name}` : 'טוען את פרשת השבוע...';
-        }
-        if (summaryBtnText) {
-          summaryBtnText.textContent = (hasCloudCache && currentParsha) ? `תקציר פרשת ${currentParsha.name}` : 'טוען תקציר פרשת השבוע...';
-        }
-        if (btnSummary) btnSummary.disabled = !hasCloudCache;
-        if (statusEl) {
-          statusEl.textContent = 'מסנכרן מהענן...';
-          statusEl.className = 'text-[11px] font-bold text-slate-300 kids-muted-text';
-        }
-        if (btnStart) {
-          btnStart.disabled = true;
-          btnStart.innerHTML = '<span>טוען פרשת השבוע...</span><span>⏳</span>';
-        }
-        return;
-      }
-
-      if (titleEl && currentParsha) {
-        titleEl.textContent = `פרשת ${currentParsha.name}`;
-      }
-      if (summaryBtnText && currentParsha) {
-        summaryBtnText.textContent = `תקציר פרשת ${currentParsha.name}`;
-      }
-      if (btnSummary) btnSummary.disabled = false;
-
-      const rec = currentParsha ? playerProfile.records[`${currentParsha.id}_${playerProfile.mode}`] : null;
-      if (statusEl) {
-        if (rec) {
-          statusEl.textContent = `הושלם (${rec.steps}/700) • מצב אימון`;
-          statusEl.className = 'text-[11px] font-bold text-amber-300 kids-muted-text';
-        } else {
-          statusEl.textContent = 'ניסיון רשמי פתוח';
-          statusEl.className = 'text-[11px] font-bold text-emerald-300 kids-muted-text';
-        }
-      }
-      if (btnStart) {
-        btnStart.disabled = false;
-        btnStart.innerHTML = rec
-          ? '<span>שחק שוב (אימון)</span><span>🔄</span>'
-          : '<span>התחלת הטיפוס</span><span>◀</span>';
-      }
-    }
-
-    function saveNickname() {
-      const inp = document.getElementById('nickname-input');
-      const val = inp.value.trim();
-      if (!val) {
-        inp.classList.add('animate-shake');
-        setTimeout(() => inp.classList.remove('animate-shake'), 350);
-        return;
-      }
-      SFX.click();
-      playerProfile.name = val;
-      saveProfile();
-      renderProfileUI();
-      showToast(`שלום ${val}! מוכנים לטיפוס`);
-    }
-
-    function openNicknameEdit() {
-      document.getElementById('profile-display-bar').classList.add('hidden');
-      document.getElementById('profile-input-box').classList.remove('hidden');
-      const inp = document.getElementById('nickname-input');
-      inp.value = playerProfile.name;
-      inp.focus();
-    }
-
     /* =========================================================================
-       4. MODE SWITCHER (Main "הטיפוס השבועי" vs Kids "מצב ילדים")
+       5.5. CLEAN SLIDE-IN SIDE DRAWER NAVIGATION
        ========================================================================= */
-    function setGameMode(mode) {
-      SFX.click();
-      playerProfile.mode = mode;
-      saveProfile();
-      applyModeUI();
-    }
-
-    function applyModeUI() {
-      const isKids = playerProfile.mode === 'kids';
-      document.body.classList.toggle('kids-mode', isKids);
-
-      const btnAdults = document.getElementById('mode-btn-adults');
-      const btnKids = document.getElementById('mode-btn-kids');
-      if (isKids) {
-        btnKids.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-sky-500 text-white shadow';
-        btnAdults.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900';
-        document.getElementById('start-subtitle').textContent = '🌟 מצב ילדים • הרפתקה צבעונית בהר סיני!';
-      } else {
-        btnAdults.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow';
-        btnKids.className = 'py-2 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
-        document.getElementById('start-subtitle').textContent = 'ויאמר • הטיפוס השבועי להר סיני';
-      }
-
-      document.getElementById('hud-mode-tag').classList.toggle('hidden', !isKids);
-      renderProfileUI();
-    }
-
-    /* =========================================================================
-       5. RETRO WEB AUDIO API SOUND ENGINE
-       ========================================================================= */
-    let audioCtx = null;
-    let isMuted = false;
-
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    function playTone(freq, duration, type = 'square', volume = 0.06, delay = 0) {
-      if (isMuted) return;
-      try {
-        initAudio();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + delay);
-        osc.stop(audioCtx.currentTime + delay + duration);
-      } catch (e) {}
-    }
-
-    const SFX = {
-      click: () => playTone(520, 0.045, 'triangle', 0.06),
-      step: (boost = 0, slow = false) =>
-        playTone(slow ? 190 + boost * 6 : 280 + boost * 14, slow ? 0.055 : 0.04, 'triangle', slow ? 0.038 : 0.045),
-      charge: () => {
-        [260, 310, 370, 440, 520, 620, 740].forEach((f, i) => playTone(f, 0.14, 'triangle', 0.045, i * 0.22));
-      },
-      chargePurple: () => {
-        [330, 392, 466, 523].forEach((f, i) => playTone(f, 0.12, 'triangle', 0.04, i * 0.18));
-      },
-      chargeBlue: () => {
-        playTone(293.66, 0.14, 'sine', 0.035, 0);
-        playTone(349.23, 0.16, 'sine', 0.035, 0.15);
-      },
-      burst: () => {
-        playTone(587.33, 0.08, 'square', 0.065, 0);
-        playTone(880, 0.14, 'square', 0.07, 0.06);
-      },
-      stuck: () => {
-        playTone(260, 0.06, 'triangle', 0.045, 0.05);
-        playTone(290, 0.06, 'triangle', 0.045, 0.16);
-        playTone(240, 0.09, 'sawtooth', 0.05, 0.52);
-        playTone(175, 0.14, 'sawtooth', 0.05, 0.62);
-        playTone(135, 0.18, 'sawtooth', 0.045, 0.75);
-      },
-      wrong: () => {
-        playTone(210, 0.11, 'sawtooth', 0.055, 0);
-        playTone(155, 0.15, 'sawtooth', 0.055, 0.09);
-      },
-      correct: () => {
-        playTone(523.25, 0.08, 'square', 0.05, 0);
-        playTone(659.25, 0.1, 'square', 0.05, 0.08);
-      },
-      fanfare: () => {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.18, 'square', 0.06, i * 0.11));
-      },
-      perfectSummit: () => {
-        const notes = [
-          { f: 523.25, d: 0.14, t: 0.00 },
-          { f: 659.25, d: 0.14, t: 0.10 },
-          { f: 783.99, d: 0.16, t: 0.20 },
-          { f: 1046.5, d: 0.28, t: 0.32 },
-          { f: 783.99, d: 0.14, t: 0.56 },
-          { f: 1046.5, d: 0.45, t: 0.70 },
-          { f: 1318.5, d: 0.55, t: 0.72 }
-        ];
-        notes.forEach(n => playTone(n.f, n.d, 'triangle', 0.075, n.t));
-        playTone(523.25, 0.6, 'sine', 0.05, 0.70);
-      },
-      modestSummit: () => {
-        [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.06, i * 0.14));
-      },
-      prayerChime: () => {
-        [329.63, 392.00, 493.88, 659.25].forEach((f, i) => playTone(f, 0.32, 'sine', 0.055, i * 0.18));
-      }
-    };
-
-    function toggleMute() {
-      isMuted = !isMuted;
-      document.getElementById('btn-mute').textContent = isMuted ? '🔇' : '🔊';
-      updateDrawerControlsUI();
-    }
-
-    /* =========================================================================
-       5.5. CLEAN SLIDE-IN SIDE DRAWER CONTROLS
-       ========================================================================= */
-    function updateDrawerControlsUI() {
-      const muteIcon = document.getElementById('drawer-mute-icon');
-      const muteState = document.getElementById('drawer-mute-state');
-      if (muteIcon) muteIcon.textContent = isMuted ? '🔇' : '🔊';
-      if (muteState) {
-        muteState.textContent = isMuted ? 'מושתק' : 'פעיל';
-        muteState.className = isMuted
-          ? 'text-xs font-extrabold text-rose-400'
-          : 'text-xs font-extrabold text-emerald-400 kids-dark-text';
-      }
-
-      const isKids = playerProfile.mode === 'kids';
-      const modeIcon = document.getElementById('drawer-mode-icon');
-      const modeLabel = document.getElementById('drawer-mode-label');
-      if (modeIcon) modeIcon.textContent = isKids ? '🏔️' : '🌟';
-      if (modeLabel) modeLabel.textContent = isKids ? 'מעבר לטיפוס השבועי (מבוגרים)' : 'מעבר למצב ילדים';
-
-      const curParsha = getParshaById(CURRENT_PARSHA_ID);
-      const curParshaEl = document.getElementById('drawer-current-parsha');
-      if (curParshaEl && curParsha) {
-        curParshaEl.textContent = `פרשת ${curParsha.name}`;
-      }
-      const drawerSumEl = document.getElementById('drawer-summary-parsha');
-      if (drawerSumEl && curParsha) {
-        drawerSumEl.textContent = `פרשת ${curParsha.name}`;
-      }
-
-      const metaEl = document.getElementById('drawer-player-meta');
-      if (metaEl) {
-        const namePart = playerProfile.name ? `שלום ${playerProfile.name}` : 'הטיפוס השבועי להר סיני';
-        metaEl.textContent = playerProfile.bestSteps > 0
-          ? `${namePart} • 🔥 ${playerProfile.streak || 0} • 🏆 ${playerProfile.bestSteps}`
-          : namePart;
-      }
-
-      const drawerBadgesEl = document.getElementById('drawer-badges-count');
-      if (drawerBadgesEl) {
-        drawerBadgesEl.textContent = `${getUnlockedBadgesCount()}/${BADGES_DEF.length}`;
-      }
-    }
-
     function openSideDrawer() {
       SFX.click();
       pauseTimerIfRunning();
-      updateDrawerControlsUI();
+      renderProfileUI();
+      updateMuteUI();
       const overlay = document.getElementById('side-drawer-overlay');
       const drawer = document.getElementById('side-drawer');
       if (overlay) overlay.classList.add('open');
@@ -2828,50 +3106,42 @@
     }
 
     function drawerAction(action) {
-      if (action === 'toggle-mute') {
-        toggleMute();
-        return;
-      }
-      if (action === 'toggle-mode') {
-        const nextMode = playerProfile.mode === 'kids' ? 'adults' : 'kids';
-        closeSideDrawer(true);
-        if (isMidGame()) {
-          openExitConfirmModal(() => {
-            setGameMode(nextMode);
-            showScreen('screen-start');
-          }, 'החלף מצב וצא');
-        } else {
-          setGameMode(nextMode);
-          if (state.activeScreen === 'screen-archive') renderArchive();
-        }
-        return;
-      }
-      closeSideDrawer(true);
+      const opensModal = (action === 'summary' || action === 'parsha-summary' || action === 'badges' || action === 'shabbat-print' || action === 'feedback');
+      closeSideDrawer(opensModal);
+
       if (action === 'home') {
         returnHome();
-      } else if (action === 'summary') {
+      } else if (action === 'summary' || action === 'parsha-summary') {
         openParshaSummary(CURRENT_PARSHA_ID);
       } else if (action === 'archive') {
         if (isMidGame()) {
-          openExitConfirmModal(() => {
-            openArchive();
-          }, 'עבור לארכיון');
+          openExitConfirmModal(() => openArchive(), 'עבור לארכיון');
         } else {
           openArchive();
         }
-      } else if (action === 'parsha-summary') {
-        openParshaSummaryModal(state.activeParshaId || CURRENT_PARSHA_ID);
       } else if (action === 'badges') {
         openBadgesModal();
       } else if (action === 'shabbat-print') {
         openShabbatPrintModal();
       } else if (action === 'feedback') {
         openFeedbackModal('suggestion', false);
+      } else if (action === 'toggle-mode') {
+        const nextMode = playerProfile.mode === 'kids' ? 'adults' : 'kids';
+        if (isMidGame()) {
+          openExitConfirmModal(() => {
+            setGameMode(nextMode);
+            returnHome(true);
+          }, 'החלף מסלול');
+        } else {
+          setGameMode(nextMode);
+        }
+      } else if (action === 'toggle-mute') {
+        toggleMute();
       }
     }
 
     /* =========================================================================
-       5.6. SHABBAT TABLE PRINTABLE WORKSHEET GENERATOR (A4 + Answer Key)
+       5.6. SHABBAT TABLE PRINTABLE MODE (A4 Worksheet + Answers Page)
        ========================================================================= */
     let shabbatPrintTrack = 'adults';
 
@@ -2886,9 +3156,7 @@
           `<option value="${escHtml(p.id)}" ${p.id === CURRENT_PARSHA_ID ? 'selected' : ''}>פרשת ${escHtml(p.name)}${p.isCurrent ? ' (פרשת השבוע)' : ''}</option>`
         ).join('');
       }
-
-      updateShabbatTrackButtonsUI();
-      renderShabbatPreview();
+      setShabbatPrintTrack(shabbatPrintTrack, true);
 
       const modal = document.getElementById('shabbat-print-modal');
       if (modal) modal.classList.remove('hidden');
@@ -2900,35 +3168,29 @@
       resumeTimerIfPaused();
     }
 
-    function setShabbatPrintTrack(track) {
-      SFX.click();
+    function setShabbatPrintTrack(track, silent = false) {
+      if (!silent) SFX.click();
       shabbatPrintTrack = track === 'kids' ? 'kids' : 'adults';
-      updateShabbatTrackButtonsUI();
-      renderShabbatPreview();
-    }
-
-    function updateShabbatTrackButtonsUI() {
       const btnA = document.getElementById('shabbat-track-adults');
       const btnK = document.getElementById('shabbat-track-kids');
       if (btnA) {
         btnA.className = shabbatPrintTrack === 'adults'
-          ? 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow'
+          ? 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950'
           : 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
       }
       if (btnK) {
         btnK.className = shabbatPrintTrack === 'kids'
-          ? 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-500 text-white shadow'
+          ? 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-500 text-white'
           : 'py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
       }
+      renderShabbatPreview();
     }
 
     function getShabbatSelectedData() {
       const sel = document.getElementById('shabbat-parsha-select');
-      const parshaId = sel ? sel.value : CURRENT_PARSHA_ID;
-      const parsha = getParshaById(parshaId);
-      const questions = (parsha && parsha.tracks && parsha.tracks[shabbatPrintTrack])
-        ? parsha.tracks[shabbatPrintTrack]
-        : (parsha && parsha.tracks ? parsha.tracks.adults : []);
+      const pid = (sel && sel.value) ? sel.value : CURRENT_PARSHA_ID;
+      const parsha = getParshaById(pid);
+      const questions = (parsha && parsha.tracks && (parsha.tracks[shabbatPrintTrack] || parsha.tracks.adults)) || [];
       const includeAnswers = Boolean(document.getElementById('shabbat-include-answers')?.checked);
       return { parsha, questions, includeAnswers };
     }
@@ -2938,92 +3200,55 @@
       const titleEl = document.getElementById('shabbat-preview-title');
       const pagesEl = document.getElementById('shabbat-preview-pages');
       const listEl = document.getElementById('shabbat-preview-list');
-      if (!parsha || !listEl) return;
 
-      const trackLabel = shabbatPrintTrack === 'kids' ? 'מסלול ילדים' : 'מסלול מבוגרים';
-      if (titleEl) titleEl.textContent = `פרשת ${parsha.name} • ${trackLabel} (${questions.length} שאלות)`;
-      if (pagesEl) pagesEl.textContent = includeAnswers ? '2 עמודי A4 (שאלות + תשובות)' : 'עמוד A4 אחד (שאלות בלבד)';
-
-      const typeNames = {
-        mcq: 'אמריקאית',
-        fill: 'השלם את הפסוק',
-        numeric: 'הערכה מספרית',
-        tf: 'נכון / לא נכון',
-        match: 'התאמת זוגות',
-        order: 'סידור אירועים'
-      };
-
-      listEl.innerHTML = questions.map((q, idx) => `
-        <div class="flex items-start gap-2 py-1 border-b border-slate-700/35 last:border-0">
-          <span class="font-extrabold text-amber-400 kids-dark-text shrink-0">${idx + 1}.</span>
-          <span class="flex-1 leading-snug">${escHtml(q.question)}</span>
-          <span class="text-[10px] opacity-70 shrink-0">${typeNames[q.type] || ''}</span>
-        </div>
-      `).join('');
+      if (titleEl) titleEl.textContent = `פרשת ${parsha ? parsha.name : ''} • ${questions.length} שאלות`;
+      if (pagesEl) pagesEl.textContent = includeAnswers ? '2 עמודי A4' : 'עמוד A4 אחד';
+      if (listEl) {
+        listEl.innerHTML = questions.map((q, idx) =>
+          `<div class="truncate py-0.5 border-b border-slate-700/30 last:border-0"><b class="text-amber-400 kids-dark-text">${idx + 1}.</b> ${escHtml(q.question || '')}</div>`
+        ).join('');
+      }
     }
 
     function buildShabbatPrintHTML() {
       const { parsha, questions, includeAnswers } = getShabbatSelectedData();
-      const trackLabel = shabbatPrintTrack === 'kids' ? 'מסלול ילדים 🌟' : 'מסלול מבוגרים 🏔️';
-      const hebrewLetters = ['א׳', 'ב׳', 'ג׳', 'ד׳'];
-
-      // Deterministic shuffle helper so worksheet items aren't in obvious solved order
-      const shuffleForPrint = (arr, seed) => {
-        const copy = arr.map((v, i) => ({ v, i }));
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = (seed + i * 7) % (i + 1);
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        if (copy.length > 1 && copy.every((it, idx) => it.i === idx)) {
-          [copy[0], copy[1]] = [copy[1], copy[0]];
-        }
-        return copy;
-      };
+      const trackLabel = shabbatPrintTrack === 'kids'
+        ? `${pxIcon('star', 14)} מסלול ילדים`
+        : `${pxIcon('mountain', 14)} מסלול מבוגרים`;
+      const heLetters = ['א׳', 'ב׳', 'ג׳', 'ד׳'];
 
       const questionsHtml = questions.map((q, idx) => {
         let bodyHtml = '';
         if (q.type === 'mcq' || q.type === 'fill') {
-          const tplHtml = q.type === 'fill' && q.verseTemplate
-            ? `<div class="font-verse" style="font-size:16px;font-weight:700;background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid #b45309;padding:6px 10px;border-radius:6px;margin:6px 0;">״${escHtml(q.verseTemplate)}״</div>`
+          const verseLine = (q.type === 'fill' && q.verseTemplate)
+            ? `<div class="font-verse" style="font-size:15px;font-weight:700;margin:4px 0 6px;padding:4px 8px;background:#fefce8;border-right:3px solid #d97706;">״${escHtml(q.verseTemplate)}״</div>`
             : '';
-          bodyHtml = `${tplHtml}
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:6px;font-size:13px;">
-              ${(q.options || []).map((opt, oi) => `<div>☐ <b>${hebrewLetters[oi] || (oi + 1)}.</b> ${escHtml(opt)}</div>`).join('')}
-            </div>`;
+          bodyHtml = `${verseLine}<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:4px;font-size:12.5px;">${
+            (q.options || []).map((opt, oi) => `<div>☐ <b>${heLetters[oi] || (oi + 1)}.</b> ${escHtml(opt)}</div>`).join('')
+          }</div>`;
         } else if (q.type === 'numeric') {
-          bodyHtml = `<div style="margin-top:8px;font-size:13px;">תשובה מספרית: ______________________ <span style="color:#64748b;font-size:11px;">(בול: 100 | ±${q.closeRange}: 75 | ±${q.midRange}: 50)</span></div>`;
+          bodyHtml = `<div style="margin-top:6px;font-size:12.5px;color:#334155;">תשובה מספרית: ___________________</div>`;
         } else if (q.type === 'tf') {
-          bodyHtml = `<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;">
-            ${(q.statements || []).map(st => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed #e2e8f0;padding-bottom:3px;">
-                <span>• ${escHtml(st.text)}</span>
-                <span style="white-space:nowrap;font-weight:700;">☐ נכון &nbsp; ☐ לא נכון</span>
-              </div>
-            `).join('')}
-          </div>`;
+          bodyHtml = `<div style="margin-top:4px;display:flex;flex-direction:column;gap:3px;font-size:12px;">${
+            (q.statements || []).map(st => `<div style="display:flex;justify-content:space-between;gap:8px;"><span>• ${escHtml(st.text)}</span><span style="white-space:nowrap;color:#475569;">☐ נכון &nbsp; ☐ לא נכון</span></div>`).join('')
+          }</div>`;
         } else if (q.type === 'match') {
           const pairs = q.pairs || [];
-          const lefts = shuffleForPrint(pairs.map(p => p.left), idx + 3);
-          bodyHtml = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;font-size:12.5px;">
-            <div style="display:flex;flex-direction:column;gap:4px;">
-              ${pairs.map((p, pi) => `<div><b>${pi + 1}.</b> ${escHtml(p.right)} &nbsp; ( ____ )</div>`).join('')}
-            </div>
-            <div style="display:flex;flex-direction:column;gap:4px;">
-              ${lefts.map((it, li) => `<div><b>${hebrewLetters[li] || (li + 1)}.</b> ${escHtml(it.v)}</div>`).join('')}
-            </div>
+          const shuffledLeft = pairs.map((p, i) => ({ text: p.left, idx: i })).sort((a, b) => ((a.idx * 7 + 3) % 5) - ((b.idx * 7 + 3) % 5));
+          bodyHtml = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:5px;font-size:12px;">
+            <div style="display:flex;flex-direction:column;gap:3px;">${pairs.map((p, i) => `<div><b>${i + 1}.</b> ${escHtml(p.right)}</div>`).join('')}</div>
+            <div style="display:flex;flex-direction:column;gap:3px;">${shuffledLeft.map(item => `<div>[ __ ] ${escHtml(item.text)}</div>`).join('')}</div>
           </div>`;
         } else if (q.type === 'order') {
-          const items = shuffleForPrint(q.items || [], idx + 5);
-          bodyHtml = `<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;">
-            ${items.map(it => `<div>[ ____ ] &nbsp; ${escHtml(it.v)}</div>`).join('')}
-          </div>`;
+          const items = (q.items || []).map((t, i) => ({ t, i })).sort((a, b) => ((a.i * 5 + 2) % 4) - ((b.i * 5 + 2) % 4));
+          bodyHtml = `<div style="margin-top:4px;display:flex;flex-direction:column;gap:3px;font-size:12px;">${
+            items.map(it => `<div>[ __ ] ${escHtml(it.t)}</div>`).join('')
+          }</div>`;
         }
 
         return `
           <div class="print-q-card">
-            <div style="font-weight:800;font-size:14px;color:#0f172a;line-height:1.35;">
-              <span style="color:#b45309;">${idx + 1}.</span> ${escHtml(q.question)}
-            </div>
+            <div style="font-size:13.5px;font-weight:800;color:#0f172a;">${idx + 1}. ${escHtml(q.question || '')}</div>
             ${bodyHtml}
           </div>
         `;
@@ -3033,37 +3258,29 @@
       if (includeAnswers) {
         const answersListHtml = questions.map((q, idx) => {
           let ansText = '';
-          if (q.type === 'mcq' || q.type === 'fill') {
-            ansText = escHtml((q.options && q.options[q.correctIndex]) || '');
-          } else if (q.type === 'numeric') {
-            ansText = `<b>${escHtml(q.answer)}</b> (קרוב ±${escHtml(q.closeRange)}, בינוני ±${escHtml(q.midRange)})`;
-          } else if (q.type === 'tf') {
-            ansText = (q.statements || []).map(st => `${st.isTrue ? '✓ נכון' : '✕ לא נכון'}: ${escHtml(st.text)}`).join(' • ');
-          } else if (q.type === 'match') {
-            ansText = (q.pairs || []).map(p => `${escHtml(p.right)} ← ${escHtml(p.left)}`).join(' | ');
-          } else if (q.type === 'order') {
-            ansText = (q.items || []).map((it, ii) => `${ii + 1}. ${escHtml(it)}`).join(' ← ');
-          }
+          if (q.type === 'mcq' || q.type === 'fill') ansText = (q.options || [])[q.correctIndex] || '';
+          else if (q.type === 'numeric') ansText = String(q.answer);
+          else if (q.type === 'tf') ansText = (q.statements || []).map(st => `${st.isTrue ? '✓' : '✕'} ${st.text}`).join(' | ');
+          else if (q.type === 'match') ansText = (q.pairs || []).map(p => `${p.right} ← ${p.left}`).join(' | ');
+          else if (q.type === 'order') ansText = (q.items || []).map((t, i) => `${i + 1}) ${t}`).join(' ← ');
 
           return `
-            <div class="print-q-card" style="padding:7px 10px;margin-bottom:7px;">
-              <div style="font-size:13px;font-weight:800;color:#0f172a;">
-                <span style="color:#b45309;">שאלה ${idx + 1}:</span> ${ansText}
-              </div>
-              ${q.verse ? `<div class="font-verse" style="font-size:14px;font-weight:700;color:#78350f;margin-top:3px;">״${escHtml(q.verse)}״ <span style="font-family:'Heebo',sans-serif;font-size:11px;font-weight:700;color:#64748b;">(${escHtml(q.source || '')})</span></div>` : ''}
-              ${q.explanation ? `<div style="font-size:12px;color:#334155;margin-top:2px;line-height:1.35;">${escHtml(q.explanation)}</div>` : ''}
+            <div class="print-q-card">
+              <div style="font-size:12.5px;font-weight:800;color:#0f172a;">${idx + 1}. ${escHtml(ansText)}</div>
+              ${q.verse ? `<div class="font-verse" style="font-size:13.5px;color:#78350f;margin-top:3px;">״${escHtml(q.verse)}״ <span style="font-family:'Heebo',sans-serif;font-size:11px;color:#64748b;">(${escHtml(q.source || '')})</span></div>` : ''}
+              ${q.explanation ? `<div style="font-size:11.5px;color:#334155;margin-top:2px;">${escHtml(q.explanation)}</div>` : ''}
             </div>
           `;
         }).join('');
 
         answersPageHtml = `
           <div class="print-page-break">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #b45309;padding-bottom:6px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #b45309;padding-bottom:6px;margin-bottom:10px;">
               <div>
-                <div style="font-size:18px;font-weight:800;color:#0f172a;">📜 דף תשובות, פסוקים והסברים למנחה השולחן</div>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">${pxIcon('scroll', 18)} דף תשובות, פסוקים והסברים למנחה השולחן</div>
                 <div style="font-size:12px;color:#475569;font-weight:700;">פרשת ${escHtml(parsha ? parsha.name : '')} • ${trackLabel}</div>
               </div>
-              <div style="font-size:12px;font-weight:800;color:#b45309;">ויאמר • VAYOMER</div>
+              <div style="width:105px;flex-shrink:0;">${createVayomerLogoSVG()}</div>
             </div>
             ${answersListHtml}
           </div>
@@ -3074,18 +3291,18 @@
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #b45309;padding-bottom:8px;margin-bottom:10px;">
             <div>
-              <div style="font-size:21px;font-weight:800;color:#0f172a;line-height:1.15;">🕯️ חידון שולחן שבת — פרשת ${escHtml(parsha ? parsha.name : '')}</div>
+              <div style="font-size:21px;font-weight:800;color:#0f172a;line-height:1.15;">${pxIcon('candles', 22)} חידון שולחן שבת — פרשת ${escHtml(parsha ? parsha.name : '')}</div>
               <div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:2px;">${trackLabel} • 7 שאלות • עד 700 צעדים לפסגת הר סיני</div>
             </div>
-            <div style="text-align:left;">
-              <div style="font-size:17px;font-weight:800;color:#b45309;letter-spacing:1px;" dir="ltr">VAYOMER:</div>
+            <div style="text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+              <div style="width:132px;">${createVayomerLogoSVG()}</div>
               <div style="font-size:11px;color:#64748b;font-weight:700;">vayomer-il.github.io</div>
             </div>
           </div>
           ${questionsHtml}
           <div style="margin-top:8px;padding-top:6px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:11px;color:#64748b;font-weight:700;">
-            <span>שבת שלום ומבורך! 🕯️🕯️</span>
-            <span>ויאמר • חידון פרשת השבוע</span>
+            <span>שבת שלום ומבורך! ${pxIcon('candles', 14)}</span>
+            <span>© 2026 ויאמר (VAYOMER) • כל הזכויות שמורות</span>
           </div>
         </div>
         ${answersPageHtml}
@@ -3420,7 +3637,7 @@
       if (paragraphs.length === 0) {
         bodyEl.innerHTML = `
           <div class="bg-slate-900/70 kids-surface border border-slate-700/60 rounded-xl p-4 text-center flex flex-col gap-1.5">
-            <div class="text-2xl">📜</div>
+            <div class="flex justify-center">${pxIcon('scroll', 28)}</div>
             <div class="text-sm font-extrabold text-amber-300 kids-dark-text">התקציר לפרשת ${escHtml(parsha.name)} יתווסף בקרוב</div>
             <p class="text-xs text-slate-300 kids-muted-text leading-relaxed">בינתיים אפשר לצאת לטיפוס וללמוד את סיפור הפרשה מתוך הפסוקים וההסברים שאחרי כל שאלה!</p>
           </div>
@@ -4480,7 +4697,7 @@
         const emptyCol = document.createElement('div');
         emptyCol.className = 'torah-column w-full min-w-full items-center text-center py-6';
         emptyCol.innerHTML = `
-          <div class="text-2xl">📜</div>
+          <div class="flex justify-center">${pxIcon('scroll', 28)}</div>
           <div class="font-bold text-sm text-amber-950">עדיין אין פרשות בחומש ${escHtml(chName)}</div>
           <p class="text-xs text-amber-900/75">הפרשות יתווספו אוטומטית עם התקדמות השנה.</p>
           <button type="button" onclick="setArchiveChumash('all')"
@@ -4511,16 +4728,16 @@
           </div>
           <div class="flex flex-col gap-1.5">
             <button type="button" onclick="startParsha('${escHtml(p.id)}')"
-              class="w-full py-2 rounded-lg font-extrabold text-xs cursor-pointer transition ${
+              class="w-full py-2 rounded-lg font-extrabold text-xs cursor-pointer transition inline-flex items-center justify-center gap-1.5 ${
                 rec
                   ? 'bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 border border-amber-800/30'
                   : 'bg-amber-600 hover:bg-amber-500 text-white shadow'
               }">
-              ${rec ? '🔄 שחק שוב (אימון)' : '🏔️ התחל טיפוס'}
+              ${rec ? '🔄 שחק שוב (אימון)' : `${pxIcon('mountain', 14)}<span>התחל טיפוס</span>`}
             </button>
             <button type="button" onclick="openParshaSummary('${escHtml(p.id)}')"
-              class="w-full py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition bg-amber-950/10 hover:bg-amber-950/20 text-amber-950 border border-amber-900/25">
-              📖 תקציר הפרשה
+              class="w-full py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition bg-amber-950/10 hover:bg-amber-950/20 text-amber-950 border border-amber-900/25 inline-flex items-center justify-center gap-1.5">
+              ${pxIcon('book', 14)}<span>תקציר הפרשה</span>
             </button>
           </div>
         `;
@@ -4575,11 +4792,11 @@
     ];
 
     const STATIONS = [
-      { min: 0,   label: '⛺ מחנה ישראל',  id: 'alt-st-0' },
-      { min: 150, label: '💎 אהרן והזקנים', id: 'alt-st-1' },
-      { min: 325, label: '⛰️ יהושע',       id: 'alt-st-2' },
-      { min: 500, label: '🔥 הענן והאש',   id: 'alt-st-3' },
-      { min: 600, label: '✨ פסגת הר סיני', id: 'alt-st-4' }
+      { min: 0,   label: '⛺ מחנה ישראל',  title: 'מחנה ישראל',  px: 'tent',     id: 'alt-st-0' },
+      { min: 150, label: '💎 אהרן והזקנים', title: 'אהרן והזקנים', px: 'sapphire', id: 'alt-st-1' },
+      { min: 325, label: '⛰️ יהושע',       title: 'יהושע',       px: 'mountain', id: 'alt-st-2' },
+      { min: 500, label: '🔥 הענן והאש',   title: 'הענן והאש',   px: 'fire',     id: 'alt-st-3' },
+      { min: 600, label: '✨ פסגת הר סיני', title: 'פסגת הר סיני', px: 'sparkles', id: 'alt-st-4' }
     ];
 
     function getStationForSteps(steps) {
@@ -5276,16 +5493,16 @@
       const banner = document.getElementById('learn-banner');
       if (gained >= 100) {
         banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-amber-400/20 border border-amber-400/60 text-amber-400 kids-dark-text';
-        banner.innerHTML = `<span>⚡</span><span>מעולה! +${gained} צעדים במעלה ההר</span>`;
+        banner.innerHTML = `${pxIcon('bolt', 18)}<span>מעולה! +${gained} צעדים במעלה ההר</span>`;
       } else if (gained >= 75) {
         banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-purple-500/20 border border-purple-400/60 text-purple-300 kids-dark-text';
-        banner.innerHTML = `<span>⛰️</span><span>יפה מאוד! +${gained} צעדים</span>`;
+        banner.innerHTML = `${pxIcon('mountain', 18)}<span>יפה מאוד! +${gained} צעדים</span>`;
       } else if (gained >= 25) {
         banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-sky-500/20 border border-sky-400/60 text-sky-300 kids-dark-text';
-        banner.innerHTML = `<span>👣</span><span>מתקדמים! +${gained} צעדים</span>`;
+        banner.innerHTML = `${pxIcon('footprints', 18)}<span>מתקדמים! +${gained} צעדים</span>`;
       } else {
         banner.className = 'rounded-xl p-2.5 text-center font-extrabold text-base flex items-center justify-center gap-2 bg-rose-500/20 border border-rose-400/50 text-rose-300 kids-dark-text';
-        banner.innerHTML = `<span>⛰️</span><span>0 צעדים הפעם — נמשיך בשאלה הבאה</span>`;
+        banner.innerHTML = `${pxIcon('mountain', 18)}<span>0 צעדים הפעם — נמשיך בשאלה הבאה</span>`;
       }
 
       document.getElementById('learn-q-recap').textContent = q.question;
@@ -5318,7 +5535,7 @@
 
       const isLast = state.currentIndex >= state.questions.length - 1;
       document.getElementById('btn-next-q').innerHTML = isLast
-        ? '<span>לסיכום הטיפוס 🏔️</span>'
+        ? `<span>לסיכום הטיפוס</span>${pxIcon('mountain', 18)}`
         : '<span>לשאלה הבאה ←</span>';
 
       updateHUD();
@@ -5401,13 +5618,13 @@
       document.getElementById('sum-parsha-label').textContent = `פרשת ${parsha.name} • ${playerProfile.mode === 'kids' ? 'מצב ילדים' : 'הטיפוס השבועי'}`;
       document.getElementById('sum-run-type').textContent = state.isPractice ? 'מצב אימון' : 'ניסיון רשמי ✓';
       const durBadge = document.getElementById('sum-duration-badge');
-      if (durBadge) durBadge.textContent = `⏱️ ${formatDurationShort(runDurationSec)}`;
+      if (durBadge) durBadge.innerHTML = `${pxIcon('timer', 13)}<span>${formatDurationShort(runDurationSec)}</span>`;
 
-      let badgeTxt = station.label;
-      if (state.totalSteps >= 700) badgeTxt = '👑 700 עגול • הרמת לוחות הברית!';
-      else if (state.totalSteps >= 650) badgeTxt = '✨ קרבת הלוחות • פסגת הר סיני';
-      else if (state.totalSteps >= 600) badgeTxt = '🙏 תפילה והודיה בפסגה';
-      document.getElementById('sum-station-badge').textContent = badgeTxt;
+      let badgeHtml = `${pxIcon(station.px, 16)}<span>${escHtml(station.title)}</span>`;
+      if (state.totalSteps >= 700) badgeHtml = `${pxIcon('tablets', 18)}<span>700 עגול • הרמת לוחות הברית!</span>`;
+      else if (state.totalSteps >= 650) badgeHtml = `${pxIcon('sparkles', 16)}<span>קרבת הלוחות • פסגת הר סיני</span>`;
+      else if (state.totalSteps >= 600) badgeHtml = `${pxIcon('sparkles', 16)}<span>תפילה והודיה בפסגה</span>`;
+      document.getElementById('sum-station-badge').innerHTML = badgeHtml;
       document.getElementById('sum-total-steps').textContent = state.totalSteps;
 
       // Option B: Live Cloud Distribution Percentile & Leaderboard (with speed tie-breaker & deduplication)
@@ -5442,20 +5659,31 @@
           if (m.steps === state.totalSteps && typeof m.durationSec === 'number' && m.durationSec > runDurationSec) return true;
           return false;
         }).length;
-        const pctBetter = others.length > 0 ? Math.min(99, Math.max(12, Math.round((belowMe / others.length) * 100))) : 95;
-        document.getElementById('sum-percentile-text').textContent = state.totalSteps >= 700
-          ? `הגעת לפסגה המושלמת ב-${formatDurationShort(runDurationSec)} — מהראשונים השבוע!`
-          : (others.length === 0
-              ? 'את/ה מהראשונים שטיפסו בפרשה זו השבוע!'
-              : `טיפסת גבוה יותר מ-${pctBetter}% מהשחקנים בפרשה זו!`);
+        const pct = others.length > 0 ? Math.round((belowMe / others.length) * 100) : 100;
+        const pctEl = document.getElementById('sum-percentile-text');
+        if (pctEl) {
+          pctEl.textContent = state.totalSteps >= 700
+            ? 'שיא מושלם! הגעת לפסגת הר סיני (700/700)!'
+            : (others.length > 0
+                ? `טיפסת גבוה יותר מ-${pct}% מהשחקנים השבוע!`
+                : 'אתה מהראשונים שטיפסו להר סיני השבוע!');
+        }
 
-        document.getElementById('sum-lb-mode').textContent = playerProfile.mode === 'kids' ? '🌟 מצב ילדים' : '🏔️ הטיפוס השבועי';
+        document.getElementById('sum-lb-mode').innerHTML = playerProfile.mode === 'kids'
+          ? `${pxIcon('star', 13)}<span>מצב ילדים</span>`
+          : `${pxIcon('mountain', 13)}<span>הטיפוס השבועי</span>`;
         const lbDiv = document.getElementById('sum-leaderboard');
         lbDiv.innerHTML = '';
         combined.slice(0, 5).forEach((entry, idx) => {
-          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+          const medal = idx === 0
+            ? pxIcon('medal_gold', 18)
+            : idx === 1
+              ? pxIcon('medal_silver', 18)
+              : idx === 2
+                ? pxIcon('medal_bronze', 18)
+                : `${idx + 1}.`;
           const timeChip = entry.durationSec
-            ? `<span class="text-[10px] font-bold opacity-75 tabular-nums">⏱️ ${formatDurationShort(entry.durationSec)}</span>`
+            ? `<span class="text-[10px] font-bold opacity-75 tabular-nums inline-flex items-center gap-0.5">${pxIcon('timer', 12)}<span>${formatDurationShort(entry.durationSec)}</span></span>`
             : '';
           const row = document.createElement('div');
           row.className = `flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${
@@ -5463,7 +5691,7 @@
           }`;
           row.innerHTML = `
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-5 text-center shrink-0">${medal}</span>
+              <span class="w-5 text-center shrink-0 inline-flex items-center justify-center">${medal}</span>
               <span class="truncate">${escHtml(entry.name)}${entry.isMe ? ' (את/ה)' : ''}</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -5686,13 +5914,13 @@
 
       if (diff > 0) {
         box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-emerald-500/20 border-emerald-400/70 text-emerald-200 kids-dark-text';
-        box.innerHTML = `🏆 ניצחת את האתגר! עקפת את ${oppName} (${incomingChallenge.steps}) ב-${diff} צעדים — שלח אתגר חזרה!`;
+        box.innerHTML = `${pxIcon('trophy', 17)} ניצחת את האתגר! עקפת את ${oppName} (${incomingChallenge.steps}) ב-${diff} צעדים — שלח אתגר חזרה!`;
       } else if (diff === 0) {
         box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-sky-500/20 border-sky-400/70 text-sky-200 kids-dark-text';
         box.innerHTML = `🤝 תיקו צמוד עם ${oppName}! שניכם טיפסתם בדיוק ${state.totalSteps} צעדים!`;
       } else {
         box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-rose-500/20 border-rose-400/60 text-rose-200 kids-dark-text';
-        box.innerHTML = `⚔️ ${oppName} עדיין מוביל/ה ב-${Math.abs(diff)} צעדים (${incomingChallenge.steps} מול ${state.totalSteps}) — לחץ "אימון" לסיבוב נקמה!`;
+        box.innerHTML = `${pxIcon('swords', 17)} ${oppName} עדיין מוביל/ה ב-${Math.abs(diff)} צעדים (${incomingChallenge.steps} מול ${state.totalSteps}) — לחץ "אימון" לסיבוב נקמה!`;
       }
 
       box.classList.remove('hidden');
@@ -5835,53 +6063,53 @@
     }
 
     function drawCardVayomerLogo(c, centerX, topY, scale = 0.88) {
+      const { grid, W, H } = buildVayomerPixelMatrix();
+      const targetW = 560 * scale;
+      const pxSize = targetW / (W + 2);
+      const startX = Math.round(centerX - targetW / 2);
+      const startY = Math.round(topY + 6 * scale);
+
       c.save();
-      c.translate(centerX - (560 * scale) / 2, topY);
-      c.scale(scale, scale);
-      c.direction = 'ltr';
-      c.textAlign = 'center';
-      c.textBaseline = 'alphabetic';
-      c.fillStyle = '#f4b41a';
-      c.shadowColor = 'rgba(0, 0, 0, 0.25)';
-      c.shadowBlur = 8;
-      c.shadowOffsetY = 3;
-      c.font = '700 92px Georgia, "Times New Roman", serif';
+      c.imageSmoothingEnabled = false;
 
-      const letters = [
-        ['V', 52], ['A', 122], ['Y', 192], ['O', 268],
-        ['M', 356], ['E', 434], ['R', 496]
-      ];
-      letters.forEach(([ch, lx]) => c.fillText(ch, lx, 92));
+      // Subtle pixel drop shadow
+      c.fillStyle = 'rgba(69, 26, 3, 0.5)';
+      for (let y = 0; y < H; y++) {
+        const py0 = startY + Math.round((y + 1) * pxSize);
+        const py1 = startY + Math.round((y + 2) * pxSize);
+        const ph = Math.max(1, py1 - py0);
+        for (let x = 0; x < W; x++) {
+          if (!grid[y][x]) continue;
+          const px0 = startX + Math.round((x + 1) * pxSize);
+          const px1 = startX + Math.round((x + 2) * pxSize);
+          c.fillRect(px0, py0, Math.max(1, px1 - px0), ph);
+        }
+      }
 
-      // Patach under V
-      drawCardRoundedRect(c, 34, 106, 36, 7, 1);
-      c.fill();
+      // Gold beveled foreground pixels
+      for (let y = 0; y < H; y++) {
+        const py0 = startY + Math.round(y * pxSize);
+        const py1 = startY + Math.round((y + 1) * pxSize);
+        const ph = Math.max(1, py1 - py0);
+        for (let x = 0; x < W; x++) {
+          if (!grid[y][x]) continue;
+          const up = y > 0 && grid[y - 1][x];
+          const down = y < H - 1 && grid[y + 1][x];
+          const left = x > 0 && grid[y][x - 1];
+          const right = x < W - 1 && grid[y][x + 1];
 
-      // Chevron accent under Y
-      c.beginPath();
-      c.moveTo(184, 104);
-      c.lineTo(201, 117);
-      c.lineTo(184, 130);
-      c.strokeStyle = '#f4b41a';
-      c.lineWidth = 6.5;
-      c.lineCap = 'square';
-      c.lineJoin = 'miter';
-      c.stroke();
+          let fill = '#f5b818';
+          if (!up && !left) fill = '#fef08a';
+          else if (!up) fill = '#fde047';
+          else if (!down) fill = '#d97706';
+          else if (!right) fill = '#e59a0e';
 
-      // Holam above O, Segol under M, and Colon (:) on the RIGHT of R
-      const dots = [
-        [305, 22, 7],
-        [346, 110, 6],
-        [366, 110, 6],
-        [356, 126, 6],
-        [536, 54, 7.5],
-        [536, 84, 7.5]
-      ];
-      dots.forEach(([dx, dy, dr]) => {
-        c.beginPath();
-        c.arc(dx, dy, dr, 0, Math.PI * 2);
-        c.fill();
-      });
+          const px0 = startX + Math.round(x * pxSize);
+          const px1 = startX + Math.round((x + 1) * pxSize);
+          c.fillStyle = fill;
+          c.fillRect(px0, py0, Math.max(1, px1 - px0), ph);
+        }
+      }
 
       c.restore();
     }
@@ -6957,37 +7185,6 @@
       };
     }
 
-    function updateAdminSummaryStatus() {
-      const stEl = document.getElementById('ed-summary-status');
-      const d = adminState.draftParsha;
-      if (!stEl || !d) return;
-      const hasA = Boolean(d.summary && d.summary.trim());
-      const hasK = Boolean(d.kidsSummary && d.kidsSummary.trim());
-      if (hasA && hasK) stEl.textContent = 'מבוגרים + ילדים מוכן ✓';
-      else if (hasA) stEl.textContent = 'תקציר מבוגרים מוכן ✓';
-      else if (hasK) stEl.textContent = 'תקציר ילדים מוכן ✓';
-      else stEl.textContent = 'לחץ לפתיחה';
-    }
-
-    function captureEditorMetadataFromInputs() {
-      if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
-      adminState.draftParsha.id = (document.getElementById('ed-parsha-id').value || '').trim().toLowerCase();
-      adminState.draftParsha.name = (document.getElementById('ed-parsha-name').value || '').trim();
-      adminState.draftParsha.hebrewDate = (document.getElementById('ed-parsha-date').value || '').trim();
-      const sumInp = document.getElementById('ed-parsha-summary');
-      const kidsSumInp = document.getElementById('ed-parsha-kids-summary');
-      if (sumInp) adminState.draftParsha.summary = sumInp.value.trim();
-      if (kidsSumInp) adminState.draftParsha.kidsSummary = kidsSumInp.value.trim();
-      updateAdminSummaryStatus();
-    }
-
-    function captureEditorMetadataFromInputs() {
-      if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
-      adminState.draftParsha.id = (document.getElementById('ed-parsha-id').value || '').trim().toLowerCase();
-      adminState.draftParsha.name = (document.getElementById('ed-parsha-name').value || '').trim();
-      adminState.draftParsha.hebrewDate = (document.getElementById('ed-parsha-date').value || '').trim();
-    }
-
     function adminSwitchEditorTrack(track) {
       captureEditorMetadataFromInputs();
       adminState.editorTrack = track === 'kids' ? 'kids' : 'adults';
@@ -7590,6 +7787,7 @@
       if (headerLogo) {
         headerLogo.innerHTML = createVayomerLogoSVG();
       }
+      hydratePixelIcons();
 
       loadCloudCache();
       loadProfile();
