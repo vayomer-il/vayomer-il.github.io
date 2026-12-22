@@ -43,9 +43,9 @@
     :root {
       --gold: #f4b41a;
       --gold-bright: #fde047;
-      --navy-glass: rgba(11, 18, 40, 0.87);
-      --navy-border: rgba(244, 180, 26, 0.36);
-      --hud-bg: rgba(10, 16, 36, 0.8);
+      --navy-glass: rgba(24, 24, 58, 0.85);
+      --navy-border: rgba(251, 191, 36, 0.44);
+      --hud-bg: rgba(24, 24, 58, 0.82);
       --text-main: #f8fafc;
     }
 
@@ -69,7 +69,7 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: #0b1026;
+      background-color: #241e4e;
       color: var(--text-main);
       font-family: 'Heebo', sans-serif;
       overflow-x: hidden;
@@ -144,11 +144,11 @@
       top: 74px;
       height: 212px;
       z-index: 15;
-      background: rgba(10, 16, 36, 0.78);
+      background: rgba(24, 24, 58, 0.8);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(244, 180, 26, 0.35);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
       border-radius: 16px;
       padding: 8px 9px;
       pointer-events: none;
@@ -206,13 +206,22 @@
 
     /* Option / Choice Button */
     .btn-option {
-      background: rgba(30, 41, 75, 0.86);
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(44, 44, 92, 0.86);
+      border: 1.5px solid rgba(196, 181, 253, 0.28);
       color: #f8fafc;
       border-radius: 14px;
       transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
       user-select: none;
+    }
+    body.kids-mode .btn-option {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(62, 58, 118, 0.94);
+      border-color: rgba(251, 191, 36, 0.72);
     }
     body.kids-mode .btn-option {
       background: #ffffff;
@@ -657,8 +666,9 @@
             <span data-px="scroll" data-px-size="20" class="inline-flex items-center"></span>
             <span>ארכיון הפרשות</span>
           </h2>
-          <button type="button" onclick="returnHome()" class="btn-option px-3 py-1.5 text-xs font-bold">
-            חזרה ↩
+          <button type="button" onclick="returnHome()" class="btn-option px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+            <span>חזרה</span>
+            <span data-px="back" data-px-size="14" class="inline-flex items-center"></span>
           </button>
         </div>
 
@@ -744,8 +754,9 @@
         </button>
 
         <button type="button" onclick="openFeedbackModal('bug', true)"
-          class="text-[11px] font-bold text-slate-400 hover:text-amber-300 kids-muted-text transition text-center py-0.5 cursor-pointer bg-transparent border-0">
-          ⚠️ מצאת טעות בשאלה או בפסוק? דווח לנו
+          class="text-[11px] font-bold text-slate-400 hover:text-amber-300 kids-muted-text transition text-center py-0.5 cursor-pointer bg-transparent border-0 inline-flex items-center justify-center gap-1.5">
+          <span data-px="warning" data-px-size="14" class="inline-flex items-center"></span>
+          <span>מצאת טעות בשאלה או בפסוק? דווח לנו</span>
         </button>
       </section>
 
@@ -807,7 +818,7 @@
         <!-- Share, Replay & Archive -->
         <div class="flex flex-col gap-2">
           <button type="button" onclick="shareWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
-            <span>📲</span>
+            <span data-px="share" data-px-size="18" class="inline-flex items-center"></span>
             <span>שתף תוצאה בוואטסאפ</span>
           </button>
           <button type="button" onclick="openShareCardModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
@@ -819,18 +830,18 @@
               <span data-px="swords" data-px-size="16" class="inline-flex items-center"></span><span>אתגר חבר בוואטסאפ</span>
             </button>
             <button type="button" onclick="copyChallengeLink()" class="btn-option py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
-              <span>🔗</span><span>העתק קישור אתגר</span>
+              <span data-px="link" data-px-size="15" class="inline-flex items-center"></span><span>העתק קישור אתגר</span>
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="copyShareText()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1">
-              <span>📋</span><span>העתק</span>
+            <button type="button" onclick="copyShareText()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
+              <span data-px="copy" data-px-size="15" class="inline-flex items-center"></span><span>העתק</span>
             </button>
-            <button type="button" onclick="openArchive()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1">
+            <button type="button" onclick="openArchive()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
               <span data-px="scroll" data-px-size="15" class="inline-flex items-center"></span><span>ארכיון</span>
             </button>
-            <button type="button" onclick="startParsha(state.activeParshaId)" class="btn-primary py-2.5 text-xs font-extrabold flex items-center justify-center gap-1">
-              <span>🔄</span><span>אימון</span>
+            <button type="button" onclick="startParsha(state.activeParshaId)" class="btn-primary py-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span data-px="replay" data-px-size="15" class="inline-flex items-center"></span><span>אימון</span>
             </button>
           </div>
         </div>
@@ -1341,12 +1352,12 @@
       <div class="flex flex-col sm:flex-row gap-2">
         <button type="button" onclick="executeShabbatPrint()"
           class="btn-primary flex-1 py-3 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2">
-          <span>🖨️</span>
+          <span data-px="print" data-px-size="18" class="inline-flex items-center"></span>
           <span>הדפס / שמור כ-PDF</span>
         </button>
         <button type="button" onclick="downloadShabbatWorksheet()"
           class="btn-option sm:w-40 py-3 px-3 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
-          <span>⬇️</span>
+          <span data-px="download" data-px-size="16" class="inline-flex items-center"></span>
           <span>הורד דף A4</span>
         </button>
       </div>
@@ -1377,11 +1388,11 @@
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="shareVisualCard()"
           class="py-3 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-lg transition cursor-pointer">
-          <span>📲</span><span>שתף תמונה</span>
+          <span data-px="share" data-px-size="17" class="inline-flex items-center"></span><span>שתף תמונה</span>
         </button>
         <button type="button" onclick="downloadShareCard()"
           class="btn-primary py-3 px-2 text-sm font-extrabold flex items-center justify-center gap-1.5">
-          <span>⬇️</span><span>הורד PNG</span>
+          <span data-px="download" data-px-size="17" class="inline-flex items-center"></span><span>הורד PNG</span>
         </button>
       </div>
     </div>
@@ -1485,12 +1496,12 @@
 
       <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
         <button id="fb-cat-suggestion" type="button" onclick="setFeedbackCategory('suggestion')"
-          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow">
-          💡 הצעה לשיפור
+          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow inline-flex items-center justify-center gap-1.5">
+          <span data-px="bulb" data-px-size="15" class="inline-flex items-center"></span><span>הצעה לשיפור</span>
         </button>
         <button id="fb-cat-bug" type="button" onclick="setFeedbackCategory('bug')"
-          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
-          ⚠️ דיווח על טעות
+          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text inline-flex items-center justify-center gap-1.5">
+          <span data-px="warning" data-px-size="15" class="inline-flex items-center"></span><span>דיווח על טעות</span>
         </button>
       </div>
 
@@ -1516,7 +1527,7 @@
 
       <button id="fb-submit-btn" type="button" onclick="submitFeedbackForm()"
         class="btn-primary w-full py-3 text-sm font-extrabold flex items-center justify-center gap-2">
-        <span>📨</span>
+        <span data-px="send" data-px-size="16" class="inline-flex items-center"></span>
         <span>שלח הודעה</span>
       </button>
     </div>
@@ -2000,7 +2011,17 @@
       bolt: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="4" height="2" fill="#d97706"/><rect x="5" y="3" width="5" height="2" fill="#facc15"/><rect x="3" y="5" width="5" height="2" fill="#facc15"/><rect x="3" y="7" width="9" height="2" fill="#f59e0b"/><rect x="7" y="9" width="5" height="2" fill="#facc15"/><rect x="6" y="11" width="4" height="2" fill="#f59e0b"/><rect x="5" y="13" width="3" height="2" fill="#b45309"/><rect x="6" y="4" width="2" height="3" fill="#ffffff"/><rect x="7" y="8" width="2" height="3" fill="#ffffff"/></svg>`,
       medal_gold: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#ef4444"/><rect x="4" y="4" width="8" height="10" fill="#d97706"/><rect x="3" y="6" width="10" height="6" fill="#d97706"/><rect x="5" y="5" width="6" height="8" fill="#fde047"/><rect x="7" y="6" width="2" height="6" fill="#92400e"/><rect x="6" y="7" width="1" height="1" fill="#92400e"/><rect x="6" y="11" width="4" height="1" fill="#92400e"/></svg>`,
       medal_silver: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#3b82f6"/><rect x="4" y="4" width="8" height="10" fill="#64748b"/><rect x="3" y="6" width="10" height="6" fill="#64748b"/><rect x="5" y="5" width="6" height="8" fill="#e2e8f0"/><rect x="6" y="6" width="4" height="1" fill="#334155"/><rect x="9" y="7" width="1" height="2" fill="#334155"/><rect x="6" y="9" width="4" height="1" fill="#334155"/><rect x="6" y="10" width="1" height="1" fill="#334155"/><rect x="6" y="11" width="4" height="1" fill="#334155"/></svg>`,
-      medal_bronze: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#10b981"/><rect x="4" y="4" width="8" height="10" fill="#92400e"/><rect x="3" y="6" width="10" height="6" fill="#92400e"/><rect x="5" y="5" width="6" height="8" fill="#f59e0b"/><rect x="6" y="6" width="4" height="1" fill="#451a03"/><rect x="9" y="7" width="1" height="4" fill="#451a03"/><rect x="7" y="8" width="2" height="1" fill="#451a03"/><rect x="6" y="11" width="4" height="1" fill="#451a03"/></svg>`
+      medal_bronze: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="3" fill="#10b981"/><rect x="4" y="4" width="8" height="10" fill="#92400e"/><rect x="3" y="6" width="10" height="6" fill="#92400e"/><rect x="5" y="5" width="6" height="8" fill="#f59e0b"/><rect x="6" y="6" width="4" height="1" fill="#451a03"/><rect x="9" y="7" width="1" height="4" fill="#451a03"/><rect x="7" y="8" width="2" height="1" fill="#451a03"/><rect x="6" y="11" width="4" height="1" fill="#451a03"/></svg>`,
+      replay: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="2" fill="#1e293b"/><rect x="3" y="4" width="3" height="2" fill="#1e293b"/><rect x="10" y="3" width="4" height="4" fill="#1e293b"/><rect x="2" y="6" width="3" height="5" fill="#1e293b"/><rect x="11" y="9" width="3" height="3" fill="#1e293b"/><rect x="5" y="12" width="6" height="2" fill="#1e293b"/><rect x="5" y="3" width="6" height="1" fill="#f59e0b"/><rect x="11" y="4" width="2" height="2" fill="#fde047"/><rect x="3" y="5" width="2" height="6" fill="#f59e0b"/><rect x="5" y="12" width="6" height="1" fill="#d97706"/><rect x="11" y="9" width="2" height="3" fill="#d97706"/><rect x="4" y="4" width="2" height="1" fill="#fde047"/></svg>`,
+      back: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="2" height="2" fill="#1e293b"/><rect x="4" y="4" width="4" height="2" fill="#1e293b"/><rect x="2" y="6" width="10" height="4" fill="#1e293b"/><rect x="4" y="10" width="4" height="2" fill="#1e293b"/><rect x="6" y="12" width="2" height="2" fill="#1e293b"/><rect x="11" y="8" width="3" height="6" fill="#1e293b"/><rect x="6" y="3" width="1" height="2" fill="#fde047"/><rect x="4" y="5" width="3" height="2" fill="#f59e0b"/><rect x="3" y="7" width="9" height="2" fill="#fde047"/><rect x="4" y="9" width="3" height="2" fill="#d97706"/><rect x="6" y="11" width="1" height="2" fill="#d97706"/><rect x="12" y="9" width="1" height="4" fill="#f59e0b"/></svg>`,
+      share: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="9" y="1" width="5" height="5" fill="#064e3b"/><rect x="10" y="2" width="3" height="3" fill="#fef08a"/><rect x="2" y="5" width="5" height="6" fill="#064e3b"/><rect x="3" y="6" width="3" height="4" fill="#fef08a"/><rect x="9" y="10" width="5" height="5" fill="#064e3b"/><rect x="10" y="11" width="3" height="3" fill="#fef08a"/><rect x="6" y="4" width="4" height="2" fill="#064e3b"/><rect x="6" y="10" width="4" height="2" fill="#064e3b"/><rect x="7" y="5" width="2" height="1" fill="#ffffff"/><rect x="7" y="10" width="2" height="1" fill="#ffffff"/></svg>`,
+      link: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="7" height="6" fill="#1e293b"/><rect x="2" y="6" width="5" height="4" fill="#38bdf8"/><rect x="3" y="7" width="3" height="2" fill="#0f172a"/><rect x="8" y="5" width="7" height="6" fill="#1e293b"/><rect x="9" y="6" width="5" height="4" fill="#38bdf8"/><rect x="10" y="7" width="3" height="2" fill="#0f172a"/><rect x="5" y="7" width="6" height="2" fill="#fde047"/></svg>`,
+      copy: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="9" height="11" fill="#1e293b"/><rect x="5" y="2" width="7" height="9" fill="#cbd5e1"/><rect x="2" y="4" width="9" height="11" fill="#1e293b"/><rect x="3" y="5" width="7" height="9" fill="#fef3c7"/><rect x="4" y="7" width="5" height="1" fill="#92400e"/><rect x="4" y="9" width="5" height="1" fill="#92400e"/><rect x="4" y="11" width="4" height="1" fill="#92400e"/></svg>`,
+      print: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="4" fill="#1e293b"/><rect x="5" y="2" width="6" height="3" fill="#f8fafc"/><rect x="1" y="5" width="14" height="6" fill="#1e293b"/><rect x="2" y="6" width="12" height="4" fill="#64748b"/><rect x="11" y="7" width="2" height="1" fill="#4ade80"/><rect x="4" y="9" width="8" height="6" fill="#1e293b"/><rect x="5" y="10" width="6" height="4" fill="#fef3c7"/><rect x="6" y="11" width="4" height="1" fill="#475569"/><rect x="6" y="13" width="3" height="1" fill="#475569"/></svg>`,
+      download: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="7" fill="#1e293b"/><rect x="7" y="2" width="2" height="6" fill="#38bdf8"/><rect x="3" y="7" width="10" height="2" fill="#1e293b"/><rect x="5" y="9" width="6" height="2" fill="#1e293b"/><rect x="7" y="11" width="2" height="1" fill="#1e293b"/><rect x="4" y="7" width="8" height="1" fill="#7dd3fc"/><rect x="6" y="8" width="4" height="2" fill="#38bdf8"/><rect x="2" y="12" width="12" height="3" fill="#1e293b"/><rect x="3" y="13" width="10" height="1" fill="#f59e0b"/></svg>`,
+      warning: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2" fill="#78350f"/><rect x="6" y="3" width="4" height="2" fill="#78350f"/><rect x="5" y="5" width="6" height="2" fill="#78350f"/><rect x="4" y="7" width="8" height="2" fill="#78350f"/><rect x="3" y="9" width="10" height="2" fill="#78350f"/><rect x="2" y="11" width="12" height="3" fill="#78350f"/><rect x="7" y="2" width="2" height="3" fill="#facc15"/><rect x="6" y="5" width="4" height="2" fill="#facc15"/><rect x="5" y="7" width="6" height="2" fill="#facc15"/><rect x="4" y="9" width="8" height="2" fill="#facc15"/><rect x="3" y="11" width="10" height="2" fill="#f59e0b"/><rect x="7" y="5" width="2" height="4" fill="#1e293b"/><rect x="7" y="10" width="2" height="2" fill="#1e293b"/></svg>`,
+      bulb: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#78350f"/><rect x="3" y="3" width="10" height="5" fill="#78350f"/><rect x="4" y="8" width="8" height="2" fill="#78350f"/><rect x="5" y="2" width="6" height="2" fill="#fde047"/><rect x="4" y="4" width="8" height="4" fill="#facc15"/><rect x="5" y="4" width="2" height="2" fill="#ffffff"/><rect x="5" y="8" width="6" height="2" fill="#f59e0b"/><rect x="5" y="10" width="6" height="3" fill="#475569"/><rect x="6" y="11" width="4" height="1" fill="#cbd5e1"/><rect x="6" y="13" width="4" height="2" fill="#1e293b"/></svg>`,
+      send: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#1e293b"/><rect x="2" y="4" width="12" height="8" fill="#fef3c7"/><rect x="2" y="4" width="2" height="2" fill="#d97706"/><rect x="12" y="4" width="2" height="2" fill="#d97706"/><rect x="4" y="6" width="2" height="2" fill="#d97706"/><rect x="10" y="6" width="2" height="2" fill="#d97706"/><rect x="6" y="8" width="4" height="2" fill="#b45309"/></svg>`
     };
 
     function pxIcon(name, size = 18, extraClass = '') {
@@ -2942,7 +2963,7 @@
         if (startBtn) {
           startBtn.disabled = false;
           startBtn.innerHTML = rec
-            ? '<span>🔄 שחק שוב (מצב אימון)</span>'
+            ? `${pxIcon('replay', 17)}<span>שחק שוב (מצב אימון)</span>`
             : '<span>התחלת הטיפוס</span><span>◀</span>';
         }
       }
@@ -3458,13 +3479,13 @@
 
       if (btnSug) {
         btnSug.className = !isBug
-          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow'
-          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
+          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow inline-flex items-center justify-center gap-1.5'
+          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text inline-flex items-center justify-center gap-1.5';
       }
       if (btnBug) {
         btnBug.className = isBug
-          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-rose-500 text-white shadow'
-          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text';
+          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-rose-500 text-white shadow inline-flex items-center justify-center gap-1.5'
+          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text inline-flex items-center justify-center gap-1.5';
       }
       if (msgInp) {
         msgInp.placeholder = isBug
@@ -3552,7 +3573,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<span>📨</span><span>שלח הודעה</span>';
+          submitBtn.innerHTML = `${pxIcon('send', 16)}<span>שלח הודעה</span>`;
         }
       }
     }
@@ -4061,11 +4082,11 @@
         cShade  = isBack ? '#8c481c' : '#9c5826';
         cStripe = isBack ? '#7c3f18' : '#854d0e';
       } else {
-        cBase   = isBack ? '#7a5f49' : '#a88460';
-        cMid    = isBack ? '#91735a' : '#c29e76';
-        cTop    = isBack ? '#a88b6e' : '#dcc09a';
-        cShade  = isBack ? '#574231' : '#7a5c40';
-        cStripe = isBack ? '#4a3728' : '#634830';
+        cBase   = isBack ? '#966b52' : '#c28d5e';
+        cMid    = isBack ? '#b08264' : '#dba874';
+        cTop    = isBack ? '#c99c7c' : '#f2cba0';
+        cShade  = isBack ? '#6e4c3d' : '#8f6242';
+        cStripe = isBack ? '#5c3c31' : '#784b2e';
       }
 
       // Main tent body & stepped pitched roof (proper architectural proportions)
@@ -4276,16 +4297,13 @@
     }
 
     function drawScene() {
-      if (!Number.isFinite(VW) || !Number.isFinite(VH) || VW <= 0 || VH <= 0) return;
-
       const isKids = playerProfile.mode === 'kids';
-      const shakeX = Math.round(scene.camShakeX || 0);
-      const shakeY = Math.round(scene.camShakeY || 0);
-      const camY = (Number.isFinite(scene.cameraY) ? Math.round(scene.cameraY) : 980) + shakeY;
-      const cx = Math.round(VW / 2) + shakeX;
       const progress = Math.max(0, Math.min(1, scene.currentSteps / 700));
+      const shakeX = Math.round(scene.camShakeX);
+      const camY = scene.cameraY + scene.camShakeY;
+      const cx = Math.round(VW / 2) + shakeX;
 
-      // --- 1. DYNAMIC SKY GRADIENT (Rich Night/Desert for Adults vs Bright Sunny Sky for Kids) ---
+      // --- 1. DYNAMIC SKY GRADIENT (Warm Sunset Twilight for Adults vs Bright Sunny Sky for Kids) ---
       let skyTop, skyMid, skyBot;
       if (isKids) {
         if (progress < 0.5) {
@@ -4302,19 +4320,19 @@
       } else {
         if (progress < 0.35) {
           const t = progress / 0.35;
-          skyTop = lerpColor('#1d2b53', '#121b42', t);
-          skyMid = lerpColor('#3f5587', '#1e3a6e', t);
-          skyBot = lerpColor('#d48455', '#52739e', t);
+          skyTop = lerpColor('#3c2d6e', '#2c2966', t);
+          skyMid = lerpColor('#a84d6f', '#724682', t);
+          skyBot = lerpColor('#f6a056', '#e07a5f', t);
         } else if (progress < 0.72) {
           const t = (progress - 0.35) / 0.37;
-          skyTop = lerpColor('#121b42', '#0b1026', t);
-          skyMid = lerpColor('#1e3a6e', '#1e223d', t);
-          skyBot = lerpColor('#52739e', '#3b2d4a', t);
+          skyTop = lerpColor('#2c2966', '#212258', t);
+          skyMid = lerpColor('#724682', '#523e7e', t);
+          skyBot = lerpColor('#e07a5f', '#c2715e', t);
         } else {
           const t = (progress - 0.72) / 0.28;
-          skyTop = lerpColor('#0b1026', '#1c1538', t);
-          skyMid = lerpColor('#1e223d', '#4c3245', t);
-          skyBot = lerpColor('#3b2d4a', '#b87a28', t);
+          skyTop = lerpColor('#212258', '#31215c', t);
+          skyMid = lerpColor('#523e7e', '#864a6c', t);
+          skyBot = lerpColor('#c2715e', '#ebb038', t);
         }
       }
 
@@ -4325,7 +4343,7 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, VW, VH);
 
-      // --- 2. STARS (Adults) OR CHEERFUL SUN & FLUFFY CLOUDS (Kids) ---
+      // --- 2. SUNSET TWILIGHT STARS & SETTING SUN (Adults) OR CHEERFUL SUN & CLOUDS (Kids) ---
       if (isKids) {
         // Cheerful pixel sun in upper right
         const sunX = VW - 34;
@@ -4348,23 +4366,38 @@
           ctx.fillRect(Math.round(xPos) + 2, yPos + 6, cl.w - 4, 3);
         });
       } else {
+        // Warm setting sun glow near the horizon during the early sunset climb
+        if (progress < 0.5) {
+          const sunFade = Math.max(0, 1 - progress / 0.5);
+          const sSunX = Math.round(VW * 0.78);
+          const sSunY = Math.round(VH * 0.23 + progress * 24);
+          ctx.fillStyle = `rgba(253, 186, 116, ${(0.22 * sunFade).toFixed(2)})`;
+          ctx.fillRect(sSunX - 18, sSunY - 18, 36, 36);
+          ctx.fillStyle = `rgba(253, 224, 71, ${(0.34 * sunFade).toFixed(2)})`;
+          ctx.fillRect(sSunX - 11, sSunY - 11, 22, 22);
+          ctx.fillStyle = `rgba(254, 249, 195, ${(0.55 * sunFade).toFixed(2)})`;
+          ctx.fillRect(sSunX - 6, sSunY - 6, 12, 12);
+        }
+
+        // Gentle twilight stars emerging in the upper sky
         STARS.forEach(st => {
           const twinkle = (Math.sin((scene.tick + st.phase) * 0.08) + 1) * 0.5;
-          const alpha = (0.25 + twinkle * 0.65) * (0.45 + progress * 0.55);
+          const heightFade = Math.max(0, 1 - st.ry * 1.35);
+          const alpha = (0.18 + twinkle * 0.55) * (0.35 + progress * 0.65) * (0.45 + heightFade * 0.55);
           ctx.fillStyle = `rgba(254, 249, 195, ${alpha.toFixed(2)})`;
-          ctx.fillRect(Math.round(st.rx * VW), Math.round(st.ry * VH * 0.72), st.size, st.size);
+          ctx.fillRect(Math.round(st.rx * VW), Math.round(st.ry * VH * 0.64), st.size, st.size);
         });
       }
 
       // --- 3. DISTANT PARALLAX DESERT DUNES ---
       const farBaseY = Math.round(WORLD_BOTTOM + 40 - camY * 0.35);
       if (farBaseY < VH + 180) {
-        ctx.fillStyle = isKids ? '#d97706' : '#5c3c36';
+        ctx.fillStyle = isKids ? '#d97706' : '#7c4456';
         for (let x = 0; x < VW; x += 4) {
           const ridge = Math.sin(x * 0.035) * 26 + Math.cos(x * 0.08) * 10;
           ctx.fillRect(x, Math.round(farBaseY - 70 - ridge), 4, 220);
         }
-        ctx.fillStyle = isKids ? '#f59e0b' : '#7a4d3b';
+        ctx.fillStyle = isKids ? '#f59e0b' : '#b26247';
         for (let x = 0; x < VW; x += 4) {
           const ridge = Math.cos(x * 0.045 + 1.2) * 18 + Math.sin(x * 0.09) * 8;
           ctx.fillRect(x, Math.round(farBaseY - 35 - ridge), 4, 220);
@@ -4427,9 +4460,9 @@
           rockLight = p < 0.7 ? '#d99a66' : '#eab676';
           rockDark = '#875132';
         } else {
-          rockMain = p < 0.65 ? '#6d4c3d' : (p < 0.88 ? '#4c3f54' : '#634f46');
-          rockLight = p < 0.65 ? '#8c624d' : (p < 0.88 ? '#64526e' : '#8a6f52');
-          rockDark = p < 0.65 ? '#4a3127' : '#2e2538';
+          rockMain = p < 0.65 ? '#965e46' : (p < 0.88 ? '#7a556a' : '#966d56');
+          rockLight = p < 0.65 ? '#c4835b' : (p < 0.88 ? '#a8787f' : '#c9986a');
+          rockDark = p < 0.65 ? '#663c33' : '#4e354d';
         }
 
         ctx.fillStyle = rockMain;
@@ -4440,7 +4473,7 @@
         ctx.fillRect(leftX, sy, Math.round(totalW * 0.24), sliceH + 1);
 
         if (Math.floor(wy / sliceH) % 4 === 0) {
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
           ctx.fillRect(leftX + 6, sy + sliceH - 1, Math.max(8, totalW - 12), 1);
         }
       }
@@ -4448,9 +4481,9 @@
       // --- 5. DESERT SAND FLOOR (BASE OF MOUNT SINAI) ---
       const floorY = Math.round(WORLD_BOTTOM + 2 - camY);
       if (floorY < VH + 40) {
-        const sandMain = isKids ? '#eab308' : '#c48d5a';
-        const sandTop  = isKids ? '#fde047' : '#d9a46c';
-        const sandDeep = isKids ? '#ca8a04' : '#a67144';
+        const sandMain = isKids ? '#eab308' : '#d89a5c';
+        const sandTop  = isKids ? '#fde047' : '#f0be7a';
+        const sandDeep = isKids ? '#ca8a04' : '#b57842';
         ctx.fillStyle = sandMain;
         ctx.fillRect(0, floorY, VW, Math.max(0, VH - floorY + 60));
         ctx.fillStyle = sandTop;
@@ -4510,9 +4543,9 @@
         drawCampfire(cx - 48, floorY + 12, isKids);
 
         // Proportionally-scaled Israelites (~22px tall) watching Moses ascend from the wings
-        drawCampVillager(cx - 33, floorY + 9, isKids ? '#0369a1' : '#64748b', isKids ? '#38bdf8' : '#94a3b8', '#f5e6cc', isKids);
-        drawCampVillager(cx - 62, floorY + 11, isKids ? '#b45309' : '#7c4a2d', isKids ? '#d97706' : '#a16b47', '#fef3c7', isKids);
-        drawCampVillager(cx + 34, floorY + 9, isKids ? '#0f766e' : '#57534e', isKids ? '#14b8a6' : '#78716c', '#f5e6cc', isKids);
+        drawCampVillager(cx - 33, floorY + 9, isKids ? '#0369a1' : '#3b6ea5', isKids ? '#38bdf8' : '#6ea2d6', '#f5e6cc', isKids);
+        drawCampVillager(cx - 62, floorY + 11, isKids ? '#b45309' : '#b45a3c', isKids ? '#d97706' : '#dc8258', '#fef3c7', isKids);
+        drawCampVillager(cx + 34, floorY + 9, isKids ? '#0f766e' : '#2f7a73', isKids ? '#14b8a6' : '#58a89f', '#f5e6cc', isKids);
 
         // Large foreground tents framing left & right edges (taller & wider than the villagers)
         drawPixelTent(cx - 88, floorY + 20, isKids, 2.15, false);
@@ -4551,7 +4584,7 @@
       const st4Y = Math.round(st4Pos.y - camY);
       if (st4Y > -90 && st4Y < VH + 90) {
         const drift = Math.round(Math.sin(scene.tick * 0.02) * 8);
-        ctx.fillStyle = isKids ? 'rgba(255,255,255,0.75)' : 'rgba(30, 41, 75, 0.72)';
+        ctx.fillStyle = isKids ? 'rgba(255,255,255,0.75)' : 'rgba(76, 56, 112, 0.72)';
         ctx.fillRect(cx - 88 + drift, st4Y - 24, 62, 16);
         ctx.fillRect(cx + 26 - drift, st4Y - 14, 64, 16);
         const flick = scene.tick % 10 < 5 ? 0 : -2;
@@ -4968,7 +5001,7 @@
                   ? 'bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 border border-amber-800/30'
                   : 'bg-amber-600 hover:bg-amber-500 text-white shadow'
               }">
-              ${rec ? '🔄 שחק שוב (אימון)' : `${pxIcon('mountain', 14)}<span>התחל טיפוס</span>`}
+              ${rec ? `${pxIcon('replay', 14)}<span>שחק שוב (אימון)</span>` : `${pxIcon('mountain', 14)}<span>התחל טיפוס</span>`}
             </button>
             <button type="button" onclick="openParshaSummary('${escHtml(p.id)}')"
               class="w-full py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition bg-amber-950/10 hover:bg-amber-950/20 text-amber-950 border border-amber-900/25 inline-flex items-center justify-center gap-1.5">
