@@ -4042,15 +4042,214 @@
       if (scene.lightningAlpha > 0) scene.lightningAlpha = Math.max(0, scene.lightningAlpha - 0.025);
     }
 
-    function drawPixelTent(x, y, isKids) {
-      ctx.fillStyle = isKids ? '#f59e0b' : '#d6b48c';
-      ctx.fillRect(x - 7, y - 6, 14, 6);
-      ctx.fillStyle = isKids ? '#fbbf24' : '#e7cfa8';
-      ctx.fillRect(x - 5, y - 9, 10, 3);
-      ctx.fillStyle = isKids ? '#fef08a' : '#f5e6cc';
-      ctx.fillRect(x - 2, y - 11, 4, 2);
+    function drawPixelTent(x, y, isKids, scale = 1, isBack = false) {
+      const s = scale || 1;
+      const w = (v) => Math.max(1, Math.round(v * s));
+      const rx = (dx) => Math.round(x + dx * s);
+      const ry = (dy) => Math.round(y + dy * s);
+
+      // Grounded contact shadow on desert sand
+      ctx.fillStyle = isKids ? 'rgba(120, 53, 15, 0.24)' : 'rgba(15, 10, 8, 0.42)';
+      ctx.fillRect(rx(-10), ry(-1), w(20), w(3));
+
+      // Grounded earthy fabric palette (muted back row vs rich foreground tents)
+      let cBase, cMid, cTop, cShade, cStripe;
+      if (isKids) {
+        cBase   = isBack ? '#b4622a' : '#c97a3a';
+        cMid    = isBack ? '#cc7d3e' : '#e09a52';
+        cTop    = isBack ? '#dfa060' : '#f3c178';
+        cShade  = isBack ? '#8c481c' : '#9c5826';
+        cStripe = isBack ? '#7c3f18' : '#854d0e';
+      } else {
+        cBase   = isBack ? '#7a5f49' : '#a88460';
+        cMid    = isBack ? '#91735a' : '#c29e76';
+        cTop    = isBack ? '#a88b6e' : '#dcc09a';
+        cShade  = isBack ? '#574231' : '#7a5c40';
+        cStripe = isBack ? '#4a3728' : '#634830';
+      }
+
+      // Main tent body & stepped pitched roof (proper architectural proportions)
+      ctx.fillStyle = cBase;
+      ctx.fillRect(rx(-9), ry(-7), w(18), w(7));
+      ctx.fillStyle = cMid;
+      ctx.fillRect(rx(-7), ry(-10), w(14), w(3));
+      ctx.fillStyle = cTop;
+      ctx.fillRect(rx(-4), ry(-12), w(8), w(2));
+      ctx.fillRect(rx(-2), ry(-13), w(4), w(1));
+
+      // Shaded left slope for crisp 3D volume
+      ctx.fillStyle = cShade;
+      ctx.fillRect(rx(-9), ry(-7), w(5), w(7));
+      ctx.fillRect(rx(-7), ry(-10), w(4), w(3));
+      ctx.fillRect(rx(-4), ry(-12), w(2), w(2));
+
+      // Subtle woven desert-tent horizontal band
+      ctx.fillStyle = cStripe;
+      ctx.fillRect(rx(-9), ry(-3), w(18), Math.max(1, Math.round(s * 0.7)));
+
+      // Wooden ridge finial & side pegs
       ctx.fillStyle = '#451a03';
-      ctx.fillRect(x - 2, y - 5, 4, 5);
+      ctx.fillRect(rx(-1), ry(-14), w(2), w(1));
+      ctx.fillRect(rx(-10), ry(-1), w(1), w(2));
+      ctx.fillRect(rx(9), ry(-1), w(1), w(2));
+
+      // Tall peaked doorway opening proportioned to villagers
+      ctx.fillStyle = '#241005';
+      ctx.fillRect(rx(-3), ry(-7), w(6), w(7));
+      ctx.fillRect(rx(-2), ry(-9), w(4), w(2));
+      ctx.fillRect(rx(-1), ry(-10), w(2), w(1));
+
+      // Draped entry flap edges
+      ctx.fillStyle = cTop;
+      ctx.fillRect(rx(-3), ry(-7), Math.max(1, Math.round(s * 0.7)), w(6));
+      ctx.fillRect(rx(2), ry(-7), Math.max(1, Math.round(s * 0.7)), w(6));
+
+      // Subtle warm lantern glow inside foreground tents at night
+      if (!isKids && !isBack) {
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+        ctx.fillRect(rx(-2), ry(-6), w(4), w(5));
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+        ctx.fillRect(rx(-1), ry(-5), w(2), w(3));
+      }
+    }
+
+    function drawCampfire(x, y, isKids) {
+      const fx = Math.round(x);
+      const fy = Math.round(y);
+      const flick = (scene.tick % 12) < 6 ? 0 : -1;
+
+      // Subtle warm glow on desert sand at night
+      if (!isKids) {
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.16)';
+        ctx.fillRect(fx - 12, fy - 4, 24, 9);
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
+        ctx.fillRect(fx - 7, fy - 2, 14, 5);
+      }
+
+      // Stone hearth ring & ash bed
+      ctx.fillStyle = 'rgba(15, 10, 8, 0.42)';
+      ctx.fillRect(fx - 7, fy - 1, 14, 3);
+      ctx.fillStyle = '#78716c';
+      ctx.fillRect(fx - 7, fy, 3, 2);
+      ctx.fillRect(fx + 4, fy, 3, 2);
+      ctx.fillRect(fx - 3, fy + 1, 6, 2);
+
+      // Crossed firewood logs
+      ctx.fillStyle = '#5c2d16';
+      ctx.fillRect(fx - 5, fy - 2, 10, 3);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(fx - 4, fy - 2, 8, 1);
+
+      // Flickering campfire flames
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(fx - 4, fy - 6 + flick, 8, 4);
+      ctx.fillRect(fx - 2, fy - 8 + flick, 5, 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(fx - 3, fy - 5 + flick, 6, 3);
+      ctx.fillRect(fx - 1, fy - 7, 3, 2);
+      ctx.fillStyle = '#fef9c3';
+      ctx.fillRect(fx - 1, fy - 4, 2, 2);
+
+      // Tiny rising spark
+      const sparkY = fy - 9 - (scene.tick % 18) * 0.45;
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.72)';
+      ctx.fillRect(fx + (scene.tick % 18 < 9 ? 1 : -1), Math.round(sparkY), 1, 1);
+    }
+
+    function drawStoneAltar(x, y, isKids) {
+      const ax = Math.round(x);
+      const ay = Math.round(y);
+
+      // Grounded contact shadow
+      ctx.fillStyle = isKids ? 'rgba(120, 53, 15, 0.25)' : 'rgba(15, 10, 8, 0.42)';
+      ctx.fillRect(ax - 13, ay - 1, 26, 3);
+
+      // Stepped stone foundation
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(ax - 12, ay - 3, 24, 3);
+
+      // Main hewn-stone altar body (waist/chest high relative to villagers)
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(ax - 10, ay - 11, 20, 8);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(ax - 10, ay - 11, 13, 2);
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(ax + 4, ay - 11, 6, 8);
+
+      // Stone-block mortar lines
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.35)';
+      ctx.fillRect(ax - 10, ay - 7, 20, 1);
+      ctx.fillRect(ax - 3, ay - 11, 1, 4);
+      ctx.fillRect(ax + 3, ay - 7, 1, 4);
+
+      // Top rim & corner horns ("קרנות המזבח")
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(ax - 11, ay - 13, 22, 2);
+      ctx.fillRect(ax - 11, ay - 15, 3, 2);
+      ctx.fillRect(ax + 8, ay - 15, 3, 2);
+
+      // Gentle glowing ember & light smoke wisps
+      const flick = (scene.tick % 16) < 8 ? 0 : -1;
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(ax - 3, ay - 14, 6, 1);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(ax - 1, ay - 15 + flick, 3, 1);
+
+      const smY = Math.round(ay - 17 - ((scene.tick * 0.25) % 9));
+      ctx.fillStyle = isKids ? 'rgba(255, 255, 255, 0.55)' : 'rgba(226, 232, 240, 0.3)';
+      ctx.fillRect(ax - 1 + (scene.tick % 24 < 12 ? 0 : 1), smY, 2, 2);
+    }
+
+    function drawCampVillager(x, y, robeMain, robeLight, headCloth, isKids) {
+      const vx = Math.round(x);
+      const vy = Math.round(y);
+
+      // Grounded contact shadow proportioned to ~22px human figure
+      ctx.fillStyle = isKids ? 'rgba(120, 53, 15, 0.26)' : 'rgba(15, 10, 8, 0.4)';
+      ctx.fillRect(vx - 6, vy - 1, 12, 3);
+
+      // Sandals & feet
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(vx - 4, vy - 2, 3, 2);
+      ctx.fillRect(vx + 1, vy - 2, 3, 2);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(vx - 3, vy - 3, 2, 1);
+      ctx.fillRect(vx + 1, vy - 3, 2, 1);
+
+      // Layered tunic/robe with woven belt (harmonious 32-bit detail matching Moses)
+      ctx.fillStyle = robeMain;
+      ctx.fillRect(vx - 4, vy - 14, 8, 11);
+      ctx.fillStyle = robeLight;
+      ctx.fillRect(vx - 2, vy - 14, 4, 10);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillRect(vx - 4, vy - 14, 2, 11);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(vx - 4, vy - 9, 8, 2);
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(vx - 2, vy - 9, 4, 1);
+
+      // Arms & hands
+      ctx.fillStyle = robeMain;
+      ctx.fillRect(vx - 6, vy - 13, 2, 5);
+      ctx.fillRect(vx + 4, vy - 13, 2, 5);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(vx - 6, vy - 8, 2, 2);
+      ctx.fillRect(vx + 4, vy - 8, 2, 2);
+
+      // Head & face looking calmly toward Mount Sinai
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(vx - 3, vy - 19, 6, 5);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(vx - 2, vy - 17, 1, 1);
+      ctx.fillRect(vx + 1, vy - 17, 1, 1);
+
+      // Draped biblical headcloth / headscarf
+      ctx.fillStyle = headCloth;
+      ctx.fillRect(vx - 4, vy - 22, 8, 3);
+      ctx.fillRect(vx - 4, vy - 19, 1, 4);
+      ctx.fillRect(vx + 3, vy - 19, 1, 4);
+      ctx.fillStyle = 'rgba(120, 53, 15, 0.45)';
+      ctx.fillRect(vx - 4, vy - 20, 8, 1);
     }
 
     function drawMiniElder(x, y, robeColor) {
@@ -4241,47 +4440,83 @@
         ctx.fillRect(leftX, sy, Math.round(totalW * 0.24), sliceH + 1);
 
         if (Math.floor(wy / sliceH) % 4 === 0) {
-          ctx.fillStyle = 'rgba(0,0,0,0.18)';
-          ctx.fillRect(leftX + 4, sy, totalW - 8, 2);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+          ctx.fillRect(leftX + 6, sy + sliceH - 1, Math.max(8, totalW - 12), 1);
         }
       }
 
-      // --- 5. DESERT FLOOR AT BASE ---
-      const floorY = Math.round(WORLD_BOTTOM + 6 - camY);
+      // --- 5. DESERT SAND FLOOR (BASE OF MOUNT SINAI) ---
+      const floorY = Math.round(WORLD_BOTTOM + 2 - camY);
       if (floorY < VH + 40) {
-        ctx.fillStyle = isKids ? '#eab308' : '#c48d5a';
-        ctx.fillRect(0, floorY, VW, VH - floorY + 140);
-        ctx.fillStyle = isKids ? '#fde047' : '#d9a46c';
-        ctx.fillRect(0, floorY, VW, 8);
+        const sandMain = isKids ? '#eab308' : '#c48d5a';
+        const sandTop  = isKids ? '#fde047' : '#d9a46c';
+        const sandDeep = isKids ? '#ca8a04' : '#a67144';
+        ctx.fillStyle = sandMain;
+        ctx.fillRect(0, floorY, VW, Math.max(0, VH - floorY + 60));
+        ctx.fillStyle = sandTop;
+        ctx.fillRect(0, floorY, VW, 5);
+        ctx.fillStyle = sandDeep;
+        for (let sx = 0; sx < VW; sx += 18) {
+          ctx.fillRect(sx, floorY + 12 + ((sx * 7) % 14), 10, 2);
+          ctx.fillRect(sx + 6, floorY + 30 + ((sx * 5) % 16), 8, 2);
+        }
       }
 
-      // --- 6. CARVED STONE STAIRWAY PATH ---
+      // --- 6. WINDING GOLDEN STONE STAIRWAY ---
       for (let s = 0; s <= 700; s += 8) {
         const pt = getWorldPos(s);
-        const sy = Math.round(pt.y - camY);
-        if (sy < -16 || sy > VH + 16) continue;
+        const py = Math.round(pt.y - camY);
+        if (py < -12 || py > VH + 12) continue;
         const px = Math.round(pt.x) + shakeX;
-        const reached = s <= scene.currentSteps;
-
-        ctx.fillStyle = reached ? '#b47c44' : '#573d31';
-        ctx.fillRect(px - 11, sy, 22, 4);
-        ctx.fillStyle = reached ? '#f4b41a' : '#85604d';
-        ctx.fillRect(px - 10, sy, 20, 2);
+        const reached = s <= scene.currentSteps + 2;
+        ctx.fillStyle = reached ? '#92400e' : '#3f2c23';
+        ctx.fillRect(px - 10, py + 1, 20, 4);
+        ctx.fillStyle = reached ? '#f4b41a' : (isKids ? '#9c6844' : '#785644');
+        ctx.fillRect(px - 9, py, 18, 3);
+        if (reached) {
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(px - 7, py, 14, 1);
+        }
       }
 
-      // --- 7. STATION 1: ISRAELITE CAMP ---
-      const st1Pos = getWorldPos(20);
-      const st1Y = Math.round(st1Pos.y - camY);
-      if (st1Y > -40 && st1Y < VH + 60) {
-        drawPixelTent(cx - 64, st1Y + 8, isKids);
-        drawPixelTent(cx + 62, st1Y + 10, isKids);
-        drawPixelTent(cx - 42, st1Y + 16, isKids);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fillRect(cx + 28, st1Y - 2, 16, 10);
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(cx + 27, st1Y - 4, 18, 3);
-        ctx.fillStyle = '#e2e8f0';
-        for (let i = 0; i < 6; i++) ctx.fillRect(cx - 26 + i * 4, st1Y + 4, 2, 5);
+      // --- 7. STATION 1: ISRAELITE CAMP (Grounded & Proportionally Scaled to Moses) ---
+      if (floorY > -70 && floorY < VH + 70) {
+        // Subtle natural boundary rocks ("והגבלת את ההר") separating camp from mountain base
+        const boundOffsets = [32, 47, 63, 81, 99];
+        boundOffsets.forEach((off, idx) => {
+          const sw = idx % 2 === 0 ? 6 : 4;
+          [-off, off].forEach((signedOff) => {
+            const bx = cx + signedOff;
+            const by = floorY + 1 + (idx % 2);
+            ctx.fillStyle = isKids ? 'rgba(120, 53, 15, 0.22)' : 'rgba(15, 10, 8, 0.34)';
+            ctx.fillRect(bx - 3, by + 1, sw + 1, 2);
+            ctx.fillStyle = isKids ? '#927154' : '#78716c';
+            ctx.fillRect(bx - 3, by - 1, sw, 3);
+            ctx.fillStyle = isKids ? '#d6be9c' : '#a8a29e';
+            ctx.fillRect(bx - 3, by - 1, sw - 1, 1);
+          });
+        });
+
+        // Distant back-row tents (smaller due to real depth along the desert horizon)
+        drawPixelTent(cx - 64, floorY + 3, isKids, 1.3, true);
+        drawPixelTent(cx + 70, floorY + 3, isKids, 1.3, true);
+        if (VW >= 250) {
+          drawPixelTent(cx - 114, floorY + 5, isKids, 1.2, true);
+          drawPixelTent(cx + 116, floorY + 5, isKids, 1.2, true);
+        }
+
+        // Mid-ground camp props at natural human scale (sculpted stone altar & hearth campfire)
+        drawStoneAltar(cx + 53, floorY + 10, isKids);
+        drawCampfire(cx - 48, floorY + 12, isKids);
+
+        // Proportionally-scaled Israelites (~22px tall) watching Moses ascend from the wings
+        drawCampVillager(cx - 33, floorY + 9, isKids ? '#0369a1' : '#64748b', isKids ? '#38bdf8' : '#94a3b8', '#f5e6cc', isKids);
+        drawCampVillager(cx - 62, floorY + 11, isKids ? '#b45309' : '#7c4a2d', isKids ? '#d97706' : '#a16b47', '#fef3c7', isKids);
+        drawCampVillager(cx + 34, floorY + 9, isKids ? '#0f766e' : '#57534e', isKids ? '#14b8a6' : '#78716c', '#f5e6cc', isKids);
+
+        // Large foreground tents framing left & right edges (taller & wider than the villagers)
+        drawPixelTent(cx - 88, floorY + 20, isKids, 2.15, false);
+        drawPixelTent(cx + 90, floorY + 21, isKids, 2.15, false);
       }
 
       // --- 8. STATION 2: AARON & ELDERS ON SAPPHIRE PAVEMENT ---
