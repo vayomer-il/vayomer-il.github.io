@@ -738,10 +738,13 @@
       <!-- ===================================== -->
       <section id="screen-summary" class="hidden glass-card p-4 sm:p-5 flex flex-col gap-3 text-center fade-up">
         <div class="flex flex-col items-center gap-1">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
             <span id="sum-parsha-label" class="text-xs font-bold text-slate-300 kids-muted-text">פרשת ויגש</span>
             <span id="sum-run-type" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
               ניסיון רשמי
+            </span>
+            <span id="sum-duration-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 kids-dark-text border border-sky-400/40 tabular-nums">
+              ⏱️ 0 שנ׳
             </span>
           </div>
           <div id="sum-station-badge" class="bg-amber-400/20 border border-amber-400/60 text-amber-300 kids-dark-text font-extrabold text-sm px-4 py-1 rounded-full mt-0.5">
@@ -778,6 +781,7 @@
             <span class="text-amber-300 kids-dark-text">🏆 טבלת המובילים השבועית</span>
             <span id="sum-lb-mode" class="text-[10px] text-slate-400">הטיפוס השבועי</span>
           </div>
+          <div class="text-[10px] text-slate-400 kids-muted-text -mt-1">בשוויון צעדים — המהיר יותר מדורג גבוה יותר ⏱️</div>
           <div id="sum-leaderboard" class="flex flex-col gap-1.5 text-xs">
             <!-- Leaderboard rows -->
           </div>
@@ -992,27 +996,6 @@
 
         <!-- TAB 3: VISUAL QUIZ EDITOR + QUICK JSON PASTE -->
         <div id="admin-tab-editor" class="hidden flex flex-col gap-3">
-          <!-- Quick JSON Import Box -->
-          <details class="bg-slate-950/85 border border-amber-400/35 rounded-xl p-3">
-            <summary class="text-xs font-extrabold text-amber-300 cursor-pointer select-none flex items-center justify-between">
-              <span>⚡ הדבקה מהירה של חידון מוכן (JSON)</span>
-              <span class="text-[11px] text-slate-400">לחץ לפתיחה</span>
-            </summary>
-            <div class="mt-2.5 flex flex-col gap-2">
-              <p class="text-[11px] text-slate-300">הדבק כאן חידון מוכן בפורמט JSON (שאפשר לבקש ממני להכין כל שבוע), לחץ "טען לעורך", בדוק ותקן אם צריך, ולחץ "שמור ופרסם".</p>
-              <textarea id="admin-json-input" rows="5" dir="ltr" placeholder='{"id":"vayechi","name":"ויחי","hebrewDate":"פרשת השבוע • בראשית מ״ז–נ׳","tracks":{"adults":[...],"kids":[...]}}'
-                class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs font-mono text-emerald-300 outline-none focus:border-amber-400"></textarea>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="adminImportJson()" class="btn-primary px-3 py-1.5 text-xs font-extrabold">
-                  📥 טען לעורך החזותי
-                </button>
-                <button type="button" onclick="adminCopyJsonTemplate()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
-                  📋 העתק את החידון הנוכחי כ-JSON
-                </button>
-              </div>
-            </div>
-          </details>
-
           <!-- Parsha Metadata -->
           <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
@@ -1032,17 +1015,72 @@
             </div>
           </div>
 
-          <!-- Track Switcher (Adults / Kids) -->
-          <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <!-- Dual Independent Quiz Switcher (Adults Challenging vs Kids Tailored) -->
+          <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
             <button id="ed-track-adults" type="button" onclick="adminSwitchEditorTrack('adults')"
-              class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950">
-              🏔️ מסלול מבוגרים (7 שאלות)
+              class="py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 flex flex-col sm:flex-row items-center justify-center gap-1.5">
+              <span>🏔️ חידון מבוגרים (מאתגר)</span>
+              <span id="ed-status-adults" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-950/20 tabular-nums">0/7</span>
             </button>
             <button id="ed-track-kids" type="button" onclick="adminSwitchEditorTrack('kids')"
-              class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white">
-              🌟 מסלול ילדים (7 שאלות)
+              class="py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-1.5">
+              <span>🌟 חידון ילדים (מותאם)</span>
+              <span id="ed-status-kids" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 tabular-nums">0/7</span>
             </button>
           </div>
+
+          <!-- Active Track Context Banner + Direct JSON Trigger -->
+          <div id="ed-track-banner" class="bg-amber-400/10 border border-amber-400/35 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="ed-track-banner-text" class="font-bold text-amber-200">עריכת חידון מבוגרים עצמאי (7 שאלות מאתגרות)</span>
+            <button type="button" onclick="adminOpenJsonForActiveTrack()"
+              class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold cursor-pointer">
+              ⚡ הדבק JSON למסלול זה
+            </button>
+          </div>
+
+          <!-- Quick JSON Import Box (Supports Adults-only, Kids-only, or Full Parsha) -->
+          <details id="admin-json-details" class="bg-slate-950/85 border border-amber-400/35 rounded-xl p-3">
+            <summary class="text-xs font-extrabold text-amber-300 cursor-pointer select-none flex items-center justify-between">
+              <span>⚡ הדבקה מהירה של חידון מוכן (JSON) — בנפרד או יחד</span>
+              <span class="text-[11px] text-slate-400">לחץ לפתיחה</span>
+            </summary>
+            <div class="mt-2.5 flex flex-col gap-2.5">
+              <!-- Target Selector: Adults only / Kids only / Full Parsha -->
+              <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                <button id="ed-json-target-adults" type="button" onclick="setAdminJsonTarget('adults')"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer text-slate-300 hover:text-white">
+                  🏔️ מבוגרים בלבד
+                </button>
+                <button id="ed-json-target-kids" type="button" onclick="setAdminJsonTarget('kids')"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer text-slate-300 hover:text-white">
+                  🌟 ילדים בלבד
+                </button>
+                <button id="ed-json-target-full" type="button" onclick="setAdminJsonTarget('full')"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer bg-amber-400 text-slate-950">
+                  📦 שני המסלולים יחד
+                </button>
+              </div>
+
+              <p id="admin-json-help" class="text-[11px] text-slate-300 leading-relaxed">
+                הדבק JSON מלא של הפרשה (כולל שני המסלולים: מבוגרים וילדים), או בחר למעלה טעינה למסלול אחד בלבד בלי לדרוס את המסלול השני.
+              </p>
+
+              <textarea id="admin-json-input" rows="5" dir="ltr" placeholder='{"id":"vayechi","name":"ויחי","hebrewDate":"פרשת השבוע • בראשית מ״ז–נ׳","tracks":{"adults":[...],"kids":[...]}}'
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs font-mono text-emerald-300 outline-none focus:border-amber-400"></textarea>
+
+              <div class="flex flex-wrap gap-2">
+                <button id="admin-json-import-btn" type="button" onclick="adminImportJson()" class="btn-primary px-3 py-1.5 text-xs font-extrabold">
+                  📥 טען פרשה מלאה לעורך
+                </button>
+                <button type="button" onclick="adminCopyJsonTemplate('track')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+                  📋 העתק JSON (המסלול הנוכחי)
+                </button>
+                <button type="button" onclick="adminCopyJsonTemplate('full')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+                  📋 העתק JSON (כל הפרשה)
+                </button>
+              </div>
+            </div>
+          </details>
 
           <!-- 7 Questions Editor Container -->
           <div id="admin-questions-editor" class="flex flex-col gap-3"></div>
@@ -1140,7 +1178,7 @@
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
         <span class="text-lg">🕯️</span>
         <div class="flex flex-col text-right">
-          <span>מצב שולחן שבת (להדפסה)</span>
+          <span>מצב שולחן שבת</span>
           <span class="text-[11px] font-normal opacity-75">דף חידון A4 + עמוד תשובות</span>
         </div>
       </button>
@@ -1207,7 +1245,7 @@
         <div class="flex items-center gap-2">
           <span class="text-2xl">🕯️</span>
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">מצב שולחן שבת (להדפסה)</h3>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">מצב שולחן שבת</h3>
             <p class="text-[11px] font-bold text-slate-300 kids-muted-text">דף A4 נקי וחסכוני בדיו למשחק משפחתי בלי מסכים</p>
           </div>
         </div>
@@ -1263,84 +1301,10 @@
           <span>🖨️</span>
           <span>הדפס / שמור כ-PDF</span>
         </button>
-        <button type="button" onclick="closeShabbatPrintModal()"
-          class="btn-option sm:w-28 py-3 text-sm font-bold">
-          ביטול
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feedback & Error Report Modal -->
-  <div id="feedback-modal" class="hidden fixed inset-0 z-[59] bg-slate-950/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
-    <div class="glass-card max-w-md w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
-      <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">💬</span>
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">הצעות לשיפור ודיווח על טעות</h3>
-            <p class="text-[11px] font-bold text-slate-300 kids-muted-text">כל משוב עוזר לנו לשפר את ויאמר!</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeFeedbackModal()" aria-label="סגור"
-          class="w-8 h-8 rounded-lg bg-slate-800/80 kids-surface border border-slate-600/60 flex items-center justify-center text-sm font-extrabold text-slate-200 kids-dark-text cursor-pointer shrink-0">
-          ✕
-        </button>
-      </div>
-
-      <!-- Category Toggle -->
-      <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
-        <button id="fb-cat-suggestion" type="button" onclick="setFeedbackCategory('suggestion')"
-          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow">
-          💡 הצעה לשיפור
-        </button>
-        <button id="fb-cat-bug" type="button" onclick="setFeedbackCategory('bug')"
-          class="py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
-          ⚠️ דיווח על טעות
-        </button>
-      </div>
-
-      <!-- Auto-attached Question Context Pill (visible when opened from Learning screen) -->
-      <div id="fb-context-box" class="hidden bg-amber-400/15 border border-amber-400/45 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-        <div class="min-w-0">
-          <div class="text-[10px] font-bold text-amber-300 kids-dark-text opacity-85">הקשר שצורף אוטומטית:</div>
-          <div id="fb-context-text" class="font-extrabold text-amber-100 kids-dark-text truncate"></div>
-        </div>
-        <button type="button" onclick="clearFeedbackContext()" title="הסר הקשר"
-          class="text-xs font-extrabold opacity-75 hover:opacity-100 px-1.5 py-0.5 cursor-pointer bg-transparent border-0 text-amber-200 kids-dark-text">
-          ✕
-        </button>
-      </div>
-
-      <!-- Optional Sender Name -->
-      <div>
-        <label for="fb-name-input" class="block text-xs font-bold text-slate-300 kids-muted-text mb-1">שם (אופציונלי)</label>
-        <input id="fb-name-input" type="text" maxlength="30" placeholder="איך לקרוא לך?"
-          class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl px-3 py-2 text-sm font-bold text-white kids-dark-text outline-none" />
-      </div>
-
-      <!-- Message Textarea -->
-      <div>
-        <div class="flex items-center justify-between mb-1">
-          <label for="fb-msg-input" class="text-xs font-bold text-slate-300 kids-muted-text">הודעה</label>
-          <span id="fb-char-count" class="text-[11px] font-bold text-slate-400 kids-muted-text tabular-nums">0/600</span>
-        </div>
-        <textarea id="fb-msg-input" rows="4" maxlength="600" oninput="updateFeedbackCharCount()"
-          placeholder="ספר לנו על רעיון לשיפור או על טעות שמצאת..."
-          class="w-full bg-slate-900/90 kids-surface border border-slate-600/80 focus:border-amber-400 rounded-xl p-3 text-sm text-white kids-dark-text outline-none resize-none leading-relaxed"></textarea>
-      </div>
-
-      <div id="fb-error-box" class="hidden text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-500/40 rounded-xl px-3 py-2"></div>
-
-      <div class="flex flex-col sm:flex-row gap-2">
-        <button id="fb-submit-btn" type="button" onclick="submitFeedbackForm()"
-          class="btn-primary flex-1 py-3 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2">
-          <span>📨</span>
-          <span>שלח הודעה</span>
-        </button>
-        <button type="button" onclick="closeFeedbackModal()"
-          class="btn-option sm:w-28 py-3 text-sm font-bold">
-          ביטול
+        <button type="button" onclick="downloadShabbatWorksheet()"
+          class="btn-option sm:w-40 py-3 px-3 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+          <span>⬇️</span>
+          <span>הורד דף A4</span>
         </button>
       </div>
     </div>
@@ -1457,15 +1421,19 @@
           await signOut(auth);
           this.currentUser = null;
         },
-        async saveScore(parshaId, mode, name, steps) {
+        async saveScore(parshaId, mode, name, steps, durationSec = null) {
           try {
-            const docRef = await addDoc(collection(db, "scores"), {
+            const payload = {
               parshaId,
               mode,
               name: (name || "אורח").slice(0, 18),
               steps: Number(steps) || 0,
               createdAt: Date.now()
-            });
+            };
+            if (typeof durationSec === "number" && Number.isFinite(durationSec) && durationSec > 0) {
+              payload.durationSec = Math.round(durationSec);
+            }
+            const docRef = await addDoc(collection(db, "scores"), payload);
             return docRef.id;
           } catch (e) {
             console.warn("Cloud save skipped:", e);
@@ -1480,7 +1448,12 @@
             snap.forEach(dSnap => {
               const d = dSnap.data();
               if (d && d.mode === mode) {
-                items.push({ id: dSnap.id, name: d.name || "אורח", steps: Number(d.steps) || 0 });
+                items.push({
+                  id: dSnap.id,
+                  name: d.name || "אורח",
+                  steps: Number(d.steps) || 0,
+                  durationSec: (typeof d.durationSec === "number" && d.durationSec > 0) ? Math.round(d.durationSec) : null
+                });
               }
             });
             return items;
@@ -1501,6 +1474,7 @@
                 mode: d.mode || "adults",
                 name: d.name || "אורח",
                 steps: Number(d.steps) || 0,
+                durationSec: (typeof d.durationSec === "number" && d.durationSec > 0) ? Math.round(d.durationSec) : null,
                 createdAt: Number(d.createdAt) || 0
               });
             }
@@ -2881,15 +2855,17 @@
             </div>
           </div>`;
         } else if (q.type === 'order') {
-          const shuffled = shuffleForPrint(q.items || [], idx + 5);
+          const items = shuffleForPrint(q.items || [], idx + 5);
           bodyHtml = `<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;">
-            ${shuffled.map(it => `<div>[ ____ ] &nbsp; ${escHtml(it.v)}</div>`).join('')}
+            ${items.map(it => `<div>[ ____ ] &nbsp; ${escHtml(it.v)}</div>`).join('')}
           </div>`;
         }
 
         return `
           <div class="print-q-card">
-            <div style="font-size:14px;font-weight:800;margin-bottom:3px;">${idx + 1}. ${escHtml(q.question)}</div>
+            <div style="font-weight:800;font-size:14px;color:#0f172a;line-height:1.35;">
+              <span style="color:#b45309;">${idx + 1}.</span> ${escHtml(q.question)}
+            </div>
             ${bodyHtml}
           </div>
         `;
@@ -2897,76 +2873,154 @@
 
       let answersPageHtml = '';
       if (includeAnswers) {
-        const answersCards = questions.map((q, idx) => {
+        const answersListHtml = questions.map((q, idx) => {
           let ansText = '';
           if (q.type === 'mcq' || q.type === 'fill') {
-            ansText = escHtml((q.options || [])[q.correctIndex] || '');
+            ansText = escHtml((q.options && q.options[q.correctIndex]) || '');
           } else if (q.type === 'numeric') {
-            ansText = escHtml(String(q.answer));
+            ansText = `<b>${escHtml(q.answer)}</b> (קרוב ±${escHtml(q.closeRange)}, בינוני ±${escHtml(q.midRange)})`;
           } else if (q.type === 'tf') {
-            ansText = (q.statements || []).map(st => `${st.isTrue ? '✓ נכון' : '✕ לא נכון'}: ${escHtml(st.text)}`).join(' | ');
+            ansText = (q.statements || []).map(st => `${st.isTrue ? '✓ נכון' : '✕ לא נכון'}: ${escHtml(st.text)}`).join(' • ');
           } else if (q.type === 'match') {
             ansText = (q.pairs || []).map(p => `${escHtml(p.right)} ← ${escHtml(p.left)}`).join(' | ');
           } else if (q.type === 'order') {
-            ansText = (q.items || []).map((it, i) => `${i + 1}. ${escHtml(it)}`).join(' ← ');
+            ansText = (q.items || []).map((it, ii) => `${ii + 1}. ${escHtml(it)}`).join(' ← ');
           }
 
           return `
-            <div class="print-q-card">
-              <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">שאלה ${idx + 1}: <span style="color:#0f766e;">${ansText}</span></div>
-              ${q.verse ? `<div class="font-verse" style="font-size:15px;font-weight:700;color:#78350f;margin-bottom:3px;">״${escHtml(q.verse)}״ <span style="font-family:'Heebo',sans-serif;font-size:11px;font-weight:600;color:#64748b;">(${escHtml(q.source || '')})</span></div>` : ''}
-              ${q.explanation ? `<div style="font-size:12px;color:#334155;line-height:1.45;">${escHtml(q.explanation)}</div>` : ''}
+            <div class="print-q-card" style="padding:7px 10px;margin-bottom:7px;">
+              <div style="font-size:13px;font-weight:800;color:#0f172a;">
+                <span style="color:#b45309;">שאלה ${idx + 1}:</span> ${ansText}
+              </div>
+              ${q.verse ? `<div class="font-verse" style="font-size:14px;font-weight:700;color:#78350f;margin-top:3px;">״${escHtml(q.verse)}״ <span style="font-family:'Heebo',sans-serif;font-size:11px;font-weight:700;color:#64748b;">(${escHtml(q.source || '')})</span></div>` : ''}
+              ${q.explanation ? `<div style="font-size:12px;color:#334155;margin-top:2px;line-height:1.35;">${escHtml(q.explanation)}</div>` : ''}
             </div>
           `;
         }).join('');
 
         answersPageHtml = `
           <div class="print-page-break">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #b45309;padding-bottom:6px;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;font-weight:700;color:#64748b;">ויאמר (VAYOMER) • עמוד למנחה שולחן השבת</div>
-                <h1 style="font-size:20px;font-weight:800;margin:2px 0 0 0;">תשובות, פסוקים והסברים — פרשת ${escHtml(parsha.name)}</h1>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;">📜 דף תשובות, פסוקים והסברים למנחה השולחן</div>
+                <div style="font-size:12px;color:#475569;font-weight:700;">פרשת ${escHtml(parsha ? parsha.name : '')} • ${trackLabel}</div>
               </div>
-              <div style="font-size:12px;font-weight:700;color:#334155;">${trackLabel}</div>
+              <div style="font-size:12px;font-weight:800;color:#b45309;">ויאמר • VAYOMER</div>
             </div>
-            ${answersCards}
-            <div style="text-align:center;font-size:11px;color:#64748b;margin-top:10px;border-top:1px solid #e2e8f0;padding-top:6px;">
-              שבת שלום! למשחק האינטראקטיבי בהר סיני: https://vayomer-il.github.io
-            </div>
+            ${answersListHtml}
           </div>
         `;
       }
 
       return `
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #b45309;padding-bottom:8px;margin-bottom:10px;">
             <div>
-              <div style="font-size:11px;font-weight:700;color:#b45309;">ויאמר (VAYOMER) • חידון שולחן שבת</div>
-              <h1 style="font-size:22px;font-weight:800;margin:2px 0 0 0;">פרשת ${escHtml(parsha.name)} — הטיפוס להר סיני</h1>
+              <div style="font-size:21px;font-weight:800;color:#0f172a;line-height:1.15;">🕯️ חידון שולחן שבת — פרשת ${escHtml(parsha ? parsha.name : '')}</div>
+              <div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:2px;">${trackLabel} • 7 שאלות • עד 700 צעדים לפסגת הר סיני</div>
             </div>
-            <div style="text-align:left;font-size:12px;font-weight:700;color:#334155;">
-              <div>${trackLabel}</div>
-              <div style="font-size:11px;color:#64748b;">7 שאלות • עד 700 צעדים</div>
+            <div style="text-align:left;">
+              <div style="font-size:17px;font-weight:800;color:#b45309;letter-spacing:1px;" dir="ltr">VAYOMER:</div>
+              <div style="font-size:11px;color:#64748b;font-weight:700;">vayomer-il.github.io</div>
             </div>
           </div>
           ${questionsHtml}
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#475569;margin-top:8px;border-top:1px solid #cbd5e1;padding-top:6px;">
-            <span>שם / משפחה: ______________________</span>
-            <span>ניקוד כולל: ______ / 700 צעדים</span>
-            <span>vayomer-il.github.io</span>
+          <div style="margin-top:8px;padding-top:6px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:11px;color:#64748b;font-weight:700;">
+            <span>שבת שלום ומבורך! 🕯️🕯️</span>
+            <span>ויאמר • חידון פרשת השבוע</span>
           </div>
         </div>
         ${answersPageHtml}
       `;
     }
 
+    function buildShabbatStandaloneDoc() {
+      const { parsha } = getShabbatSelectedData();
+      const bodyMarkup = buildShabbatPrintHTML();
+      const docTitle = `ויאמר — דף שולחן שבת — פרשת ${parsha ? parsha.name : ''}`;
+      return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escHtml(docTitle)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; background: #f8fafc; color: #111827; font-family: 'Heebo', sans-serif; }
+    .font-verse { font-family: 'Frank Ruhl Libre', serif; }
+    .sheet-wrap { max-width: 794px; margin: 0 auto; background: #ffffff; padding: 20px 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .print-toolbar { max-width: 794px; margin: 0 auto 14px auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 12px; }
+    .print-toolbar button { background: #f4b41a; color: #0f172a; border: 0; border-radius: 8px; padding: 8px 16px; font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .print-q-card { page-break-inside: avoid; break-inside: avoid; border: 1.2px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; margin-bottom: 9px; }
+    .print-page-break { page-break-before: always; break-before: page; margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .print-toolbar { display: none !important; }
+      .sheet-wrap { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
+      .print-page-break { margin-top: 0; padding-top: 0; border-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <span>🕯️ דף שולחן שבת מוכן להדפסה או שמירה כ-PDF</span>
+    <button type="button" onclick="window.print()">🖨️ הדפס / שמור כ-PDF</button>
+  </div>
+  <div class="sheet-wrap">${bodyMarkup}</div>
+</body>
+</html>`;
+    }
+
+    function downloadShabbatWorksheet() {
+      SFX.click();
+      try {
+        const { parsha } = getShabbatSelectedData();
+        const htmlDoc = buildShabbatStandaloneDoc();
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `vayomer-shabbat-${parsha ? parsha.id : 'parsha'}-${shabbatPrintTrack}.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('דף שולחן השבת הורד! פתח את הקובץ ולחץ הדפס 🖨️');
+      } catch (e) {
+        showToast('לא ניתן היה להוריד את הדף');
+      }
+    }
+
     function executeShabbatPrint() {
+      SFX.click();
       const printArea = document.getElementById('shabbat-print-area');
       if (!printArea) return;
       printArea.innerHTML = buildShabbatPrintHTML();
-      setTimeout(() => {
+
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+
+      let beforePrintFired = false;
+      const onBeforePrint = () => { beforePrintFired = true; };
+      window.addEventListener('beforeprint', onBeforePrint, { once: true });
+
+      const startedAt = Date.now();
+      let printFailed = false;
+      try {
         window.print();
-      }, 120);
+      } catch (e) {
+        printFailed = true;
+      }
+      const elapsed = Date.now() - startedAt;
+
+      setTimeout(() => {
+        window.removeEventListener('beforeprint', onBeforePrint);
+        if (printFailed || (inIframe && !beforePrintFired && elapsed < 250)) {
+          downloadShabbatWorksheet();
+        }
+      }, 280);
     }
 
     /* =========================================================================
@@ -4199,6 +4253,7 @@
       isPractice: false,
       currentIndex: 0,
       totalSteps: 0,
+      totalAnswerSec: 0,
       results: [],
       timerInterval: null,
       timeLeft: 30,
@@ -4438,6 +4493,7 @@
       state.isPractice = Boolean(playerProfile.records[`${parsha.id}_${playerProfile.mode}`]);
       state.currentIndex = 0;
       state.totalSteps = 0;
+      state.totalAnswerSec = 0;
       state.results = [];
 
       scene.currentSteps = 0;
@@ -4925,11 +4981,11 @@
       state.questionTransitioning = true;
 
       const q = state.questions[state.currentIndex];
+      const spentSec = Math.max(0.5, +((state.questionDuration || 30) - Math.max(0, state.timeLeft || 0)).toFixed(1));
+      state.totalAnswerSec = +((state.totalAnswerSec || 0) + spentSec).toFixed(1);
       const prevSteps = state.totalSteps;
       state.totalSteps += gained;
-      state.results.push({ qIndex: state.currentIndex, gained });
-
-      updateHUD();
+      state.results.push({ qIndex: state.currentIndex, gained, spentSec });
       vibrateTap(gained >= 100 ? [25, 35, 45] : gained > 0 ? 22 : [45, 30, 45]);
       triggerClimbAnimation(prevSteps, state.totalSteps, gained);
 
@@ -4968,6 +5024,7 @@
         noteEl.textContent = userNote;
         noteEl.classList.remove('hidden');
       } else {
+        noteEl.textContent = '';
         noteEl.classList.add('hidden');
       }
 
@@ -4975,25 +5032,37 @@
       document.getElementById('learn-verse').textContent = q.verse ? `״${q.verse}״` : '';
       document.getElementById('learn-explanation').textContent = q.explanation || '';
 
-      const nextBtn = document.getElementById('btn-next-q');
       const isLast = state.currentIndex >= state.questions.length - 1;
-      nextBtn.innerHTML = isLast
-        ? '<span>למסך הסיכום והפסגה</span><span>◀</span>'
-        : '<span>לשאלה הבאה</span><span>←</span>';
+      document.getElementById('btn-next-q').innerHTML = isLast
+        ? '<span>לסיכום הטיפוס 🏔️</span>'
+        : '<span>לשאלה הבאה ←</span>';
 
-      // Brief balanced peek (0.42s) so player catches Moses starting his climb without delaying the flow
-      document.getElementById('screen-question').classList.add('hidden');
-      document.getElementById('hud-timer-row').classList.add('hidden');
+      updateHUD();
+
+      if (state.pendingLearnTimeout) {
+        clearTimeout(state.pendingLearnTimeout);
+      }
       state.pendingLearnTimeout = setTimeout(() => {
         state.pendingLearnTimeout = null;
         state.questionTransitioning = false;
         showScreen('screen-learn');
-      }, 420);
+      }, 180);
     }
 
     function nextQuestion() {
       SFX.click();
-      if (state.currentIndex < state.questions.length - 1) {
+      // Finish any remaining climb animation cleanly before advancing
+      scene.isCharging = false;
+      scene.isClimbing = false;
+      scene.chargeTimer = 0;
+      scene.stuckTimer = 0;
+      scene.camTeaseOffset = 0;
+      scene.climbMode = 'idle';
+      scene.currentSteps = state.totalSteps;
+      scene.targetSteps = state.totalSteps;
+      updateAltitudeMeter(state.totalSteps);
+
+      if (state.currentIndex + 1 < state.questions.length) {
         state.currentIndex++;
         loadQuestion(state.currentIndex);
       } else {
@@ -5001,14 +5070,24 @@
       }
     }
 
+    function formatDurationShort(sec) {
+      if (typeof sec !== 'number' || !Number.isFinite(sec) || sec <= 0) return '';
+      const total = Math.max(1, Math.round(sec));
+      if (total < 60) return `${total} שנ׳`;
+      const mins = Math.floor(total / 60);
+      const rem = total % 60;
+      return `${mins}:${String(rem).padStart(2, '0')} דק׳`;
+    }
+
     async function showSummary() {
       const parsha = getParshaById(state.activeParshaId);
       const recKey = `${parsha.id}_${playerProfile.mode}`;
+      const runDurationSec = Math.max(1, Math.round(state.totalAnswerSec || 0));
 
       // Save Official Run if first time playing this Parsha+Mode
       let saveScorePromise = Promise.resolve(null);
       if (!state.isPractice) {
-        playerProfile.records[recKey] = { steps: state.totalSteps, date: new Date().toISOString() };
+        playerProfile.records[recKey] = { steps: state.totalSteps, durationSec: runDurationSec, date: new Date().toISOString() };
         if (parsha.isCurrent && playerProfile.lastStreakParshaId !== parsha.id) {
           const now = Date.now();
           const streakExpired = playerProfile.lastStreakAt > 0 && (now - playerProfile.lastStreakAt) > STREAK_MAX_GAP_MS;
@@ -5019,13 +5098,14 @@
         if (state.totalSteps > (playerProfile.bestSteps || 0)) playerProfile.bestSteps = state.totalSteps;
         saveProfile();
 
-        // Save official run to Firebase Cloud
+        // Save official run to Firebase Cloud (with answer duration for speed tie-breaker)
         if (window.vayomerCloud && window.vayomerCloud.ready) {
           saveScorePromise = window.vayomerCloud.saveScore(
             parsha.id,
             playerProfile.mode,
             playerProfile.name.trim() || 'אורח',
-            state.totalSteps
+            state.totalSteps,
+            runDurationSec
           );
         }
       }
@@ -5036,6 +5116,8 @@
       const station = getStationForSteps(state.totalSteps);
       document.getElementById('sum-parsha-label').textContent = `פרשת ${parsha.name} • ${playerProfile.mode === 'kids' ? 'מצב ילדים' : 'הטיפוס השבועי'}`;
       document.getElementById('sum-run-type').textContent = state.isPractice ? 'מצב אימון' : 'ניסיון רשמי ✓';
+      const durBadge = document.getElementById('sum-duration-badge');
+      if (durBadge) durBadge.textContent = `⏱️ ${formatDurationShort(runDurationSec)}`;
 
       let badgeTxt = station.label;
       if (state.totalSteps >= 700) badgeTxt = '👑 700 עגול • הרמת לוחות הברית!';
@@ -5044,26 +5126,41 @@
       document.getElementById('sum-station-badge').textContent = badgeTxt;
       document.getElementById('sum-total-steps').textContent = state.totalSteps;
 
-      // Option B: Live Cloud Distribution Percentile & Leaderboard (with deduplication & graceful fallback)
+      // Option B: Live Cloud Distribution Percentile & Leaderboard (with speed tie-breaker & deduplication)
       const renderLeaderboardUI = (baseList, savedDocId = null) => {
         const playerName = playerProfile.name.trim() || 'אתה/את';
         let hasSelf = false;
         const combined = baseList.map(m => {
           const isMe = Boolean(savedDocId && m.id === savedDocId);
           if (isMe) hasSelf = true;
-          return { ...m, isMe };
+          return {
+            ...m,
+            durationSec: (typeof m.durationSec === 'number' && m.durationSec > 0) ? m.durationSec : (isMe ? runDurationSec : null),
+            isMe
+          };
         });
 
         if (!hasSelf) {
-          combined.push({ name: playerName, steps: state.totalSteps, isMe: true });
+          combined.push({ name: playerName, steps: state.totalSteps, durationSec: runDurationSec, isMe: true });
         }
-        combined.sort((a, b) => b.steps - a.steps);
+
+        // Primary sort: higher steps first; Tie-breaker: faster total answer time first
+        combined.sort((a, b) => {
+          if (b.steps !== a.steps) return b.steps - a.steps;
+          const dA = (typeof a.durationSec === 'number' && a.durationSec > 0) ? a.durationSec : 999999;
+          const dB = (typeof b.durationSec === 'number' && b.durationSec > 0) ? b.durationSec : 999999;
+          return dA - dB;
+        });
 
         const others = combined.filter(m => !m.isMe);
-        const belowMe = others.filter(m => m.steps < state.totalSteps).length;
+        const belowMe = others.filter(m => {
+          if (m.steps < state.totalSteps) return true;
+          if (m.steps === state.totalSteps && typeof m.durationSec === 'number' && m.durationSec > runDurationSec) return true;
+          return false;
+        }).length;
         const pctBetter = others.length > 0 ? Math.min(99, Math.max(12, Math.round((belowMe / others.length) * 100))) : 95;
         document.getElementById('sum-percentile-text').textContent = state.totalSteps >= 700
-          ? 'הגעת לפסגה המושלמת — מהראשונים השבוע!'
+          ? `הגעת לפסגה המושלמת ב-${formatDurationShort(runDurationSec)} — מהראשונים השבוע!`
           : (others.length === 0
               ? 'את/ה מהראשונים שטיפסו בפרשה זו השבוע!'
               : `טיפסת גבוה יותר מ-${pctBetter}% מהשחקנים בפרשה זו!`);
@@ -5073,16 +5170,22 @@
         lbDiv.innerHTML = '';
         combined.slice(0, 5).forEach((entry, idx) => {
           const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+          const timeChip = entry.durationSec
+            ? `<span class="text-[10px] font-bold opacity-75 tabular-nums">⏱️ ${formatDurationShort(entry.durationSec)}</span>`
+            : '';
           const row = document.createElement('div');
-          row.className = `flex items-center justify-between px-2.5 py-1.5 rounded-lg ${
+          row.className = `flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${
             entry.isMe ? 'bg-amber-400/25 border border-amber-400/60 font-extrabold' : 'bg-slate-800/45 kids-surface'
           }`;
           row.innerHTML = `
-            <div class="flex items-center gap-2">
-              <span class="w-5 text-center">${medal}</span>
-              <span>${escHtml(entry.name)}${entry.isMe ? ' (את/ה)' : ''}</span>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 text-center shrink-0">${medal}</span>
+              <span class="truncate">${escHtml(entry.name)}${entry.isMe ? ' (את/ה)' : ''}</span>
             </div>
-            <span class="tabular-nums font-extrabold text-amber-400 kids-dark-text">${entry.steps} צעדים</span>
+            <div class="flex items-center gap-2 shrink-0">
+              ${timeChip}
+              <span class="tabular-nums font-extrabold text-amber-400 kids-dark-text">${entry.steps} צעדים</span>
+            </div>
           `;
           lbDiv.appendChild(row);
         });
@@ -5872,6 +5975,7 @@
       feedbackLoadError: false,
       activeTab: 'stats',
       editorTrack: 'adults',
+      jsonTarget: 'full',
       draftParsha: null,
       confirmDeleteScoreId: null,
       confirmDeleteParshaId: null,
@@ -6288,6 +6392,7 @@
         const pObj = PARSHIOT_DB.find(p => p.id === s.parshaId);
         const pName = pObj ? pObj.name : s.parshaId;
         const dateStr = s.createdAt ? new Date(s.createdAt).toLocaleDateString('he-IL') : '';
+        const durStr = s.durationSec ? `• ⏱️ ${formatDurationShort(s.durationSec)}` : '';
         const isConfirming = adminState.confirmDeleteScoreId === s.id;
         return `
           <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5">
@@ -6296,7 +6401,7 @@
                 <span class="font-extrabold text-white truncate">${escHtml(s.name)}</span>
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${s.mode === 'kids' ? '🌟 ילדים' : '🏔️ מבוגרים'}</span>
               </div>
-              <span class="text-[10px] text-slate-400">פרשת ${escHtml(pName)} ${dateStr ? `• ${dateStr}` : ''}</span>
+              <span class="text-[10px] text-slate-400">פרשת ${escHtml(pName)} ${dateStr ? `• ${dateStr}` : ''} ${durStr}</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="font-extrabold text-amber-400 tabular-nums">${s.steps}</span>
@@ -6411,6 +6516,7 @@
       adminState.draftParsha = createBlankParsha();
       adminState.editorTrack = 'adults';
       switchAdminTab('editor');
+      updateAdminTrackBadges();
     }
 
     function adminEditParsha(parshaId) {
@@ -6429,6 +6535,108 @@
       });
       adminState.editorTrack = 'adults';
       switchAdminTab('editor');
+      updateAdminTrackBadges();
+    }
+
+    function countReadyQuestions(list) {
+      if (!Array.isArray(list)) return 0;
+      return list.slice(0, 7).filter(q => q && typeof q.question === 'string' && q.question.trim().length > 0).length;
+    }
+
+    function updateAdminTrackBadges() {
+      const d = adminState.draftParsha;
+      const adultsReady = d && d.tracks ? countReadyQuestions(d.tracks.adults) : 0;
+      const kidsReady = d && d.tracks ? countReadyQuestions(d.tracks.kids) : 0;
+
+      const btnA = document.getElementById('ed-track-adults');
+      const btnK = document.getElementById('ed-track-kids');
+      const stA = document.getElementById('ed-status-adults');
+      const stK = document.getElementById('ed-status-kids');
+      const banner = document.getElementById('ed-track-banner');
+      const bannerTxt = document.getElementById('ed-track-banner-text');
+
+      const isAdults = adminState.editorTrack === 'adults';
+
+      if (btnA) {
+        btnA.className = isAdults
+          ? 'py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 flex flex-col sm:flex-row items-center justify-center gap-1.5'
+          : 'py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-1.5';
+      }
+      if (btnK) {
+        btnK.className = !isAdults
+          ? 'py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-500 text-white flex flex-col sm:flex-row items-center justify-center gap-1.5'
+          : 'py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-1.5';
+      }
+      if (stA) {
+        stA.textContent = adultsReady >= 7 ? '7/7 מוכן ✓' : `${adultsReady}/7`;
+        stA.className = `text-[10px] px-2 py-0.5 rounded-full tabular-nums ${
+          isAdults
+            ? 'bg-slate-950/20 text-slate-950'
+            : (adultsReady >= 7 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300')
+        }`;
+      }
+      if (stK) {
+        stK.textContent = kidsReady >= 7 ? '7/7 מוכן ✓' : `${kidsReady}/7`;
+        stK.className = `text-[10px] px-2 py-0.5 rounded-full tabular-nums ${
+          !isAdults
+            ? 'bg-slate-950/25 text-white'
+            : (kidsReady >= 7 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300')
+        }`;
+      }
+      if (banner && bannerTxt) {
+        if (isAdults) {
+          banner.className = 'bg-amber-400/10 border border-amber-400/35 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs';
+          bannerTxt.className = 'font-bold text-amber-200';
+          bannerTxt.textContent = '🏔️ כעת בעריכה: חידון מבוגרים עצמאי (7 שאלות מאתגרות)';
+        } else {
+          banner.className = 'bg-sky-500/15 border border-sky-400/40 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs';
+          bannerTxt.className = 'font-bold text-sky-200';
+          bannerTxt.textContent = '🌟 כעת בעריכה: חידון ילדים עצמאי (7 שאלות מותאמות לילדים)';
+        }
+      }
+    }
+
+    function setAdminJsonTarget(target) {
+      adminState.jsonTarget = (target === 'adults' || target === 'kids') ? target : 'full';
+      const targets = ['adults', 'kids', 'full'];
+      targets.forEach(t => {
+        const btn = document.getElementById(`ed-json-target-${t}`);
+        if (!btn) return;
+        const active = t === adminState.jsonTarget;
+        if (active) {
+          btn.className = t === 'kids'
+            ? 'py-1.5 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer bg-sky-500 text-white shadow'
+            : 'py-1.5 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow';
+        } else {
+          btn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-extrabold cursor-pointer text-slate-300 hover:text-white';
+        }
+      });
+
+      const helpEl = document.getElementById('admin-json-help');
+      const ta = document.getElementById('admin-json-input');
+      const importBtn = document.getElementById('admin-json-import-btn');
+
+      if (adminState.jsonTarget === 'adults') {
+        if (helpEl) helpEl.textContent = 'הדבק כאן רק את 7 השאלות של חידון המבוגרים (מערך [...] או אובייקט JSON) — חידון הילדים יישמר ללא שינוי!';
+        if (ta) ta.placeholder = '[{"type":"mcq","question":"...","options":["א","ב","ג","ד"],"correctIndex":0,"verse":"...","source":"...","explanation":"..."}, ...]';
+        if (importBtn) importBtn.textContent = '📥 טען למסלול מבוגרים בלבד';
+      } else if (adminState.jsonTarget === 'kids') {
+        if (helpEl) helpEl.textContent = 'הדבק כאן רק את 7 השאלות של חידון הילדים (מערך [...] או אובייקט JSON) — חידון המבוגרים יישמר ללא שינוי!';
+        if (ta) ta.placeholder = '[{"type":"mcq","question":"...","options":["א","ב","ג","ד"],"correctIndex":0,"verse":"...","source":"...","explanation":"..."}, ...]';
+        if (importBtn) importBtn.textContent = '📥 טען למסלול ילדים בלבד';
+      } else {
+        if (helpEl) helpEl.textContent = 'הדבק JSON מלא של הפרשה (שם הפרשה + שני החידונים יחד: מבוגרים וילדים), או בחר למעלה טעינה למסלול אחד בלבד.';
+        if (ta) ta.placeholder = '{"id":"vayechi","name":"ויחי","hebrewDate":"פרשת השבוע • בראשית מ״ז–נ׳","tracks":{"adults":[...],"kids":[...]}}';
+        if (importBtn) importBtn.textContent = '📥 טען פרשה מלאה לעורך';
+      }
+    }
+
+    function adminOpenJsonForActiveTrack() {
+      const det = document.getElementById('admin-json-details');
+      if (det) det.open = true;
+      setAdminJsonTarget(adminState.editorTrack);
+      const ta = document.getElementById('admin-json-input');
+      if (ta) ta.focus();
     }
 
     function syncEditorMetadataToInputs() {
@@ -6440,6 +6648,8 @@
       document.getElementById('ed-set-active').checked = Boolean(d.isCurrent);
       const msgEl = document.getElementById('admin-editor-msg');
       if (msgEl) msgEl.classList.add('hidden');
+      updateAdminTrackBadges();
+      setAdminJsonTarget(adminState.jsonTarget || 'full');
     }
 
     function captureEditorMetadataFromInputs() {
@@ -6451,19 +6661,8 @@
 
     function adminSwitchEditorTrack(track) {
       captureEditorMetadataFromInputs();
-      adminState.editorTrack = track;
-      const btnA = document.getElementById('ed-track-adults');
-      const btnK = document.getElementById('ed-track-kids');
-      if (btnA) {
-        btnA.className = track === 'adults'
-          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950'
-          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white';
-      }
-      if (btnK) {
-        btnK.className = track === 'kids'
-          ? 'py-2 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-500 text-white'
-          : 'py-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white';
-      }
+      adminState.editorTrack = track === 'kids' ? 'kids' : 'adults';
+      updateAdminTrackBadges();
       renderAdminQuestionsEditor();
     }
 
@@ -6476,6 +6675,7 @@
       next.source = prev.source || '';
       next.explanation = prev.explanation || '';
       list[qIdx] = next;
+      updateAdminTrackBadges();
       renderAdminQuestionsEditor();
     }
 
@@ -6483,6 +6683,7 @@
       const q = adminState.draftParsha.tracks[adminState.editorTrack][qIdx];
       if (!q) return;
       q[field] = val;
+      if (field === 'question') updateAdminTrackBadges();
     }
 
     function adminUpdateQArrayItem(qIdx, arrayField, itemIdx, val) {
@@ -6586,15 +6787,15 @@
           specificHtml = `
             <div class="flex flex-col gap-1.5">
               ${[0, 1, 2, 3].map(pi => {
-                const pr = pairs[pi] || { right: '', left: '' };
+                const pair = pairs[pi] || { right: '', left: '' };
                 return `
                   <div class="grid grid-cols-2 gap-2">
-                    <input type="text" value="${escHtml(pr.right)}" placeholder="צד ימין ${pi + 1}"
+                    <input type="text" value="${escHtml(pair.right)}" placeholder="צד ימין ${pi + 1}"
                       oninput="adminUpdateQObjItem(${idx}, 'pairs', ${pi}, 'right', this.value)"
-                      class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none" />
-                    <input type="text" value="${escHtml(pr.left)}" placeholder="התאמה משמאל ${pi + 1}"
+                      class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200 outline-none focus:border-amber-400" />
+                    <input type="text" value="${escHtml(pair.left)}" placeholder="התאמה משמאל ${pi + 1}"
                       oninput="adminUpdateQObjItem(${idx}, 'pairs', ${pi}, 'left', this.value)"
-                      class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none" />
+                      class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none focus:border-amber-400" />
                   </div>
                 `;
               }).join('')}
@@ -6604,13 +6805,13 @@
           const items = Array.isArray(q.items) ? q.items : ['', '', '', ''];
           specificHtml = `
             <div class="flex flex-col gap-1.5">
-              <div class="text-[11px] text-slate-400">הזן לפי הסדר הנכון (1 = הראשון, 4 = האחרון):</div>
+              <div class="text-[11px] text-slate-400">הזינו את 4 האירועים בסדר הכרונולוגי הנכון (מ-1 עד 4):</div>
               ${[0, 1, 2, 3].map(ii => `
                 <div class="flex items-center gap-2">
-                  <span class="w-5 text-center text-xs font-extrabold text-amber-400">${ii + 1}.</span>
+                  <span class="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-extrabold flex items-center justify-center shrink-0">${ii + 1}</span>
                   <input type="text" value="${escHtml(items[ii] || '')}" placeholder="אירוע ${ii + 1}"
                     oninput="adminUpdateQArrayItem(${idx}, 'items', ${ii}, this.value)"
-                    class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none" />
+                    class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white outline-none focus:border-amber-400" />
                 </div>
               `).join('')}
             </div>
@@ -6618,76 +6819,154 @@
         }
 
         return `
-          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-amber-400">שאלה ${idx + 1} מתוך 7</span>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <span class="text-xs font-extrabold text-amber-300">שאלה ${idx + 1} מתוך 7</span>
               <select onchange="adminChangeQuestionType(${idx}, this.value)"
-                class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 outline-none">
-                ${Object.entries(typeLabels).map(([k, lbl]) => `<option value="${k}" ${q.type === k ? 'selected' : ''}>${lbl}</option>`).join('')}
+                class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-slate-100 outline-none focus:border-amber-400">
+                ${Object.entries(typeLabels).map(([tKey, tLbl]) =>
+                  `<option value="${tKey}" ${q.type === tKey ? 'selected' : ''}>${tLbl}</option>`
+                ).join('')}
               </select>
             </div>
-            <input type="text" value="${escHtml(q.question || '')}" placeholder="נוסח השאלה..."
-              oninput="adminUpdateQField(${idx}, 'question', this.value)"
-              class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-amber-400" />
-            ${specificHtml}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-slate-800/80">
-              <input type="text" value="${escHtml(q.verse || '')}" placeholder="פסוק מהפרשה"
-                oninput="adminUpdateQField(${idx}, 'verse', this.value)"
-                class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200 outline-none" />
-              <input type="text" value="${escHtml(q.source || '')}" placeholder="מקור (למשל בראשית מ״ז, ט׳)"
-                oninput="adminUpdateQField(${idx}, 'source', this.value)"
-                class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-300 outline-none" />
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">נוסח השאלה</label>
+              <input type="text" value="${escHtml(q.question || '')}" placeholder="כתבו את נוסח השאלה..."
+                oninput="adminUpdateQField(${idx}, 'question', this.value)"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-400" />
             </div>
-            <input type="text" value="${escHtml(q.explanation || '')}" placeholder="הסבר קצר למסך הלמידה"
-              oninput="adminUpdateQField(${idx}, 'explanation', this.value)"
-              class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none" />
+
+            ${specificHtml}
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-slate-800/80">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] text-slate-400 mb-1">פסוק מהפרשה (אופציונלי)</label>
+                <input type="text" value="${escHtml(q.verse || '')}" placeholder="ציטוט פסוק..."
+                  oninput="adminUpdateQField(${idx}, 'verse', this.value)"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-100 outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">מקור (פרק, פסוק)</label>
+                <input type="text" value="${escHtml(q.source || '')}" placeholder="בראשית מ״ז, א׳"
+                  oninput="adminUpdateQField(${idx}, 'source', this.value)"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">הסבר קצר למסך הלמידה</label>
+              <input type="text" value="${escHtml(q.explanation || '')}" placeholder="הסבר קצר לתשובה..."
+                oninput="adminUpdateQField(${idx}, 'explanation', this.value)"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-400" />
+            </div>
           </div>
         `;
       }).join('');
     }
 
+    function normalizeTrackQuestions(arr) {
+      const list = Array.isArray(arr) ? arr.slice(0, 7).map(q => ({ ...q })) : [];
+      while (list.length < 7) list.push(createBlankQuestion('mcq'));
+      return list;
+    }
+
     function adminImportJson() {
       const ta = document.getElementById('admin-json-input');
-      const raw = (ta ? ta.value : '').trim();
+      let raw = (ta ? ta.value : '').trim();
       if (!raw) {
         showToast('הדבק קודם JSON בתיבה');
         return;
       }
+
+      // Strip accidental markdown code fences if copied directly from chat
+      raw = raw.replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\s*\x60{3}$/i, '').trim();
+
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object' || !parsed.tracks) {
-          throw new Error('חסר שדה tracks');
+        captureEditorMetadataFromInputs();
+        if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
+        if (!adminState.draftParsha.tracks) adminState.draftParsha.tracks = createBlankParsha().tracks;
+
+        const target = adminState.jsonTarget || 'full';
+
+        // Single-track import (Adults only OR Kids only) without overwriting the other track
+        if (target === 'adults' || target === 'kids') {
+          let qArr = null;
+          if (Array.isArray(parsed)) {
+            qArr = parsed;
+          } else if (parsed && typeof parsed === 'object') {
+            if (parsed.tracks && Array.isArray(parsed.tracks[target])) {
+              qArr = parsed.tracks[target];
+            } else if (Array.isArray(parsed[target])) {
+              qArr = parsed[target];
+            } else if (Array.isArray(parsed.questions)) {
+              qArr = parsed.questions;
+            }
+            // Gently fill empty parsha metadata if included in the pasted JSON
+            if (!adminState.draftParsha.id && parsed.id) adminState.draftParsha.id = String(parsed.id).trim().toLowerCase();
+            if (!adminState.draftParsha.name && parsed.name) adminState.draftParsha.name = String(parsed.name).trim();
+            if ((!adminState.draftParsha.hebrewDate || adminState.draftParsha.hebrewDate === 'פרשת השבוע • ') && parsed.hebrewDate) {
+              adminState.draftParsha.hebrewDate = String(parsed.hebrewDate).trim();
+            }
+          }
+
+          if (!qArr || qArr.length === 0) {
+            throw new Error(`לא נמצא מערך שאלות עבור מסלול ${target === 'kids' ? 'ילדים' : 'מבוגרים'}`);
+          }
+
+          adminState.draftParsha.tracks[target] = normalizeTrackQuestions(qArr);
+          adminState.editorTrack = target;
+          syncEditorMetadataToInputs();
+          renderAdminQuestionsEditor();
+          if (ta) ta.value = '';
+          showToast(target === 'kids'
+            ? 'חידון הילדים נטען! מסלול המבוגרים נשמר ללא שינוי 🌟'
+            : 'חידון המבוגרים נטען! מסלול הילדים נשמר ללא שינוי 🏔️');
+          return;
         }
-        adminState.draftParsha = parsed;
-        ['adults', 'kids'].forEach(tr => {
-          if (!Array.isArray(adminState.draftParsha.tracks[tr])) {
-            adminState.draftParsha.tracks[tr] = [];
+
+        // Full parsha import (both tracks together)
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !parsed.tracks) {
+          throw new Error('לטעינת פרשה מלאה נדרש אובייקט עם שדה tracks (או בחר למעלה מבוגרים/ילדים בלבד)');
+        }
+
+        adminState.draftParsha = {
+          ...parsed,
+          tracks: {
+            adults: normalizeTrackQuestions(parsed.tracks.adults),
+            kids: normalizeTrackQuestions(parsed.tracks.kids)
           }
-          while (adminState.draftParsha.tracks[tr].length < 7) {
-            adminState.draftParsha.tracks[tr].push(createBlankQuestion('mcq'));
-          }
-        });
+        };
         syncEditorMetadataToInputs();
         renderAdminQuestionsEditor();
-        showToast('החידון נטען לעורך החזותי!');
+        if (ta) ta.value = '';
+        showToast('הפרשה המלאה (מבוגרים + ילדים) נטענה לעורך החזותי!');
       } catch (e) {
         showToast(`שגיאה בקריאת JSON: ${e.message}`);
       }
     }
 
-    function adminCopyJsonTemplate() {
+    function adminCopyJsonTemplate(scope = 'full') {
       captureEditorMetadataFromInputs();
       const clean = JSON.parse(JSON.stringify(adminState.draftParsha || createBlankParsha()));
       delete clean.fromCloud;
+
+      const payload = scope === 'track'
+        ? (clean.tracks && clean.tracks[adminState.editorTrack] ? clean.tracks[adminState.editorTrack] : [])
+        : clean;
+
       const ta = document.createElement('textarea');
-      ta.value = JSON.stringify(clean, null, 2);
+      ta.value = JSON.stringify(payload, null, 2);
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('תבנית ה-JSON הועתקה!');
+        showToast(scope === 'track'
+          ? `תבנית JSON של מסלול ${adminState.editorTrack === 'kids' ? 'ילדים' : 'מבוגרים'} הועתקה!`
+          : 'תבנית ה-JSON המלאה של הפרשה הועתקה!');
       } catch (e) {
         showToast('לא ניתן להעתיק אוטומטית');
       }
@@ -6714,6 +6993,13 @@
       }
       if (!d.name) {
         showEditorMsg('נא להזין את שם הפרשה בעברית.', true);
+        return;
+      }
+
+      const adultsReady = countReadyQuestions(d.tracks && d.tracks.adults);
+      const kidsReady = countReadyQuestions(d.tracks && d.tracks.kids);
+      if (adultsReady < 7 || kidsReady < 7) {
+        showEditorMsg(`חסרות שאלות לפני פרסום — חידון מבוגרים: ${adultsReady}/7, חידון ילדים: ${kidsReady}/7. מלא 7 שאלות בשני המסלולים.`, true);
         return;
       }
 
