@@ -16,12 +16,12 @@
   <meta property="og:url" content="https://vayomer-il.github.io/" />
   <meta property="og:title" content="ויאמר (VAYOMER) | הטיפוס השבועי להר סיני – חידון פרשת השבוע" />
   <meta property="og:description" content="משחק וחידון פרשת השבוע האינטראקטיבי – 7 שאלות, 700 צעדים לפסגה, מסלול למבוגרים ומסלול לילדים!" />
-  <meta property="og:image" content="https://vayomer-il.github.io/og-image.png" />
+  <meta property="og:image" content="https://vayomer-il.github.io/og-image.png?v=2" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://vayomer-il.github.io/og-image.png" />
+  <meta name="twitter:image" content="https://vayomer-il.github.io/og-image.png?v=2" />
   <meta property="og:locale" content="he_IL" />
   <script type="application/ld+json">
   {
@@ -202,6 +202,50 @@
       opacity: 0.45;
       cursor: not-allowed;
       filter: grayscale(0.4);
+    }
+
+    /* Prominent Tactile 3D Hero Start Button + Subtle Golden Shimmer */
+    .btn-hero-start {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #b45309;
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-bottom-width 0.08s ease, filter 0.15s ease;
+    }
+    body.kids-mode .btn-hero-start {
+      border-bottom-color: #b45309;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+    }
+    .btn-hero-start:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+    .btn-hero-start:active:not(:disabled) {
+      transform: translateY(3px) scale(0.99);
+      border-bottom-width: 1.5px;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.3);
+    }
+    .btn-hero-start::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -130%;
+      width: 65%;
+      background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.55) 50%, transparent 85%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      animation: heroShimmer 3.6s ease-in-out infinite;
+    }
+    .btn-hero-start:disabled::after {
+      display: none;
+    }
+    @keyframes heroShimmer {
+      0%, 58% { left: -130%; opacity: 0; }
+      68%     { opacity: 1; }
+      100%    { left: 165%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-hero-start::after { animation: none; }
     }
 
     /* Option / Choice Button */
@@ -636,9 +680,8 @@
             <h2 id="start-parsha-title" class="text-xl font-extrabold text-white kids-dark-text">פרשת ויגש</h2>
             <span class="text-xs font-bold text-slate-300 kids-muted-text">7 שאלות • עד 700 צעדים</span>
           </div>
-          <button id="btn-start-main" type="button" onclick="startParsha(CURRENT_PARSHA_ID)" class="btn-primary w-full py-3 text-base font-extrabold flex items-center justify-center gap-2">
+          <button id="btn-start-main" type="button" onclick="startParsha(CURRENT_PARSHA_ID)" class="btn-primary btn-hero-start w-full py-3.5 text-lg font-extrabold flex items-center justify-center gap-2">
             <span>התחלת הטיפוס</span>
-            <span>◀</span>
           </button>
           <button id="btn-start-summary" type="button" onclick="openParshaSummary(CURRENT_PARSHA_ID)" class="btn-option w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
             <span data-px="book" data-px-size="17" class="inline-flex items-center"></span>
@@ -688,9 +731,9 @@
 
         <!-- Scroll Controls Hint -->
         <div class="flex items-center justify-between text-xs font-bold text-slate-300 kids-muted-text px-1">
-          <button type="button" onclick="scrollTorah(220)" class="btn-option px-3 py-1 text-xs">◀ גלול ימינה</button>
+          <button type="button" onclick="scrollTorah(220)" class="btn-option px-3 py-1 text-xs">גלול ימינה</button>
           <span>גללו לפרשה הרצויה</span>
-          <button type="button" onclick="scrollTorah(-220)" class="btn-option px-3 py-1 text-xs">גלול שמאלה ▶</button>
+          <button type="button" onclick="scrollTorah(-220)" class="btn-option px-3 py-1 text-xs">גלול שמאלה</button>
         </div>
       </section>
 
@@ -815,35 +858,20 @@
           </div>
         </div>
 
-        <!-- Share, Replay & Archive -->
+        <!-- Share, Achievement Card & Return Home -->
         <div class="flex flex-col gap-2">
-          <button type="button" onclick="shareWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+          <button type="button" onclick="shareChallengeWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
             <span data-px="share" data-px-size="18" class="inline-flex items-center"></span>
             <span>שתף תוצאה בוואטסאפ</span>
           </button>
           <button type="button" onclick="openShareCardModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
             <span data-px="card_img" data-px-size="18" class="inline-flex items-center"></span>
-            <span>צור כרטיס הישג (תמונה לשיתוף)</span>
+            <span>צור כרטיס הישג</span>
           </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="shareChallengeWhatsApp()" class="py-2.5 px-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/60 text-amber-200 kids-dark-text font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <span data-px="swords" data-px-size="16" class="inline-flex items-center"></span><span>אתגר חבר בוואטסאפ</span>
-            </button>
-            <button type="button" onclick="copyChallengeLink()" class="btn-option py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1.5">
-              <span data-px="link" data-px-size="15" class="inline-flex items-center"></span><span>העתק קישור אתגר</span>
-            </button>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="copyShareText()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
-              <span data-px="copy" data-px-size="15" class="inline-flex items-center"></span><span>העתק</span>
-            </button>
-            <button type="button" onclick="openArchive()" class="btn-option py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
-              <span data-px="scroll" data-px-size="15" class="inline-flex items-center"></span><span>ארכיון</span>
-            </button>
-            <button type="button" onclick="startParsha(state.activeParshaId)" class="btn-primary py-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5">
-              <span data-px="replay" data-px-size="15" class="inline-flex items-center"></span><span>אימון</span>
-            </button>
-          </div>
+          <button type="button" onclick="returnHome()" class="btn-option w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
+            <span data-px="back" data-px-size="16" class="inline-flex items-center"></span>
+            <span>חזרה למסך הבית</span>
+          </button>
         </div>
       </section>
 
@@ -1067,12 +1095,12 @@
           <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
             <button id="ed-track-adults" type="button" onclick="adminSwitchEditorTrack('adults')"
               class="py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 flex flex-col sm:flex-row items-center justify-center gap-1.5">
-              <span>🏔️ חידון מבוגרים (מאתגר)</span>
+              <span>🏔️ חידון מבוגרים</span>
               <span id="ed-status-adults" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-950/20 tabular-nums">0/7</span>
             </button>
             <button id="ed-track-kids" type="button" onclick="adminSwitchEditorTrack('kids')"
               class="py-2 px-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-1.5">
-              <span>🌟 חידון ילדים (מותאם)</span>
+              <span>🌟 חידון ילדים</span>
               <span id="ed-status-kids" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 tabular-nums">0/7</span>
             </button>
           </div>
@@ -1121,10 +1149,10 @@
                   📥 טען פרשה מלאה לעורך
                 </button>
                 <button type="button" onclick="adminCopyJsonTemplate('track')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
-                  📋 העתק JSON (המסלול הנוכחי)
+                  📋 העתק JSON - המסלול הנוכחי
                 </button>
                 <button type="button" onclick="adminCopyJsonTemplate('full')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
-                  📋 העתק JSON (כל הפרשה)
+                  📋 העתק JSON - כל הפרשה
                 </button>
               </div>
             </div>
@@ -1537,7 +1565,7 @@
   <div id="shabbat-print-area" dir="rtl"></div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast-box bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xl border border-emerald-200">
+  <div id="toast" class="toast-box bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xl border border-emerald-200 flex items-center gap-1.5">
     התוצאה הועתקה!
   </div>
 
@@ -2021,7 +2049,10 @@
       download: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="7" fill="#1e293b"/><rect x="7" y="2" width="2" height="6" fill="#38bdf8"/><rect x="3" y="7" width="10" height="2" fill="#1e293b"/><rect x="5" y="9" width="6" height="2" fill="#1e293b"/><rect x="7" y="11" width="2" height="1" fill="#1e293b"/><rect x="4" y="7" width="8" height="1" fill="#7dd3fc"/><rect x="6" y="8" width="4" height="2" fill="#38bdf8"/><rect x="2" y="12" width="12" height="3" fill="#1e293b"/><rect x="3" y="13" width="10" height="1" fill="#f59e0b"/></svg>`,
       warning: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2" fill="#78350f"/><rect x="6" y="3" width="4" height="2" fill="#78350f"/><rect x="5" y="5" width="6" height="2" fill="#78350f"/><rect x="4" y="7" width="8" height="2" fill="#78350f"/><rect x="3" y="9" width="10" height="2" fill="#78350f"/><rect x="2" y="11" width="12" height="3" fill="#78350f"/><rect x="7" y="2" width="2" height="3" fill="#facc15"/><rect x="6" y="5" width="4" height="2" fill="#facc15"/><rect x="5" y="7" width="6" height="2" fill="#facc15"/><rect x="4" y="9" width="8" height="2" fill="#facc15"/><rect x="3" y="11" width="10" height="2" fill="#f59e0b"/><rect x="7" y="5" width="2" height="4" fill="#1e293b"/><rect x="7" y="10" width="2" height="2" fill="#1e293b"/></svg>`,
       bulb: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#78350f"/><rect x="3" y="3" width="10" height="5" fill="#78350f"/><rect x="4" y="8" width="8" height="2" fill="#78350f"/><rect x="5" y="2" width="6" height="2" fill="#fde047"/><rect x="4" y="4" width="8" height="4" fill="#facc15"/><rect x="5" y="4" width="2" height="2" fill="#ffffff"/><rect x="5" y="8" width="6" height="2" fill="#f59e0b"/><rect x="5" y="10" width="6" height="3" fill="#475569"/><rect x="6" y="11" width="4" height="1" fill="#cbd5e1"/><rect x="6" y="13" width="4" height="2" fill="#1e293b"/></svg>`,
-      send: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#1e293b"/><rect x="2" y="4" width="12" height="8" fill="#fef3c7"/><rect x="2" y="4" width="2" height="2" fill="#d97706"/><rect x="12" y="4" width="2" height="2" fill="#d97706"/><rect x="4" y="6" width="2" height="2" fill="#d97706"/><rect x="10" y="6" width="2" height="2" fill="#d97706"/><rect x="6" y="8" width="4" height="2" fill="#b45309"/></svg>`
+      send: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#1e293b"/><rect x="2" y="4" width="12" height="8" fill="#fef3c7"/><rect x="2" y="4" width="2" height="2" fill="#d97706"/><rect x="12" y="4" width="2" height="2" fill="#d97706"/><rect x="4" y="6" width="2" height="2" fill="#d97706"/><rect x="10" y="6" width="2" height="2" fill="#d97706"/><rect x="6" y="8" width="4" height="2" fill="#b45309"/></svg>`,
+      lock: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#475569"/><rect x="4" y="2" width="2" height="5" fill="#64748b"/><rect x="10" y="2" width="2" height="5" fill="#64748b"/><rect x="5" y="2" width="6" height="1" fill="#cbd5e1"/><rect x="2" y="6" width="12" height="9" fill="#78350f"/><rect x="3" y="7" width="10" height="7" fill="#f59e0b"/><rect x="3" y="7" width="10" height="2" fill="#fde047"/><rect x="7" y="9" width="2" height="3" fill="#1e293b"/><rect x="6" y="12" width="4" height="1" fill="#1e293b"/></svg>`,
+      check: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#065f46"/><rect x="2" y="2" width="12" height="12" fill="#10b981"/><rect x="11" y="4" width="2" height="2" fill="#ffffff"/><rect x="9" y="6" width="2" height="2" fill="#ffffff"/><rect x="7" y="8" width="2" height="2" fill="#ffffff"/><rect x="5" y="10" width="2" height="2" fill="#ffffff"/><rect x="3" y="8" width="2" height="2" fill="#ffffff"/></svg>`,
+      cross: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#881337"/><rect x="2" y="2" width="12" height="12" fill="#e11d48"/><rect x="4" y="4" width="2" height="2" fill="#ffffff"/><rect x="10" y="4" width="2" height="2" fill="#ffffff"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/><rect x="4" y="10" width="2" height="2" fill="#ffffff"/><rect x="10" y="10" width="2" height="2" fill="#ffffff"/></svg>`
     };
 
     function pxIcon(name, size = 18, extraClass = '') {
@@ -2167,7 +2198,7 @@
               correctIndex: 0,
               verse: 'וַיִּגַּשׁ אֵלָיו יְהוּדָה וַיֹּאמֶר בִּי אֲדֹנִי',
               source: 'בראשית מ״ד, י״ח',
-              explanation: 'יהודה הבטיח לאבא יעקב שישמור על בנימין, ولכן היה מוכן אפילו להישאר עבד במקומו.'
+              explanation: 'יהודה הבטיח לאבא יעקב שישמור על בנימין, ולכן היה מוכן אפילו להישאר עבד במקומו.'
             },
             {
               type: 'fill',
@@ -2859,7 +2890,7 @@
       playerProfile.name = val;
       saveProfile();
       renderProfileUI();
-      showToast(`ברוך הבא, ${val}! 🏔️`);
+      showToast(`ברוך הבא, ${val}!`, 'mountain');
     }
 
     function openNicknameEdit() {
@@ -2963,8 +2994,8 @@
         if (startBtn) {
           startBtn.disabled = false;
           startBtn.innerHTML = rec
-            ? `${pxIcon('replay', 17)}<span>שחק שוב (מצב אימון)</span>`
-            : '<span>התחלת הטיפוס</span><span>◀</span>';
+            ? `${pxIcon('replay', 17)}<span>נסה שוב - במצב אימון</span>`
+            : '<span>התחלת הטיפוס</span>';
         }
       }
 
@@ -3044,7 +3075,7 @@
         return;
       }
       box.innerHTML = `
-        <div class="text-xs font-extrabold text-amber-300 kids-dark-text">🎉 כל הכבוד! פתחת ${newlyUnlocked.length === 1 ? 'תג הישג חדש' : `${newlyUnlocked.length} תגי הישג חדשים`}:</div>
+        <div class="text-xs font-extrabold text-amber-300 kids-dark-text inline-flex items-center justify-center gap-1.5">${pxIcon('sparkles', 15)}<span>כל הכבוד! פתחת ${newlyUnlocked.length === 1 ? 'תג הישג חדש' : `${newlyUnlocked.length} תגי הישג חדשים`}:</span></div>
         <div class="flex flex-wrap items-center justify-center gap-1.5">
           ${newlyUnlocked.map(b => `
             <span class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-400/60 px-2.5 py-1 rounded-full text-xs font-extrabold text-white kids-dark-text">
@@ -3086,8 +3117,8 @@
               <div class="flex justify-center my-0.5 ${unlocked ? '' : 'grayscale'}">${pxIcon(b.px, 32)}</div>
               <div class="text-xs font-extrabold ${unlocked ? 'text-amber-300 kids-dark-text' : 'text-slate-300 kids-muted-text'}">${escHtml(b.title)}</div>
               <div class="text-[10px] leading-snug text-slate-300 kids-muted-text">${escHtml(b.desc)}</div>
-              <div class="text-[9px] font-bold mt-auto pt-1 ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">
-                ${unlocked ? `✓ הושג ${dateStr}` : '🔒 נעול'}
+              <div class="text-[9px] font-bold mt-auto pt-1 inline-flex items-center justify-center gap-1 ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">
+                ${unlocked ? `✓ הושג ${dateStr}` : `${pxIcon('lock', 12)}<span>נעול</span>`}
               </div>
             </div>
           `;
@@ -3361,8 +3392,8 @@
 </head>
 <body>
   <div class="print-toolbar">
-    <span>🕯️ דף שולחן שבת מוכן להדפסה או שמירה כ-PDF</span>
-    <button type="button" onclick="window.print()">🖨️ הדפס / שמור כ-PDF</button>
+    <span style="display:inline-flex;align-items:center;gap:6px;">${pxIcon('candles', 16)}<span>דף שולחן שבת מוכן להדפסה או שמירה כ-PDF</span></span>
+    <button type="button" onclick="window.print()" style="display:inline-flex;align-items:center;gap:6px;">${pxIcon('print', 16)}<span>הדפס / שמור כ-PDF</span></button>
   </div>
   <div class="sheet-wrap">${bodyMarkup}</div>
 </body>
@@ -3383,7 +3414,7 @@
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('דף שולחן השבת הורד! פתח את הקובץ ולחץ הדפס 🖨️');
+        showToast('דף שולחן השבת הורד! פתח את הקובץ ולחץ הדפס', 'print');
       } catch (e) {
         showToast('לא ניתן היה להוריד את הדף');
       }
@@ -3551,7 +3582,7 @@
       if (errBox) errBox.classList.add('hidden');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>⏳</span><span>שולח...</span>';
+        submitBtn.innerHTML = `${pxIcon('timer', 16)}<span>שולח...</span>`;
       }
 
       try {
@@ -3566,7 +3597,7 @@
         feedbackState.lastSentAt = Date.now();
         closeFeedbackModal();
         SFX.correct();
-        showToast('תודה רבה! ההודעה נשלחה בהצלחה 🙏');
+        showToast('תודה רבה! ההודעה נשלחה בהצלחה', 'sparkles');
       } catch (e) {
         console.warn('Feedback submit error:', e);
         showErr('לא ניתן היה לשלוח כרגע. ודא שהחיבור תקין (ושחוקי feedback עודכנו ב-Firebase).');
@@ -3798,7 +3829,8 @@
       stepCount: 0,
       particles: [],
       popup: null,
-      lightningAlpha: 0
+      skyBolts: [],
+      boltCooldown: 110
     };
 
     function getWorldPos(steps) {
@@ -3861,21 +3893,19 @@
 
       if (finalSteps >= 700) {
         scene.celebrationTier = 'perfect';
-        scene.lightningAlpha = 0.45;
         SFX.perfectSummit();
         spawnParticles(pos.x, pos.y - 28, 36, 'gold');
-        scene.popup = { text: '👑 700/700 • פסגת הר סיני!', x: VW / 2, y: pos.y - 54, life: 160, color: '#fef08a' };
+        scene.popup = { text: '700/700 • פסגת הר סיני!', x: VW / 2, y: pos.y - 54, life: 160, color: '#fef08a' };
       } else if (finalSteps >= 650) {
         scene.celebrationTier = 'draw';
-        scene.lightningAlpha = 0.24;
         SFX.modestSummit();
         spawnParticles(pos.x, pos.y - 22, 20, 'gold');
-        scene.popup = { text: '✨ קרבת הלוחות!', x: VW / 2, y: pos.y - 46, life: 140, color: '#fde047' };
+        scene.popup = { text: 'קרבת הלוחות!', x: VW / 2, y: pos.y - 46, life: 140, color: '#fde047' };
       } else if (finalSteps >= 600) {
         scene.celebrationTier = 'prayer';
         SFX.prayerChime();
         spawnParticles(pos.x, pos.y - 22, 14, 'blue');
-        scene.popup = { text: '🙏 תפילה והודיה בהר', x: VW / 2, y: pos.y - 44, life: 140, color: '#bae6fd' };
+        scene.popup = { text: 'תפילה והודיה בהר', x: VW / 2, y: pos.y - 44, life: 140, color: '#bae6fd' };
       } else {
         scene.celebrationTier = 'none';
         SFX.fanfare();
@@ -3939,7 +3969,6 @@
 
           if (scene.climbMode === 'sprint') {
             SFX.burst();
-            scene.lightningAlpha = 0.25;
             spawnParticles(pos.x, pos.y - 12, 22, 'gold');
             spawnParticles(pos.x, pos.y + 1, 10, 'dust');
           } else if (scene.climbMode === 'brisk') {
@@ -4057,10 +4086,105 @@
         if (scene.popup.life <= 0) scene.popup = null;
       }
 
-      if (scene.currentSteps >= 480 && scene.currentSteps <= 660 && playerProfile.mode !== 'kids' && Math.random() < 0.012) {
-        scene.lightningAlpha = 0.26;
+      // Intermittent animated sky lightning bolts near Station 4 (Clouds & Fire) and Summit
+      if (scene.currentSteps >= 450) {
+        scene.boltCooldown--;
+        if (scene.boltCooldown <= 0) {
+          spawnSkyBolt();
+          scene.boltCooldown = 140 + Math.floor(Math.random() * 145);
+        }
+      } else {
+        scene.boltCooldown = Math.min(scene.boltCooldown, 65);
       }
-      if (scene.lightningAlpha > 0) scene.lightningAlpha = Math.max(0, scene.lightningAlpha - 0.025);
+
+      for (let i = scene.skyBolts.length - 1; i >= 0; i--) {
+        scene.skyBolts[i].life--;
+        if (scene.skyBolts[i].life <= 0) scene.skyBolts.splice(i, 1);
+      }
+    }
+
+    function spawnSkyBolt() {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      const startX = Math.round(VW / 2 + side * (VW * 0.29 + Math.random() * (VW * 0.15)));
+      const startY = 4 + Math.floor(Math.random() * 24);
+      const segCount = 7 + Math.floor(Math.random() * 3);
+      const points = [{ x: startX, y: startY }];
+      let curX = startX;
+      let curY = startY;
+
+      for (let i = 0; i < segCount; i++) {
+        curX += Math.round((Math.random() - 0.5) * 20) + side * 2;
+        curX = Math.max(8, Math.min(VW - 8, curX));
+        curY += 10 + Math.floor(Math.random() * 10);
+        points.push({ x: curX, y: curY });
+      }
+
+      // Optional natural fork off a mid-segment
+      let branch = null;
+      if (points.length > 4) {
+        const bIdx = 2 + Math.floor(Math.random() * 3);
+        const bp = points[bIdx];
+        const bDir = Math.random() < 0.5 ? -1 : 1;
+        branch = [
+          { x: bp.x, y: bp.y },
+          { x: bp.x + bDir * (7 + Math.floor(Math.random() * 6)), y: bp.y + 9 },
+          { x: bp.x + bDir * (12 + Math.floor(Math.random() * 8)), y: bp.y + 19 }
+        ];
+      }
+
+      scene.skyBolts.push({ points, branch, life: 22, maxLife: 22 });
+    }
+
+    function drawPixelBoltLine(x0, y0, x1, y1, size, color) {
+      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+      ctx.fillStyle = color;
+      for (let i = 0; i <= steps; i += 2) {
+        const t = i / steps;
+        const px = Math.round(x0 + (x1 - x0) * t);
+        const py = Math.round(y0 + (y1 - y0) * t);
+        ctx.fillRect(px, py, size, size);
+      }
+    }
+
+    function drawSkyLightningBolts(isKids) {
+      if (!scene.skyBolts || scene.skyBolts.length === 0) return;
+      scene.skyBolts.forEach(bolt => {
+        const ratio = bolt.life / bolt.maxLife;
+        // Brief natural double-flicker fade without harsh full-screen flash
+        const flicker = (bolt.life === 16 || bolt.life === 15) ? 0.45 : 1;
+        const alpha = Math.min(1, ratio * 1.35) * flicker;
+        if (alpha <= 0.04) return;
+
+        const glowCol = isKids
+          ? `rgba(254, 240, 138, ${(alpha * 0.32).toFixed(2)})`
+          : `rgba(186, 230, 253, ${(alpha * 0.28).toFixed(2)})`;
+        const outerCol = isKids
+          ? `rgba(250, 204, 21, ${(alpha * 0.85).toFixed(2)})`
+          : `rgba(253, 224, 71, ${(alpha * 0.85).toFixed(2)})`;
+        const coreCol = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+
+        // Soft local cloud-top glow around bolt origin
+        const head = bolt.points[0];
+        ctx.fillStyle = glowCol;
+        ctx.fillRect(head.x - 16, Math.max(0, head.y - 6), 32, 16);
+
+        for (let i = 0; i < bolt.points.length - 1; i++) {
+          const a = bolt.points[i];
+          const b = bolt.points[i + 1];
+          drawPixelBoltLine(a.x - 2, a.y, b.x - 2, b.y, 5, glowCol);
+          drawPixelBoltLine(a.x - 1, a.y, b.x - 1, b.y, 3, outerCol);
+          drawPixelBoltLine(a.x, a.y, b.x, b.y, 1, coreCol);
+        }
+
+        if (bolt.branch) {
+          for (let i = 0; i < bolt.branch.length - 1; i++) {
+            const a = bolt.branch[i];
+            const b = bolt.branch[i + 1];
+            drawPixelBoltLine(a.x - 1, a.y, b.x - 1, b.y, 2, outerCol);
+            drawPixelBoltLine(a.x, a.y, b.x, b.y, 1, coreCol);
+          }
+        }
+      });
     }
 
     function drawPixelTent(x, y, isKids, scale = 1, isBack = false) {
@@ -4273,13 +4397,182 @@
       ctx.fillRect(vx - 4, vy - 20, 8, 1);
     }
 
-    function drawMiniElder(x, y, robeColor) {
-      ctx.fillStyle = robeColor;
-      ctx.fillRect(x - 2, y - 7, 5, 6);
-      ctx.fillStyle = '#fdba74';
-      ctx.fillRect(x - 1, y - 10, 3, 3);
+    function drawAaronHighPriest(x, y, isKids) {
+      const ax = Math.round(x);
+      const ay = Math.round(y);
+
+      // Grounded contact shadow on sapphire terrace
+      ctx.fillStyle = 'rgba(12, 74, 110, 0.38)';
+      ctx.fillRect(ax - 7, ay - 1, 14, 3);
+
+      // Sandals
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(ax - 4, ay - 2, 3, 2);
+      ctx.fillRect(ax + 1, ay - 2, 3, 2);
+
+      // White linen tunic base & Techelet (sky-blue) priestly robe with golden hem bells
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(x - 1, y - 8, 3, 2);
+      ctx.fillRect(ax - 5, ay - 16, 10, 14);
+      ctx.fillStyle = isKids ? '#0284c7' : '#2563eb';
+      ctx.fillRect(ax - 5, ay - 16, 10, 11);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(ax - 3, ay - 16, 6, 10);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(ax - 5, ay - 6, 2, 1);
+      ctx.fillRect(ax - 1, ay - 6, 2, 1);
+      ctx.fillRect(ax + 3, ay - 6, 2, 1);
+
+      // Golden Choshen (Breastplate) with colorful gemstone pixels
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(ax - 3, ay - 14, 6, 5);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(ax - 2, ay - 13, 4, 3);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(ax - 2, ay - 13, 1, 1);
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(ax, ay - 13, 1, 1);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(ax + 1, ay - 12, 1, 1);
+      ctx.fillStyle = '#a855f7';
+      ctx.fillRect(ax - 1, ay - 11, 1, 1);
+
+      // Arms & hands
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(ax - 7, ay - 15, 2, 6);
+      ctx.fillRect(ax + 5, ay - 15, 2, 6);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(ax - 7, ay - 9, 2, 2);
+      ctx.fillRect(ax + 5, ay - 9, 2, 2);
+
+      // Head, eyes & flowing white beard
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(ax - 3, ay - 22, 6, 6);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(ax - 2, ay - 20, 1, 1);
+      ctx.fillRect(ax + 1, ay - 20, 1, 1);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(ax - 3, ay - 18, 6, 3);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(ax - 2, ay - 15, 4, 2);
+
+      // Priestly white mitre (Mitznefet) & golden Tzitz crown band
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(ax - 4, ay - 26, 8, 4);
+      ctx.fillRect(ax - 3, ay - 27, 6, 1);
+      ctx.fillStyle = '#f4b41a';
+      ctx.fillRect(ax - 3, ay - 23, 6, 1);
+
+      // Priestly staff held in right hand
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(ax + 7, ay - 23, 2, 23);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(ax + 7, ay - 24, 2, 2);
+    }
+
+    function drawElderFigure(x, y, robeMain, robeLight, isKids) {
+      const ex = Math.round(x);
+      const ey = Math.round(y);
+
+      // Contact shadow
+      ctx.fillStyle = 'rgba(12, 74, 110, 0.34)';
+      ctx.fillRect(ex - 6, ey - 1, 12, 3);
+
+      // Sandals
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(ex - 4, ey - 2, 3, 2);
+      ctx.fillRect(ex + 1, ey - 2, 3, 2);
+
+      // Dignified elder robe & sash
+      ctx.fillStyle = robeMain;
+      ctx.fillRect(ex - 4, ey - 15, 8, 13);
+      ctx.fillStyle = robeLight;
+      ctx.fillRect(ex - 2, ey - 15, 4, 12);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(ex - 4, ey - 10, 8, 2);
+
+      // Arms
+      ctx.fillStyle = robeMain;
+      ctx.fillRect(ex - 6, ey - 14, 2, 5);
+      ctx.fillRect(ex + 4, ey - 14, 2, 5);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(ex - 6, ey - 9, 2, 2);
+      ctx.fillRect(ex + 4, ey - 9, 2, 2);
+
+      // Face & venerable white beard
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(ex - 3, ey - 20, 6, 5);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(ex - 2, ey - 18, 1, 1);
+      ctx.fillRect(ex + 1, ey - 18, 1, 1);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(ex - 3, ey - 16, 6, 3);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(ex - 2, ey - 13, 4, 2);
+
+      // Elder headcloth
+      ctx.fillStyle = isKids ? '#fef3c7' : '#e2e8f0';
+      ctx.fillRect(ex - 4, ey - 23, 8, 3);
+      ctx.fillRect(ex - 4, ey - 20, 1, 4);
+      ctx.fillRect(ex + 3, ey - 20, 1, 4);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(ex - 4, ey - 21, 8, 1);
+    }
+
+    function drawJoshuaFigure(x, y, isKids) {
+      const jx = Math.round(x);
+      const jy = Math.round(y);
+
+      // Contact shadow on rocky overlook
+      ctx.fillStyle = isKids ? 'rgba(120, 53, 15, 0.3)' : 'rgba(15, 10, 8, 0.45)';
+      ctx.fillRect(jx - 7, jy - 1, 14, 3);
+
+      // Sandals & ankles
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(jx - 4, jy - 2, 3, 2);
+      ctx.fillRect(jx + 1, jy - 2, 3, 2);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(jx - 3, jy - 3, 2, 1);
+      ctx.fillRect(jx + 1, jy - 3, 2, 1);
+
+      // Emerald/olive tunic, shoulder mantle & leather belt
+      ctx.fillStyle = isKids ? '#047857' : '#0f766e';
+      ctx.fillRect(jx - 5, jy - 16, 10, 13);
+      ctx.fillStyle = isKids ? '#10b981' : '#14b8a6';
+      ctx.fillRect(jx - 3, jy - 16, 6, 12);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(jx - 2, jy - 16, 4, 3);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(jx - 5, jy - 10, 10, 2);
+      ctx.fillStyle = '#f4b41a';
+      ctx.fillRect(jx - 1, jy - 10, 2, 2);
+
+      // Arms (right arm holding tall staff)
+      ctx.fillStyle = isKids ? '#047857' : '#0f766e';
+      ctx.fillRect(jx - 7, jy - 15, 2, 6);
+      ctx.fillRect(jx + 5, jy - 15, 2, 5);
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(jx - 7, jy - 9, 2, 2);
+      ctx.fillRect(jx + 6, jy - 11, 2, 2);
+
+      // Head, young dark hair & short trimmed beard looking upward toward the summit
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(jx - 3, jy - 22, 6, 6);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(jx - 2, jy - 20, 1, 1);
+      ctx.fillRect(jx + 1, jy - 20, 1, 1);
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(jx - 3, jy - 18, 6, 2);
+      ctx.fillRect(jx - 4, jy - 24, 8, 3);
+      ctx.fillRect(jx - 4, jy - 22, 1, 3);
+      ctx.fillRect(jx + 3, jy - 22, 1, 3);
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(jx - 4, jy - 22, 8, 1);
+
+      // Tall wooden staff planted on the overlook ledge
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(jx + 8, jy - 26, 2, 26);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(jx + 8, jy - 25, 1, 24);
     }
 
     function drawTabletsSprite(tx, ty) {
@@ -4403,6 +4696,9 @@
           ctx.fillRect(x, Math.round(farBaseY - 35 - ridge), 4, 220);
         }
       }
+
+      // --- 3.2. INTERMITTENT ANIMATED SKY LIGHTNING BOLTS (BEHIND MOUNT SINAI) ---
+      drawSkyLightningBolts(isKids);
 
       // --- 3.5. PERFECT SUMMIT (700) HALO & RAYS BEHIND THE MOUNTAIN ---
       if (scene.celebrationTier === 'perfect') {
@@ -4552,48 +4848,115 @@
         drawPixelTent(cx + 90, floorY + 21, isKids, 2.15, false);
       }
 
-      // --- 8. STATION 2: AARON & ELDERS ON SAPPHIRE PAVEMENT ---
+      // --- 8. STATION 2: AARON & ELDERS ON SAPPHIRE PAVEMENT (Proportionally Scaled) ---
       const st2Pos = getWorldPos(215);
       const st2Y = Math.round(st2Pos.y - camY);
-      if (st2Y > -40 && st2Y < VH + 40) {
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
-        ctx.fillRect(cx - 56, st2Y - 5, 112, 12);
+      if (st2Y > -55 && st2Y < VH + 55) {
+        const st2HalfW = getMountainHalfWidth(st2Pos.p);
+        const shelfW = Math.max(120, (st2HalfW - 4) * 2);
+        const shelfL = cx - Math.round(shelfW / 2);
+
+        // Luminous sapphire stone terrace ("מעשה לבנת הספיר") spanning the mountain shelf
+        ctx.fillStyle = isKids ? 'rgba(56, 189, 248, 0.34)' : 'rgba(56, 189, 248, 0.28)';
+        ctx.fillRect(shelfL - 4, st2Y - 6, shelfW + 8, 16);
+        ctx.fillStyle = '#0369a1';
+        ctx.fillRect(shelfL, st2Y + 3, shelfW, 5);
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(shelfL, st2Y - 2, shelfW, 6);
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(cx - 50, st2Y - 2, 100, 6);
+        ctx.fillRect(shelfL + 2, st2Y - 3, shelfW - 4, 4);
         ctx.fillStyle = '#bae6fd';
-        for (let i = -44; i <= 40; i += 14) ctx.fillRect(cx + i, st2Y - 1, 8, 2);
-        drawMiniElder(cx - 38, st2Y - 2, '#f8fafc');
-        drawMiniElder(cx - 28, st2Y - 2, '#93c5fd');
-        drawMiniElder(cx + 32, st2Y - 2, '#f8fafc');
-        drawMiniElder(cx + 42, st2Y - 2, '#c4b5fd');
+        for (let sx = shelfL + 6; sx < shelfL + shelfW - 12; sx += 16) {
+          ctx.fillRect(sx, st2Y - 2, 10, 2);
+        }
+
+        // Aaron & Elders proportioned to Moses, framing Moses's left-side golden stairway cleanly
+        drawAaronHighPriest(cx + Math.round(st2HalfW * 0.25), st2Y - 1, isKids);
+        drawElderFigure(cx + Math.round(st2HalfW * 0.56), st2Y - 1, isKids ? '#1d4ed8' : '#3b5998', isKids ? '#60a5fa' : '#6c8cd5', isKids);
+        if (st2HalfW >= 78) {
+          drawElderFigure(cx + Math.round(st2HalfW * 0.80), st2Y - 1, isKids ? '#6d28d9' : '#6b4c8a', isKids ? '#a78bfa' : '#9b7bc0', isKids);
+        }
+        drawElderFigure(cx - Math.round(st2HalfW * 0.80), st2Y - 1, isKids ? '#0f766e' : '#3d6b66', isKids ? '#2dd4bf' : '#6aa39c', isKids);
       }
 
-      // --- 9. STATION 3: JOSHUA ---
+      // --- 9. STATION 3: JOSHUA ON ROCKY OVERLOOK (Proportionally Scaled) ---
       const st3Pos = getWorldPos(405);
       const st3Y = Math.round(st3Pos.y - camY);
-      if (st3Y > -40 && st3Y < VH + 40) {
-        ctx.fillStyle = '#785644';
-        ctx.fillRect(cx + 24, st3Y - 1, 26, 5);
-        drawMiniElder(cx + 36, st3Y - 1, '#34d399');
-        ctx.fillStyle = '#a16207';
-        ctx.fillRect(cx + 40, st3Y - 11, 1, 10);
+      if (st3Y > -55 && st3Y < VH + 55) {
+        const st3HalfW = getMountainHalfWidth(st3Pos.p);
+        const ledgeL = cx - st3HalfW + 3;
+        const ledgeW = Math.max(54, st3HalfW + 2);
+
+        // Stepped rocky overlook terrace on the left wing (leaves Moses's right-side stairway wide open)
+        ctx.fillStyle = isKids ? '#78350f' : '#432d2b';
+        ctx.fillRect(ledgeL, st3Y + 3, ledgeW, 6);
+        ctx.fillStyle = isKids ? '#a16236' : '#6e4c44';
+        ctx.fillRect(ledgeL, st3Y - 2, ledgeW, 6);
+        ctx.fillStyle = isKids ? '#d99a66' : '#a87d68';
+        ctx.fillRect(ledgeL + 2, st3Y - 3, ledgeW - 4, 2);
+
+        // Small weathered boulder beside Joshua on the outer ridge
+        const rockX = ledgeL + 8;
+        ctx.fillStyle = isKids ? '#875132' : '#573d38';
+        ctx.fillRect(rockX, st3Y - 9, 10, 7);
+        ctx.fillStyle = isKids ? '#c78c56' : '#8c624d';
+        ctx.fillRect(rockX + 1, st3Y - 10, 7, 3);
+
+        // Joshua proportioned to Moses, waiting faithfully with his staff
+        drawJoshuaFigure(cx - Math.round(st3HalfW * 0.44), st3Y - 1, isKids);
       }
 
-      // --- 10. STATION 4: CLOUDS & FIRE ---
+      // --- 10. STATION 4: CLOUDS OF GLORY & SINAI FIRE (Scaled to Upper Mountain) ---
       const st4Pos = getWorldPos(555);
       const st4Y = Math.round(st4Pos.y - camY);
-      if (st4Y > -90 && st4Y < VH + 90) {
-        const drift = Math.round(Math.sin(scene.tick * 0.02) * 8);
-        ctx.fillStyle = isKids ? 'rgba(255,255,255,0.75)' : 'rgba(76, 56, 112, 0.72)';
-        ctx.fillRect(cx - 88 + drift, st4Y - 24, 62, 16);
-        ctx.fillRect(cx + 26 - drift, st4Y - 14, 64, 16);
-        const flick = scene.tick % 10 < 5 ? 0 : -2;
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(cx - 32, st4Y - 8 + flick, 6, 8);
-        ctx.fillRect(cx + 24, st4Y - 10 - flick, 6, 10);
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(cx - 30, st4Y - 5 + flick, 2, 5);
-        ctx.fillRect(cx + 26, st4Y - 7 - flick, 2, 6);
+      if (st4Y > -100 && st4Y < VH + 100) {
+        const st4HalfW = getMountainHalfWidth(st4Pos.p);
+        const drift = Math.round(Math.sin(scene.tick * 0.022) * 7);
+
+        // Layered billowing clouds flanking both sides of the upper mountain
+        const cDark  = isKids ? 'rgba(224, 242, 254, 0.85)' : 'rgba(58, 42, 92, 0.82)';
+        const cMid   = isKids ? 'rgba(255, 255, 255, 0.9)'  : 'rgba(92, 66, 128, 0.78)';
+        const cRim   = isKids ? 'rgba(254, 240, 138, 0.65)' : 'rgba(249, 115, 22, 0.34)';
+
+        const leftCloudX = cx - st4HalfW - 44 + drift;
+        ctx.fillStyle = cDark;
+        ctx.fillRect(leftCloudX, st4Y - 26, 68, 16);
+        ctx.fillStyle = cMid;
+        ctx.fillRect(leftCloudX + 8, st4Y - 33, 50, 11);
+        ctx.fillRect(leftCloudX + 18, st4Y - 38, 28, 6);
+        ctx.fillStyle = cRim;
+        ctx.fillRect(leftCloudX + 6, st4Y - 12, 56, 3);
+
+        const rightCloudX = cx + st4HalfW - 22 - drift;
+        ctx.fillStyle = cDark;
+        ctx.fillRect(rightCloudX, st4Y - 18, 68, 16);
+        ctx.fillStyle = cMid;
+        ctx.fillRect(rightCloudX + 10, st4Y - 25, 48, 10);
+        ctx.fillRect(rightCloudX + 20, st4Y - 30, 26, 6);
+        ctx.fillStyle = cRim;
+        ctx.fillRect(rightCloudX + 6, st4Y - 4, 56, 3);
+
+        // Multi-layered flickering Sinai fire flames along both rocky shoulders
+        const flickA = scene.tick % 10 < 5 ? 0 : -2;
+        const flickB = scene.tick % 12 < 6 ? -2 : 0;
+        const fLX = cx - st4HalfW + 8;
+        const fRX = cx + st4HalfW - 18;
+
+        [
+          { fx: fLX, fy: st4Y - 2, fl: flickA },
+          { fx: fRX, fy: st4Y - 4, fl: flickB }
+        ].forEach(({ fx, fy, fl }) => {
+          ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+          ctx.fillRect(fx - 4, fy - 18 + fl, 18, 20);
+          ctx.fillStyle = '#ea580c';
+          ctx.fillRect(fx, fy - 12 + fl, 10, 12);
+          ctx.fillRect(fx + 2, fy - 16 + fl, 6, 4);
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(fx + 2, fy - 9 + fl, 6, 9);
+          ctx.fillRect(fx + 3, fy - 13 + fl, 4, 4);
+          ctx.fillStyle = '#fef9c3';
+          ctx.fillRect(fx + 4, fy - 6 + fl, 2, 6);
+        });
       }
 
       // --- 11. STATION 5: SUMMIT PLATEAU & FLOATING TABLETS ---
@@ -4851,11 +5214,6 @@
         ctx.fillStyle = scene.popup.color || '#fde047';
         ctx.fillText(scene.popup.text, scene.popup.x + shakeX, py);
       }
-
-      if (scene.lightningAlpha > 0) {
-        ctx.fillStyle = `rgba(254, 249, 195, ${scene.lightningAlpha.toFixed(2)})`;
-        ctx.fillRect(0, 0, VW, VH);
-      }
     }
 
     function animateLoop() {
@@ -4947,7 +5305,7 @@
                   : 'btn-option'
               }">
               <span>${ch.label}</span>
-              <span class="text-[10px] ${isActive ? 'opacity-80' : 'opacity-60'} tabular-nums">(${cnt})</span>
+              <span class="text-[10px] ${isActive ? 'opacity-80' : 'opacity-60'} tabular-nums">• ${cnt}</span>
             </button>
           `;
         }).join('');
@@ -5001,7 +5359,7 @@
                   ? 'bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 border border-amber-800/30'
                   : 'bg-amber-600 hover:bg-amber-500 text-white shadow'
               }">
-              ${rec ? `${pxIcon('replay', 14)}<span>שחק שוב (אימון)</span>` : `${pxIcon('mountain', 14)}<span>התחל טיפוס</span>`}
+              ${rec ? `${pxIcon('replay', 14)}<span>נסה שוב - במצב אימון</span>` : `${pxIcon('mountain', 14)}<span>התחל טיפוס</span>`}
             </button>
             <button type="button" onclick="openParshaSummary('${escHtml(p.id)}')"
               class="w-full py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition bg-amber-950/10 hover:bg-amber-950/20 text-amber-950 border border-amber-900/25 inline-flex items-center justify-center gap-1.5">
@@ -5277,6 +5635,8 @@
       scene.climbMode = 'idle';
       scene.particles = [];
       scene.popup = null;
+      scene.skyBolts = [];
+      scene.boltCooldown = 110;
 
       updateHUD();
       updateAltitudeMeter(0);
@@ -5335,7 +5695,7 @@
             <input id="num-input" type="number" inputmode="numeric" placeholder="הקלידו מספר..."
               class="w-full bg-slate-950/85 kids-surface border-2 border-slate-600/80 focus:border-amber-400 outline-none rounded-xl py-3.5 px-4 text-center text-2xl font-extrabold text-amber-400 tabular-nums" />
             <button type="button" onclick="submitNumeric()" class="btn-primary w-full py-3.5 text-base font-extrabold">
-              שליחת תשובה ◀
+              שליחת תשובה
             </button>
           </div>
         `;
@@ -5513,7 +5873,7 @@
 
       const count = state.orderSelected.length;
       submitBtn.disabled = count < state.orderShuffled.length;
-      submitBtn.textContent = count < state.orderShuffled.length ? `שליחת הסדר (${count}/4)` : 'שליחת הסדר ◀';
+      submitBtn.textContent = count < state.orderShuffled.length ? `שליחת הסדר • ${count}/4` : 'שליחת הסדר';
     }
 
     function submitOrder() {
@@ -5559,7 +5919,7 @@
 
       const answered = state.tfAnswers.filter(v => v !== null).length;
       submitBtn.disabled = answered < q.statements.length;
-      submitBtn.textContent = answered < q.statements.length ? `שליחת תשובות (${answered}/4)` : 'שליחת תשובות ◀';
+      submitBtn.textContent = answered < q.statements.length ? `שליחת תשובות • ${answered}/4` : 'שליחת תשובות';
     }
 
     function pickTF(idx, val) {
@@ -5783,7 +6143,7 @@
       } else if (q.type === 'order') {
         ansEl.innerHTML = q.items.map((it, idx) => `<div class="text-xs sm:text-sm font-medium">${idx + 1}. ${escHtml(it)}</div>`).join('');
       } else if (q.type === 'tf') {
-        ansEl.innerHTML = q.statements.map(st => `<div class="text-xs font-medium">${st.isTrue ? '✅' : '❌'} ${escHtml(st.text)}</div>`).join('');
+        ansEl.innerHTML = q.statements.map(st => `<div class="text-xs font-medium flex items-center gap-1.5">${pxIcon(st.isTrue ? 'check' : 'cross', 14)}<span>${escHtml(st.text)}</span></div>`).join('');
       } else if (q.type === 'match') {
         ansEl.innerHTML = q.pairs.map(p => `<div class="text-xs font-medium">• ${escHtml(p.right)} ← ${escHtml(p.left)}</div>`).join('');
       }
@@ -6023,28 +6383,73 @@
        ========================================================================= */
     let incomingChallenge = null;
 
+    function encodeChallengeToken(parshaId, mode, steps, name) {
+      const raw = [
+        String(parshaId || CURRENT_PARSHA_ID).replace(/\|/g, ''),
+        mode === 'kids' ? 'k' : 'a',
+        String(Math.max(0, Math.min(700, Math.round(Number(steps) || 0)))),
+        String(name || 'חבר').trim().slice(0, 18).replace(/\|/g, '')
+      ].join('|');
+      const utf8Bytes = encodeURIComponent(raw).replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+      return btoa(utf8Bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      if (!token) return null;
+      let b64 = String(token).replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const pct = Array.prototype.map.call(bin, c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('');
+      const parts = decodeURIComponent(pct).split('|');
+      if (parts.length < 3) return null;
+      const parshaId = (parts[0] || '').trim().toLowerCase();
+      const mode = parts[1] === 'k' ? 'kids' : 'adults';
+      const steps = Number(parts[2]);
+      const name = (parts.slice(3).join('|') || 'חבר').trim().slice(0, 20);
+      if (!parshaId || isNaN(steps)) return null;
+      return { parshaId, mode, steps: Math.max(0, Math.min(700, Math.round(steps))), name };
+    }
+
     function parseIncomingChallenge() {
       try {
-        const params = new URLSearchParams(window.location.search);
-        const parshaId = (params.get('p') || '').trim().toLowerCase();
-        const rawSteps = params.get('s');
-        const rawName = (params.get('n') || '').trim();
-        const rawMode = (params.get('m') || '').trim().toLowerCase();
+        let parsed = null;
 
-        if (!parshaId || rawSteps === null || isNaN(Number(rawSteps))) {
+        // Primary format: compact hash token (#c=...) so WhatsApp shows rich site preview
+        const hash = (window.location.hash || '').replace(/^#/, '');
+        if (hash) {
+          const hashParams = new URLSearchParams(hash);
+          const token = hashParams.get('c');
+          if (token) parsed = decodeChallengeToken(token);
+        }
+
+        // Backwards compatibility for legacy query-string links (?p=...&s=...)
+        if (!parsed) {
+          const params = new URLSearchParams(window.location.search);
+          const parshaId = (params.get('p') || '').trim().toLowerCase();
+          const rawSteps = params.get('s');
+          const rawName = (params.get('n') || '').trim();
+          const rawMode = (params.get('m') || '').trim().toLowerCase();
+
+          if (parshaId && rawSteps !== null && !isNaN(Number(rawSteps))) {
+            parsed = {
+              parshaId,
+              mode: rawMode === 'kids' ? 'kids' : 'adults',
+              name: (rawName || 'חבר').slice(0, 20),
+              steps: Math.max(0, Math.min(700, Math.round(Number(rawSteps))))
+            };
+          }
+        }
+
+        if (!parsed) {
           incomingChallenge = null;
           return;
         }
 
-        const steps = Math.max(0, Math.min(700, Math.round(Number(rawSteps))));
-        const mode = rawMode === 'kids' ? 'kids' : 'adults';
-        const name = (rawName || 'חבר').slice(0, 20);
-
-        incomingChallenge = { parshaId, mode, name, steps };
+        incomingChallenge = parsed;
 
         // Match challenger's track automatically so the comparison is fair
-        if (playerProfile.mode !== mode) {
-          playerProfile.mode = mode;
+        if (playerProfile.mode !== parsed.mode) {
+          playerProfile.mode = parsed.mode;
           saveProfile();
         }
       } catch (e) {
@@ -6064,7 +6469,7 @@
       }
 
       const foundParsha = PARSHIOT_DB.find(p => p.id === incomingChallenge.parshaId);
-      const modeTxt = incomingChallenge.mode === 'kids' ? ' (מצב ילדים 🌟)' : '';
+      const modeHtml = incomingChallenge.mode === 'kids' ? ` (מצב ילדים ${pxIcon('star', 13)})` : '';
 
       if (!foundParsha && isSyncingCloudParsha) {
         txtEl.textContent = `${incomingChallenge.name} מאתגר/ת אותך לעקוף ${incomingChallenge.steps} צעדים — טוען פרשה...`;
@@ -6078,7 +6483,7 @@
         return;
       }
 
-      txtEl.textContent = `${incomingChallenge.name} טיפס/ה ${incomingChallenge.steps} מתוך 700 צעדים בפרשת ${foundParsha.name}${modeTxt}. חושב שתצליח לעקוף?`;
+      txtEl.innerHTML = `${escHtml(incomingChallenge.name)} טיפס/ה ${incomingChallenge.steps} מתוך 700 צעדים בפרשת ${escHtml(foundParsha.name)}${modeHtml}. חושב שתצליח לעקוף?`;
       btn.disabled = false;
       banner.classList.remove('hidden');
     }
@@ -6105,14 +6510,13 @@
     }
 
     function buildChallengeUrl() {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      const params = new URLSearchParams();
-      params.set('c', '1');
-      params.set('p', state.activeParshaId || CURRENT_PARSHA_ID);
-      params.set('m', playerProfile.mode === 'kids' ? 'kids' : 'adults');
-      params.set('n', (playerProfile.name || 'חבר').trim().slice(0, 18));
-      params.set('s', String(Math.max(0, Math.min(700, state.totalSteps || 0))));
-      return `${base}?${params.toString()}`;
+      const token = encodeChallengeToken(
+        state.activeParshaId || CURRENT_PARSHA_ID,
+        playerProfile.mode === 'kids' ? 'kids' : 'adults',
+        state.totalSteps || 0,
+        (playerProfile.name || 'חבר').trim().slice(0, 18)
+      );
+      return `https://vayomer-il.github.io/#c=${token}`;
     }
 
     function buildChallengeMessage() {
@@ -6135,7 +6539,7 @@
       const unlocked = evaluateBadges();
       if (unlocked.length > 0) {
         renderProfileUI();
-        showToast(`🏅 נפתח תג חדש: ${unlocked[0].title}!`);
+        showToast(`נפתח תג חדש: ${unlocked[0].title}!`, 'medal');
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(buildChallengeMessage())}`, '_blank');
     }
@@ -6156,8 +6560,8 @@
       try {
         document.execCommand('copy');
         showToast(unlocked.length > 0
-          ? `קישור האתגר הועתק + 🏅 נפתח תג: ${unlocked[0].title}!`
-          : 'קישור האתגר הועתק! שלח לחברים ⚔️');
+          ? `קישור האתגר הועתק + נפתח תג: ${unlocked[0].title}!`
+          : 'קישור האתגר הועתק! שלח לחברים', unlocked.length > 0 ? 'medal' : 'swords');
       } catch (e) {
         showToast('לא ניתן להעתיק אוטומטית');
       }
@@ -6185,10 +6589,10 @@
         box.innerHTML = `${pxIcon('trophy', 17)} ניצחת את האתגר! עקפת את ${oppName} (${incomingChallenge.steps}) ב-${diff} צעדים — שלח אתגר חזרה!`;
       } else if (diff === 0) {
         box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-sky-500/20 border-sky-400/70 text-sky-200 kids-dark-text';
-        box.innerHTML = `🤝 תיקו צמוד עם ${oppName}! שניכם טיפסתם בדיוק ${state.totalSteps} צעדים!`;
+        box.innerHTML = `${pxIcon('sparkles', 16)} תיקו צמוד עם ${oppName}! שניכם טיפסתם בדיוק ${state.totalSteps} צעדים!`;
       } else {
         box.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold border text-center bg-rose-500/20 border-rose-400/60 text-rose-200 kids-dark-text';
-        box.innerHTML = `${pxIcon('swords', 17)} ${oppName} עדיין מוביל/ה ב-${Math.abs(diff)} צעדים (${incomingChallenge.steps} מול ${state.totalSteps}) — לחץ "אימון" לסיבוב נקמה!`;
+        box.innerHTML = `${pxIcon('swords', 17)} ${oppName} עדיין מוביל/ה ב-${Math.abs(diff)} צעדים (${incomingChallenge.steps} מול ${state.totalSteps}) — חזור למסך הבית לסיבוב נקמה!`;
       }
 
       box.classList.remove('hidden');
@@ -6697,7 +7101,7 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showToast('כרטיס ההישג הורד בהצלחה! ⬇️');
+        showToast('כרטיס ההישג הורד בהצלחה!', 'download');
       } catch (e) {
         showToast('לא ניתן היה להוריד את התמונה');
       }
@@ -6731,17 +7135,18 @@
             if (e && e.name === 'AbortError') return;
           }
           downloadShareCard();
-          showToast('התמונה נשמרה — אפשר לצרף אותה עכשיו בוואטסאפ 📲');
+          showToast('התמונה נשמרה — אפשר לצרף אותה עכשיו בוואטסאפ', 'share');
         }, 'image/png');
       } else {
         downloadShareCard();
-        showToast('התמונה נשמרה — אפשר לצרף אותה עכשיו בוואטסאפ 📲');
+        showToast('התמונה נשמרה — אפשר לצרף אותה עכשיו בוואטסאפ', 'share');
       }
     }
 
-    function showToast(msg) {
+    function showToast(msg, iconKey = null) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
+      if (!t) return;
+      t.innerHTML = (iconKey ? pxIcon(iconKey, 16) : '') + `<span>${escHtml(msg)}</span>`;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2300);
     }
