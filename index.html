@@ -172,6 +172,58 @@
       border-color: #f59e0b;
     }
 
+    /* Parsha Overview ("מבט על הפרשה") & Dvar Torah Article Styling */
+    .parsha-overview-box {
+      background: linear-gradient(135deg, rgba(244, 180, 26, 0.14) 0%, rgba(30, 27, 68, 0.72) 100%);
+      border: 1.5px solid rgba(244, 180, 26, 0.56);
+      border-right: 4px solid #f4b41a;
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.14);
+    }
+    body.kids-mode .parsha-overview-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: rgba(245, 158, 11, 0.7);
+      border-right-color: #d97706;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .dvar-torah-article {
+      background: rgba(15, 20, 48, 0.76);
+      border: 1px solid rgba(244, 180, 26, 0.24);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    body.kids-mode .dvar-torah-article {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(245, 158, 11, 0.38);
+      box-shadow: 0 2px 10px rgba(180, 83, 9, 0.08);
+    }
+
+    .dvar-torah-verse {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.11) 0%, rgba(217, 119, 6, 0.09) 100%);
+      border: 1px solid rgba(244, 180, 26, 0.42);
+      border-right: 3.5px solid #f4b41a;
+      border-radius: 12px;
+    }
+    body.kids-mode .dvar-torah-verse {
+      background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+      border-color: rgba(245, 158, 11, 0.55);
+      border-right-color: #d97706;
+    }
+
+    .dvar-strong {
+      font-weight: 800;
+      color: #fde68a;
+    }
+    body.kids-mode .dvar-strong {
+      color: #92400e;
+    }
+
+    .dvar-article-body {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(244, 180, 26, 0.45) transparent;
+    }
+
     /* Kids mode text utility helpers */
     body.kids-mode .kids-dark-text { color: #0f172a !important; }
     body.kids-mode .kids-muted-text { color: #475569 !important; }
@@ -685,7 +737,7 @@
           </button>
           <button id="btn-start-summary" type="button" onclick="openParshaSummary(CURRENT_PARSHA_ID)" class="btn-option w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
             <span data-px="book" data-px-size="17" class="inline-flex items-center"></span>
-            <span id="start-summary-btn-text">תקציר פרשת ויגש</span>
+            <span id="start-summary-btn-text">מבט על פרשת ויגש</span>
           </button>
         </div>
 
@@ -1052,10 +1104,37 @@
 
         <!-- TAB 3: VISUAL QUIZ EDITOR + QUICK JSON PASTE -->
         <div id="admin-tab-editor" class="hidden flex flex-col gap-3">
+          <!-- Quick Existing-Parsha Picker / New Parsha Bar -->
+          <div class="bg-slate-950/85 border border-amber-400/35 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="flex-1 flex flex-col gap-1">
+              <label for="ed-parsha-picker" class="text-[11px] font-extrabold text-amber-300">📂 בחירה מהירה: טען פרשה קיימת לעריכה או פתח פרשה חדשה</label>
+              <select id="ed-parsha-picker" onchange="adminSelectParshaInEditor(this.value)"
+                class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-lg px-2.5 py-2 text-xs font-bold text-white outline-none">
+                <option value="__new__">➕ פרשה חדשה (טיוטה ריקה)</option>
+              </select>
+            </div>
+            <button type="button" onclick="adminStartNewParsha()"
+              class="sm:self-end px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-amber-300 cursor-pointer shrink-0">
+              ➕ פרשה חדשה
+            </button>
+          </div>
+
+          <!-- Safe Existing-Parsha Editing Indicator -->
+          <div id="ed-existing-banner" class="hidden bg-emerald-500/15 border border-emerald-400/45 rounded-xl px-3 py-2.5 flex items-start gap-2 text-xs text-emerald-200 leading-relaxed">
+            <span class="text-base shrink-0">🛡️</span>
+            <div class="flex flex-col gap-0.5">
+              <span id="ed-existing-banner-title" class="font-extrabold text-emerald-300">עורכים פרשה קיימת — התוצאות והסטטיסטיקות ב-Firebase נשמרות במלואן</span>
+              <span id="ed-existing-banner-sub" class="text-[11px] text-emerald-100/85">מזהה הפרשה באנגלית נעול כדי לשמור על הקישור לאוסף scores. כל שינוי כאן מעדכן רק את תוכן הפרשה.</span>
+            </div>
+          </div>
+
           <!-- Parsha Metadata -->
           <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 mb-1">מזהה באנגלית (ללא רווחים)</label>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <label class="block text-[11px] font-bold text-slate-400">מזהה באנגלית (ללא רווחים)</label>
+                <span id="ed-parsha-id-lock" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 leading-none">🔒 נעול</span>
+              </div>
               <input id="ed-parsha-id" type="text" dir="ltr" placeholder="vayechi"
                 class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-amber-400" />
             </div>
@@ -1071,22 +1150,56 @@
             </div>
           </div>
 
-          <!-- Optional Parsha Summary Editor (Adults & Kids) -->
-          <details class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <summary class="text-xs font-extrabold text-amber-300 cursor-pointer select-none flex items-center justify-between">
-              <span>📖 תקציר פרשת השבוע לקריאה (מבוגרים + ילדים)</span>
-              <span class="text-[11px] text-slate-400">לחץ לעריכה</span>
+          <!-- Structured Parsha Overview ("מבט על הפרשה") + Kids Summary Editor -->
+          <details id="ed-summary-details" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+            <summary class="text-xs font-extrabold text-amber-300 cursor-pointer select-none flex items-center justify-between gap-2">
+              <span>📖 מבט על הפרשה ודבר תורה (מבוגרים) + תקציר לילדים</span>
+              <span id="ed-summary-status" class="text-[11px] text-slate-400 font-bold">לחץ לעריכה</span>
             </summary>
-            <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-amber-200 mb-1">🏔️ תקציר קלאסי (כל שורה = מקטע)</label>
-                <textarea id="ed-summary-adults" rows="4" placeholder="כתוב כאן 3–5 משפטים/פסקאות קצרות על פרשת השבוע (שורה לכל מקטע)..."
-                  class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white outline-none focus:border-amber-400 leading-relaxed"></textarea>
+            <div class="mt-3 flex flex-col gap-3">
+              <!-- Adults 4-Field Overview & Dvar Torah Section -->
+              <div class="bg-slate-900/65 border border-amber-400/25 rounded-xl p-3 flex flex-col gap-2.5">
+                <div class="text-xs font-extrabold text-amber-300 flex items-center justify-between gap-2 border-b border-amber-400/15 pb-1.5">
+                  <span>🏔️ מבט על הפרשה — מסלול מבוגרים</span>
+                  <span class="text-[10px] font-bold text-slate-400">תומך ב-**הדגשה** למפרשים</span>
+                </div>
+
+                <div>
+                  <label for="ed-summary-overview" class="block text-[11px] font-bold text-amber-200 mb-1">1. במבט על (2–3 שורות של רצף אירועי הפרשה)</label>
+                  <textarea id="ed-summary-overview" rows="3" oninput="updateAdminSummaryStatusBadge()"
+                    placeholder="2–3 שורות המסכמות את רצף אירועי הפרשה..."
+                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-amber-400 leading-relaxed"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="ed-summary-title" class="block text-[11px] font-bold text-amber-200 mb-1">2. כותרת דבר התורה</label>
+                    <input id="ed-summary-title" type="text" oninput="updateAdminSummaryStatusBadge()"
+                      placeholder="למשל: איש אשר כברכתו: על אבהות בוגרת וריפוי האחווה"
+                      class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label for="ed-summary-verse" class="block text-[11px] font-bold text-amber-200 mb-1">3. פסוק מרכזי ומקור (בסוגריים)</label>
+                    <input id="ed-summary-verse" type="text" oninput="updateAdminSummaryStatusBadge()"
+                      placeholder="״אִישׁ אֲשֶׁר כְּבִרְכָתוֹ בֵּרַךְ אֹתָם״ (בראשית מ״ט, כ״ח)"
+                      class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-amber-100 outline-none focus:border-amber-400" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="ed-summary-body" class="block text-[11px] font-bold text-amber-200 mb-1">4. גוף דבר התורה (כל פסקה בשורה נפרדת • להדגשה כתבו **רש״י** / **הרמב״ן**)</label>
+                  <textarea id="ed-summary-body" rows="6" oninput="updateAdminSummaryStatusBadge()"
+                    placeholder="הדביקו כאן את פסקאות דבר התורה — כל פסקה בשורה נפרדת..."
+                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-amber-400 leading-relaxed"></textarea>
+                </div>
               </div>
-              <div>
-                <label class="block text-[11px] font-bold text-sky-300 mb-1">🌟 גרסה קלילה לילדים (כל שורה = מקטע)</label>
-                <textarea id="ed-summary-kids" rows="4" placeholder="כתוב כאן תקציר פשוט וחביב לילדים (שורה לכל מקטע)..."
-                  class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white outline-none focus:border-sky-400 leading-relaxed"></textarea>
+
+              <!-- Kids Friendly Summary Section -->
+              <div class="bg-slate-900/65 border border-sky-400/25 rounded-xl p-3 flex flex-col gap-1.5">
+                <label for="ed-summary-kids" class="block text-xs font-extrabold text-sky-300">🌟 תקציר לילדים (כל שורה = כרטיסייה ממוספרת)</label>
+                <textarea id="ed-summary-kids" rows="4" oninput="updateAdminSummaryStatusBadge()"
+                  placeholder="כתוב כאן תקציר פשוט, חביב ומכובד לילדים (שורה לכל כרטיסייה)..."
+                  class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-sky-400 leading-relaxed"></textarea>
               </div>
             </div>
           </details>
@@ -1230,8 +1343,8 @@
         class="btn-option w-full px-3.5 py-3 text-right text-sm font-bold flex items-center gap-3">
         <span data-px="book" data-px-size="20" class="inline-flex items-center"></span>
         <div class="flex flex-col text-right">
-          <span>תקציר פרשת השבוע</span>
-          <span id="drawer-summary-parsha" class="text-[11px] font-normal opacity-75">קריאה מהירה לפני החידון</span>
+          <span id="drawer-summary-title">מבט על הפרשה</span>
+          <span id="drawer-summary-parsha" class="text-[11px] font-normal opacity-75">במבט על ודבר תורה לפרשה</span>
         </div>
       </button>
 
@@ -1457,15 +1570,15 @@
     </div>
   </div>
 
-  <!-- Parsha Weekly Summary Reading Modal -->
+  <!-- Parsha Weekly Overview & Kids Summary Reading Modal -->
   <div id="parsha-summary-modal" class="hidden fixed inset-0 z-[59] bg-slate-950/88 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 flex items-start sm:items-center justify-center" dir="rtl">
-    <div class="glass-card max-w-lg w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
+    <div class="glass-card max-w-xl w-full my-auto p-4 sm:p-5 flex flex-col gap-3 fade-up">
       <div class="flex items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
         <div class="flex items-center gap-2.5">
           <span data-px="book" data-px-size="26" class="inline-flex items-center"></span>
           <div>
-            <h3 id="summary-modal-title" class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">תקציר פרשת השבוע</h3>
-            <p id="summary-modal-meta" class="text-[11px] font-bold text-slate-300 kids-muted-text">סיפור הפרשה בקצרה ובגובה העיניים</p>
+            <h3 id="summary-modal-title" class="text-base sm:text-lg font-extrabold text-amber-300 kids-dark-text leading-tight">מבט על פרשת השבוע</h3>
+            <p id="summary-modal-meta" class="text-[11px] font-bold text-slate-300 kids-muted-text">במבט על ודבר תורה לפרשה</p>
           </div>
         </div>
         <button type="button" onclick="closeParshaSummaryModal()" aria-label="סגור"
@@ -1474,20 +1587,20 @@
         </button>
       </div>
 
-      <!-- Classic vs Kids Summary Switcher -->
+      <!-- Adults Overview vs Kids Summary Switcher -->
       <div class="grid grid-cols-2 gap-1.5 bg-slate-900/80 kids-surface p-1 rounded-xl border border-slate-700/60">
         <button id="summary-tab-adults" type="button" onclick="setParshaSummaryTrack('adults')"
           class="py-1.5 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950 shadow">
-          <span class="inline-flex items-center justify-center gap-1"><span data-px="mountain" data-px-size="14" class="inline-flex items-center"></span><span>תקציר קלאסי</span></span>
+          <span class="inline-flex items-center justify-center gap-1"><span data-px="mountain" data-px-size="14" class="inline-flex items-center"></span><span>מבט על הפרשה</span></span>
         </button>
         <button id="summary-tab-kids" type="button" onclick="setParshaSummaryTrack('kids')"
           class="py-1.5 px-2 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 kids-muted-text">
-          <span class="inline-flex items-center justify-center gap-1"><span data-px="star" data-px-size="14" class="inline-flex items-center"></span><span>גרסה קלילה לילדים</span></span>
+          <span class="inline-flex items-center justify-center gap-1"><span data-px="star" data-px-size="14" class="inline-flex items-center"></span><span>תקציר לילדים</span></span>
         </button>
       </div>
 
-      <!-- Clean Numbered Reading Cards -->
-      <div id="summary-modal-body" class="flex flex-col gap-2.5 max-h-[54vh] overflow-y-auto pr-0.5 text-right">
+      <!-- Reading Body (Elegant Article for Adults / Numbered Cards for Kids) -->
+      <div id="summary-modal-body" class="dvar-article-body flex flex-col gap-3 max-h-[60vh] overflow-y-auto pl-1 pr-0.5 text-right">
       </div>
 
       <!-- Bottom Call to Action -->
@@ -2974,8 +3087,13 @@
       const startBtn = document.getElementById('btn-start-main');
       const sumBtnTxt = document.getElementById('start-summary-btn-text');
 
+      const isKidsMode = playerProfile.mode === 'kids';
       if (titleEl && curParsha) titleEl.textContent = `פרשת ${curParsha.name}`;
-      if (sumBtnTxt && curParsha) sumBtnTxt.textContent = `תקציר פרשת ${curParsha.name}`;
+      if (sumBtnTxt && curParsha) {
+        sumBtnTxt.textContent = isKidsMode
+          ? `תקציר פרשת ${curParsha.name}`
+          : `מבט על פרשת ${curParsha.name}`;
+      }
 
       if (curParsha) {
         const rec = playerProfile.records[`${curParsha.id}_${playerProfile.mode}`];
@@ -3001,6 +3119,7 @@
 
       const dMeta = document.getElementById('drawer-player-meta');
       const dCur = document.getElementById('drawer-current-parsha');
+      const dSumTitle = document.getElementById('drawer-summary-title');
       const dSum = document.getElementById('drawer-summary-parsha');
       const dBadges = document.getElementById('drawer-badges-count');
       if (dMeta) {
@@ -3009,7 +3128,12 @@
           : 'הטיפוס השבועי להר סיני';
       }
       if (dCur && curParsha) dCur.textContent = `פרשת ${curParsha.name}`;
-      if (dSum && curParsha) dSum.textContent = `פרשת ${curParsha.name} • קריאה מהירה`;
+      if (dSumTitle) dSumTitle.textContent = isKidsMode ? 'תקציר הפרשה' : 'מבט על הפרשה';
+      if (dSum && curParsha) {
+        dSum.textContent = isKidsMode
+          ? `פרשת ${curParsha.name} • קריאה מהירה`
+          : `פרשת ${curParsha.name} • במבט על ודבר תורה`;
+      }
       if (dBadges) dBadges.textContent = `${unlockedCount}/${BADGES_DEF.length}`;
     }
 
@@ -3610,7 +3734,7 @@
     }
 
     /* =========================================================================
-       5.8. PARSHA WEEKLY SUMMARY READING MODAL (Adults & Kids Editions)
+       5.8. PARSHA WEEKLY OVERVIEW & KIDS SUMMARY MODAL ("מבט על הפרשה")
        ========================================================================= */
     const summaryModalState = {
       parshaId: null,
@@ -3624,7 +3748,131 @@
       if (typeof raw === 'string') {
         return raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
       }
+      if (raw && typeof raw === 'object') {
+        const parts = [];
+        if (typeof raw.overview === 'string' && raw.overview.trim()) {
+          parts.push(raw.overview.trim());
+        }
+        const bodyList = normalizeSummaryParagraphs(raw.paragraphs || raw.body || raw.text);
+        return parts.concat(bodyList);
+      }
       return [];
+    }
+
+    function formatRichInline(rawText) {
+      const safe = escHtml(rawText || '');
+      return safe.replace(/\*\*([^\n*]+?)\*\*/g, '<strong class="dvar-strong">$1</strong>');
+    }
+
+    function splitVerseAndSource(verseRaw, sourceRaw) {
+      let verse = String(verseRaw || '').trim();
+      let source = String(sourceRaw || '').trim();
+
+      if (verse && !source) {
+        const m = verse.match(/^([\s\S]+?)\s*\(([^()]{2,55})\)\s*$/);
+        if (m) {
+          verse = m[1].trim();
+          source = m[2].trim();
+        }
+      }
+
+      // Normalize outer Hebrew/ASCII quotes so we display clean Hebrew gershayim once
+      verse = verse.replace(/^[״"']+/, '').replace(/[״"']+$/, '').trim();
+      return { verse, source };
+    }
+
+    function parseAdultsOverview(raw) {
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        const overview = String(raw.overview || '').trim();
+        const title = String(raw.title || '').trim();
+        const { verse, source } = splitVerseAndSource(
+          raw.verse || raw.quote || '',
+          raw.source || raw.verseSource || ''
+        );
+        const paragraphs = normalizeSummaryParagraphs(raw.paragraphs || raw.body || raw.text);
+        const hasContent = Boolean(overview || title || verse || paragraphs.length > 0);
+        return { isStructured: true, hasContent, overview, title, verse, source, paragraphs };
+      }
+
+      const paragraphs = normalizeSummaryParagraphs(raw);
+      return {
+        isStructured: false,
+        hasContent: paragraphs.length > 0,
+        overview: '',
+        title: '',
+        verse: '',
+        source: '',
+        paragraphs
+      };
+    }
+
+    function renderAdultsOverviewHTML(data, parshaName, usedFallback = false) {
+      const blocks = [];
+
+      if (usedFallback) {
+        blocks.push('<div class="text-[11px] font-bold text-amber-300/90 kids-muted-text px-1">מוצג התקציר הזמין לפרשה זו:</div>');
+      }
+
+      if (data.isStructured) {
+        if (data.overview) {
+          blocks.push(`
+            <div class="parsha-overview-box p-3.5 sm:p-4 flex flex-col gap-1.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-amber-300 kids-dark-text">
+                ${pxIcon('scroll', 14)}
+                <span>במבט על</span>
+              </div>
+              <p class="text-[13.5px] sm:text-sm text-amber-50/95 kids-dark-text leading-relaxed font-medium">${formatRichInline(data.overview)}</p>
+            </div>
+          `);
+        }
+
+        const hasArticle = Boolean(data.title || data.verse || data.paragraphs.length > 0);
+        if (hasArticle) {
+          const titleHtml = data.title
+            ? `<h4 class="text-base sm:text-[18px] font-extrabold text-amber-300 kids-dark-text leading-snug">${escHtml(data.title)}</h4>`
+            : '';
+
+          const verseHtml = data.verse
+            ? `
+              <div class="dvar-torah-verse px-3.5 py-2.5 flex flex-col gap-1">
+                <blockquote class="font-verse text-lg sm:text-xl font-bold leading-relaxed text-amber-50 kids-dark-text">״${escHtml(data.verse)}״</blockquote>
+                ${data.source ? `<div class="text-[11px] font-bold text-amber-300/90 kids-muted-text text-left">${escHtml(data.source)}</div>` : ''}
+              </div>
+            `
+            : '';
+
+          const paragraphsHtml = data.paragraphs.length > 0
+            ? `<div class="flex flex-col gap-3.5 pt-0.5">${data.paragraphs.map(p =>
+                `<p class="text-[14px] sm:text-[15px] text-slate-100/95 kids-dark-text leading-[1.82] font-normal">${formatRichInline(p)}</p>`
+              ).join('')}</div>`
+            : '';
+
+          blocks.push(`
+            <article class="dvar-torah-article p-4 sm:p-5 flex flex-col gap-3">
+              ${titleHtml}
+              ${verseHtml}
+              ${paragraphsHtml}
+            </article>
+          `);
+        }
+        return blocks.join('');
+      }
+
+      // Backwards-compatible elegant article rendering for legacy array/string summaries (no numbered circles)
+      blocks.push(`
+        <article class="dvar-torah-article p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-amber-300 kids-dark-text border-b border-amber-400/20 pb-2">
+            ${pxIcon('scroll', 14)}
+            <span>במבט על פרשת ${escHtml(parshaName)}</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            ${data.paragraphs.map(p =>
+              `<p class="text-[14px] sm:text-[15px] text-slate-100/95 kids-dark-text leading-[1.8] font-normal">${formatRichInline(p)}</p>`
+            ).join('')}
+          </div>
+        </article>
+      `);
+      return blocks.join('');
     }
 
     function openParshaSummary(parshaId = CURRENT_PARSHA_ID) {
@@ -3662,8 +3910,14 @@
       const btnK = document.getElementById('summary-tab-kids');
       const bodyEl = document.getElementById('summary-modal-body');
 
-      if (titleEl) titleEl.textContent = `תקציר פרשת ${parsha.name}`;
-      if (metaEl) metaEl.textContent = parsha.hebrewDate || 'סיפור הפרשה בקצרה ובגובה העיניים';
+      if (titleEl) {
+        titleEl.textContent = isKidsTab
+          ? `תקציר פרשת ${parsha.name}`
+          : `מבט על פרשת ${parsha.name}`;
+      }
+      if (metaEl) {
+        metaEl.textContent = parsha.hebrewDate || (isKidsTab ? 'סיפור הפרשה בקצרה ובגובה העיניים' : 'במבט על ודבר תורה לפרשה');
+      }
 
       if (btnA) {
         btnA.className = !isKidsTab
@@ -3677,12 +3931,42 @@
       }
 
       if (!bodyEl) return;
+      bodyEl.scrollTop = 0;
 
       const sumObj = parsha.summary || {};
-      let paragraphs = normalizeSummaryParagraphs(isKidsTab ? sumObj.kids : sumObj.adults);
+
+      // Adults Tab: "מבט על הפרשה" — Elegant Article Layout (Structured or Legacy Array)
+      if (!isKidsTab) {
+        let adultsData = parseAdultsOverview(sumObj.adults);
+        let usedFallbackTrack = false;
+        if (!adultsData.hasContent) {
+          const kidsFallback = normalizeSummaryParagraphs(sumObj.kids);
+          if (kidsFallback.length > 0) {
+            adultsData = parseAdultsOverview(kidsFallback);
+            usedFallbackTrack = true;
+          }
+        }
+
+        if (!adultsData.hasContent) {
+          bodyEl.innerHTML = `
+            <div class="bg-slate-900/70 kids-surface border border-slate-700/60 rounded-xl p-4 text-center flex flex-col gap-1.5">
+              <div class="flex justify-center">${pxIcon('scroll', 28)}</div>
+              <div class="text-sm font-extrabold text-amber-300 kids-dark-text">מבט על פרשת ${escHtml(parsha.name)} יתווסף בקרוב</div>
+              <p class="text-xs text-slate-300 kids-muted-text leading-relaxed">בינתיים אפשר לצאת לטיפוס וללמוד את סיפור הפרשה מתוך הפסוקים וההסברים שאחרי כל שאלה!</p>
+            </div>
+          `;
+          return;
+        }
+
+        bodyEl.innerHTML = renderAdultsOverviewHTML(adultsData, parsha.name, usedFallbackTrack);
+        return;
+      }
+
+      // Kids Tab: "תקציר לילדים" — Crisp Numbered Friendly Cards
+      let paragraphs = normalizeSummaryParagraphs(sumObj.kids);
       let usedFallbackTrack = false;
       if (paragraphs.length === 0) {
-        paragraphs = normalizeSummaryParagraphs(isKidsTab ? sumObj.adults : sumObj.kids);
+        paragraphs = normalizeSummaryParagraphs(sumObj.adults);
         usedFallbackTrack = paragraphs.length > 0;
       }
 
@@ -3703,10 +3987,8 @@
 
       bodyEl.innerHTML = fallbackNote + paragraphs.map((para, idx) => `
         <div class="bg-slate-900/75 kids-surface border border-slate-700/60 rounded-xl p-3 flex items-start gap-2.5">
-          <span class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold mt-0.5 ${
-            isKidsTab ? 'bg-sky-500 text-white' : 'bg-amber-400 text-slate-950'
-          }">${idx + 1}</span>
-          <p class="text-sm text-slate-100 kids-dark-text leading-relaxed font-medium">${escHtml(para)}</p>
+          <span class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold mt-0.5 bg-sky-500 text-white">${idx + 1}</span>
+          <p class="text-sm text-slate-100 kids-dark-text leading-relaxed font-medium">${formatRichInline(para)}</p>
         </div>
       `).join('');
     }
@@ -5363,7 +5645,7 @@
             </button>
             <button type="button" onclick="openParshaSummary('${escHtml(p.id)}')"
               class="w-full py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition bg-amber-950/10 hover:bg-amber-950/20 text-amber-950 border border-amber-900/25 inline-flex items-center justify-center gap-1.5">
-              ${pxIcon('book', 14)}<span>תקציר הפרשה</span>
+              ${pxIcon('book', 14)}<span>${playerProfile.mode === 'kids' ? 'תקציר הפרשה' : 'מבט על הפרשה'}</span>
             </button>
           </div>
         `;
@@ -7161,6 +7443,7 @@
       activeTab: 'stats',
       editorTrack: 'adults',
       jsonTarget: 'full',
+      editingExistingId: null,
       draftParsha: null,
       confirmDeleteScoreId: null,
       confirmDeleteParshaId: null,
@@ -7211,7 +7494,10 @@
         name: '',
         hebrewDate: 'פרשת השבוע • ',
         isCurrent: false,
-        summary: { adults: [], kids: [] },
+        summary: {
+          adults: { overview: '', title: '', verse: '', source: '', paragraphs: [] },
+          kids: []
+        },
         tracks: {
           adults: [
             createBlankQuestion('mcq'),
@@ -7388,6 +7674,8 @@
         adminState.scores = await window.vayomerCloud.fetchAllScores();
         renderAdminStats();
         renderAdminParshiotList();
+        populateAdminParshaPicker();
+        updateAdminEditorLockUI();
       } catch (e) {
         console.warn('Admin refresh error:', e);
         showToast('שגיאה בטעינת נתוני המנהל');
@@ -7698,7 +7986,127 @@
       }
     }
 
+    function normalizeAdultsSummaryData(raw) {
+      const parsed = parseAdultsOverview(raw);
+      if (parsed.isStructured) {
+        if (parsed.overview || parsed.title || parsed.verse || parsed.source) {
+          return {
+            overview: parsed.overview,
+            title: parsed.title,
+            verse: parsed.verse,
+            source: parsed.source,
+            paragraphs: parsed.paragraphs
+          };
+        }
+        return parsed.paragraphs;
+      }
+      return parsed.paragraphs;
+    }
+
+    function formatVerseForEditorInput(verse, source) {
+      const v = String(verse || '').trim();
+      const s = String(source || '').trim();
+      if (v && s) return `״${v}״ (${s})`;
+      if (v) return `״${v}״`;
+      if (s) return `(${s})`;
+      return '';
+    }
+
+    function populateAdminParshaPicker() {
+      const picker = document.getElementById('ed-parsha-picker');
+      if (!picker) return;
+
+      const optionsHtml = ['<option value="__new__">➕ פרשה חדשה (טיוטה ריקה)</option>'];
+      PARSHIOT_DB.forEach(p => {
+        const flags = [];
+        if (p.isCurrent) flags.push('⭐ פרשת השבוע');
+        flags.push(p.fromCloud ? '☁️ בענן' : 'מובנה');
+        optionsHtml.push(
+          `<option value="${escHtml(p.id)}">פרשת ${escHtml(p.name)} (${escHtml(p.id)}) • ${flags.join(' • ')}</option>`
+        );
+      });
+      picker.innerHTML = optionsHtml.join('');
+
+      if (adminState.editingExistingId && PARSHIOT_DB.some(p => p.id === adminState.editingExistingId)) {
+        picker.value = adminState.editingExistingId;
+      } else {
+        picker.value = '__new__';
+      }
+    }
+
+    function updateAdminEditorLockUI() {
+      const idInp = document.getElementById('ed-parsha-id');
+      const lockBadge = document.getElementById('ed-parsha-id-lock');
+      const banner = document.getElementById('ed-existing-banner');
+      const bannerTitle = document.getElementById('ed-existing-banner-title');
+      const bannerSub = document.getElementById('ed-existing-banner-sub');
+
+      const existingId = adminState.editingExistingId;
+      const isEditingExisting = Boolean(existingId);
+
+      if (idInp) {
+        idInp.readOnly = isEditingExisting;
+        idInp.className = isEditingExisting
+          ? 'w-full bg-slate-900/50 border border-emerald-500/45 rounded-lg px-2.5 py-2 text-xs text-emerald-200/90 outline-none cursor-not-allowed select-all'
+          : 'w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-amber-400';
+      }
+      if (lockBadge) lockBadge.classList.toggle('hidden', !isEditingExisting);
+
+      if (banner) {
+        if (isEditingExisting) {
+          const pName = (adminState.draftParsha && adminState.draftParsha.name) || existingId;
+          const scoreCount = (adminState.scores || []).filter(s => s.parshaId === existingId).length;
+          const scoreNote = scoreCount > 0 ? ` (${scoreCount} תוצאות שמורות)` : '';
+          if (bannerTitle) {
+            bannerTitle.textContent = `עורכים פרשה קיימת (פרשת ${pName}) — התוצאות והסטטיסטיקות ב-Firebase נשמרות במלואן${scoreNote}`;
+          }
+          if (bannerSub) {
+            bannerSub.textContent = `מזהה הפרשה (${existingId}) נעול אוטומטית כדי לשמור על הקישור לאוסף scores. כל שינוי מעדכן רק את תוכן הפרשה.`;
+          }
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+    }
+
+    function updateAdminSummaryStatusBadge() {
+      const badge = document.getElementById('ed-summary-status');
+      if (!badge) return;
+      const ov = (document.getElementById('ed-summary-overview')?.value || '').trim();
+      const ti = (document.getElementById('ed-summary-title')?.value || '').trim();
+      const ve = (document.getElementById('ed-summary-verse')?.value || '').trim();
+      const bo = normalizeSummaryParagraphs(document.getElementById('ed-summary-body')?.value || '');
+      const ki = normalizeSummaryParagraphs(document.getElementById('ed-summary-kids')?.value || '');
+
+      const hasDvar = Boolean(ov || ti || ve);
+      if (hasDvar && bo.length > 0) {
+        badge.textContent = `✓ מבט על + ${bo.length} פסקאות${ki.length ? ` • ילדים: ${ki.length}` : ''}`;
+        badge.className = 'text-[11px] text-emerald-300 font-bold';
+      } else if (bo.length > 0 || hasDvar) {
+        badge.textContent = `חלקי (${bo.length} פסקאות${ki.length ? ` • ילדים: ${ki.length}` : ''})`;
+        badge.className = 'text-[11px] text-amber-300 font-bold';
+      } else if (ki.length > 0) {
+        badge.textContent = `תקציר ילדים בלבד (${ki.length})`;
+        badge.className = 'text-[11px] text-sky-300 font-bold';
+      } else {
+        badge.textContent = 'לחץ לעריכה';
+        badge.className = 'text-[11px] text-slate-400 font-bold';
+      }
+    }
+
+    function adminSelectParshaInEditor(val) {
+      if (!val || val === '__new__') {
+        adminStartNewParsha();
+        return;
+      }
+      adminEditParsha(val);
+      const found = getParshaById(val);
+      if (found) showToast(`נטענה פרשת ${found.name} לעריכה בטוחה`);
+    }
+
     function adminStartNewParsha() {
+      adminState.editingExistingId = null;
       adminState.draftParsha = createBlankParsha();
       adminState.editorTrack = 'adults';
       switchAdminTab('editor');
@@ -7706,7 +8114,8 @@
     }
 
     function adminEditParsha(parshaId) {
-      const found = getParshaById(parshaId);
+      const found = PARSHIOT_DB.find(p => p.id === parshaId) || getParshaById(parshaId);
+      adminState.editingExistingId = found ? found.id : null;
       adminState.draftParsha = JSON.parse(JSON.stringify(found));
       if (!adminState.draftParsha.summary || typeof adminState.draftParsha.summary !== 'object') {
         adminState.draftParsha.summary = { adults: [], kids: [] };
@@ -7814,9 +8223,9 @@
         if (ta) ta.placeholder = '[{"type":"mcq","question":"...","options":["א","ב","ג","ד"],"correctIndex":0,"verse":"...","source":"...","explanation":"..."}, ...]';
         if (importBtn) importBtn.textContent = '📥 טען למסלול ילדים בלבד';
       } else {
-        if (helpEl) helpEl.textContent = 'הדבק JSON מלא של הפרשה (שם הפרשה + שני החידונים יחד: מבוגרים וילדים), או בחר למעלה טעינה למסלול אחד בלבד.';
-        if (ta) ta.placeholder = '{"id":"vayechi","name":"ויחי","hebrewDate":"פרשת השבוע • בראשית מ״ז–נ׳","tracks":{"adults":[...],"kids":[...]}}';
-        if (importBtn) importBtn.textContent = '📥 טען פרשה מלאה לעורך';
+        if (helpEl) helpEl.textContent = 'הדבק JSON מלא של הפרשה (כולל מבט על הפרשה + שני החידונים), או הדבק JSON של מבט על הפרשה בלבד כדי לעדכן את דבר התורה בלי לגעת בשאלות.';
+        if (ta) ta.placeholder = '{"id":"vayechi","name":"ויחי","hebrewDate":"פרשת השבוע • בראשית מ״ז–נ׳","summary":{"adults":{"overview":"...","title":"...","verse":"...","source":"...","paragraphs":[...]},"kids":[...]},"tracks":{"adults":[...],"kids":[...]}}';
+        if (importBtn) importBtn.textContent = '📥 טען JSON לעורך';
       }
     }
 
@@ -7828,33 +8237,62 @@
       if (ta) ta.focus();
     }
 
-    function syncEditorMetadataToInputs() {
+    function syncEditorMetadataToInputs(keepMsg = false) {
       const d = adminState.draftParsha;
       if (!d) return;
       document.getElementById('ed-parsha-id').value = d.id || '';
       document.getElementById('ed-parsha-name').value = d.name || '';
       document.getElementById('ed-parsha-date').value = d.hebrewDate || '';
       document.getElementById('ed-set-active').checked = Boolean(d.isCurrent);
-      const sumA = document.getElementById('ed-summary-adults');
-      const sumK = document.getElementById('ed-summary-kids');
-      if (sumA) sumA.value = normalizeSummaryParagraphs(d.summary && d.summary.adults).join('\n');
-      if (sumK) sumK.value = normalizeSummaryParagraphs(d.summary && d.summary.kids).join('\n');
-      const msgEl = document.getElementById('admin-editor-msg');
-      if (msgEl) msgEl.classList.add('hidden');
+
+      const adultsOverview = parseAdultsOverview(d.summary && d.summary.adults);
+      const ovEl = document.getElementById('ed-summary-overview');
+      const tiEl = document.getElementById('ed-summary-title');
+      const veEl = document.getElementById('ed-summary-verse');
+      const boEl = document.getElementById('ed-summary-body');
+      const kiEl = document.getElementById('ed-summary-kids');
+
+      if (ovEl) ovEl.value = adultsOverview.overview || '';
+      if (tiEl) tiEl.value = adultsOverview.title || '';
+      if (veEl) veEl.value = formatVerseForEditorInput(adultsOverview.verse, adultsOverview.source);
+      if (boEl) boEl.value = (adultsOverview.paragraphs || []).join('\n\n');
+      if (kiEl) kiEl.value = normalizeSummaryParagraphs(d.summary && d.summary.kids).join('\n');
+
+      if (!keepMsg) {
+        const msgEl = document.getElementById('admin-editor-msg');
+        if (msgEl) msgEl.classList.add('hidden');
+      }
+
+      populateAdminParshaPicker();
+      updateAdminEditorLockUI();
+      updateAdminSummaryStatusBadge();
       updateAdminTrackBadges();
       setAdminJsonTarget(adminState.jsonTarget || 'full');
     }
 
     function captureEditorMetadataFromInputs() {
       if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
-      adminState.draftParsha.id = (document.getElementById('ed-parsha-id').value || '').trim().toLowerCase();
+      adminState.draftParsha.id = adminState.editingExistingId
+        ? adminState.editingExistingId
+        : (document.getElementById('ed-parsha-id').value || '').trim().toLowerCase();
       adminState.draftParsha.name = (document.getElementById('ed-parsha-name').value || '').trim();
       adminState.draftParsha.hebrewDate = (document.getElementById('ed-parsha-date').value || '').trim();
-      const sumA = document.getElementById('ed-summary-adults');
-      const sumK = document.getElementById('ed-summary-kids');
+
+      const overview = (document.getElementById('ed-summary-overview')?.value || '').trim();
+      const title = (document.getElementById('ed-summary-title')?.value || '').trim();
+      const verseRaw = (document.getElementById('ed-summary-verse')?.value || '').trim();
+      const bodyRaw = document.getElementById('ed-summary-body')?.value || '';
+      const kidsRaw = document.getElementById('ed-summary-kids')?.value || '';
+
+      const { verse, source } = splitVerseAndSource(verseRaw, '');
+      const paragraphs = normalizeSummaryParagraphs(bodyRaw);
+      const hasStructuredFields = Boolean(overview || title || verse || source);
+
       adminState.draftParsha.summary = {
-        adults: normalizeSummaryParagraphs(sumA ? sumA.value : ''),
-        kids: normalizeSummaryParagraphs(sumK ? sumK.value : '')
+        adults: hasStructuredFields
+          ? { overview, title, verse, source, paragraphs }
+          : paragraphs,
+        kids: normalizeSummaryParagraphs(kidsRaw)
       };
     }
 
@@ -8086,8 +8524,37 @@
         captureEditorMetadataFromInputs();
         if (!adminState.draftParsha) adminState.draftParsha = createBlankParsha();
         if (!adminState.draftParsha.tracks) adminState.draftParsha.tracks = createBlankParsha().tracks;
+        if (!adminState.draftParsha.summary || typeof adminState.draftParsha.summary !== 'object') {
+          adminState.draftParsha.summary = { adults: [], kids: [] };
+        }
 
         const target = adminState.jsonTarget || 'full';
+
+        // Convenience: Standalone "מבט על הפרשה" / summary-only JSON import (leaves existing 7 questions intact)
+        const isStandaloneOverviewObj = Boolean(
+          parsed && typeof parsed === 'object' && !Array.isArray(parsed) && !parsed.tracks &&
+          !Array.isArray(parsed.questions) && !Array.isArray(parsed.adults) && !Array.isArray(parsed.kids) &&
+          (parsed.overview || parsed.title || parsed.paragraphs || (parsed.summary && typeof parsed.summary === 'object'))
+        );
+
+        if (isStandaloneOverviewObj) {
+          if (parsed.summary && typeof parsed.summary === 'object') {
+            if (parsed.summary.adults !== undefined) {
+              adminState.draftParsha.summary.adults = normalizeAdultsSummaryData(parsed.summary.adults);
+            }
+            if (parsed.summary.kids !== undefined) {
+              adminState.draftParsha.summary.kids = normalizeSummaryParagraphs(parsed.summary.kids);
+            }
+          } else {
+            adminState.draftParsha.summary.adults = normalizeAdultsSummaryData(parsed);
+          }
+          const sumDetails = document.getElementById('ed-summary-details');
+          if (sumDetails) sumDetails.open = true;
+          syncEditorMetadataToInputs();
+          if (ta) ta.value = '';
+          showToast('מבט על הפרשה נטען בהצלחה! השאלות הקיימות נשמרו ללא שינוי');
+          return;
+        }
 
         // Single-track import (Adults only OR Kids only) without overwriting the other track
         if (target === 'adults' || target === 'kids') {
@@ -8102,14 +8569,22 @@
             } else if (Array.isArray(parsed.questions)) {
               qArr = parsed.questions;
             }
-            // Gently fill empty parsha metadata if included in the pasted JSON
-            if (!adminState.draftParsha.id && parsed.id) adminState.draftParsha.id = String(parsed.id).trim().toLowerCase();
+            // Gently fill empty parsha metadata if included in the pasted JSON (never alter locked existing ID)
+            if (!adminState.editingExistingId && !adminState.draftParsha.id && parsed.id) {
+              adminState.draftParsha.id = String(parsed.id).trim().toLowerCase();
+            }
             if (!adminState.draftParsha.name && parsed.name) adminState.draftParsha.name = String(parsed.name).trim();
             if ((!adminState.draftParsha.hebrewDate || adminState.draftParsha.hebrewDate === 'פרשת השבוע • ') && parsed.hebrewDate) {
               adminState.draftParsha.hebrewDate = String(parsed.hebrewDate).trim();
             }
-            if (!adminState.draftParsha.summary && typeof parsed.summary === 'string') adminState.draftParsha.summary = parsed.summary.trim();
-            if (!adminState.draftParsha.kidsSummary && typeof parsed.kidsSummary === 'string') adminState.draftParsha.kidsSummary = parsed.kidsSummary.trim();
+            if (parsed.summary && typeof parsed.summary === 'object') {
+              if (target === 'adults' && parsed.summary.adults !== undefined) {
+                adminState.draftParsha.summary.adults = normalizeAdultsSummaryData(parsed.summary.adults);
+              }
+              if (target === 'kids' && parsed.summary.kids !== undefined) {
+                adminState.draftParsha.summary.kids = normalizeSummaryParagraphs(parsed.summary.kids);
+              }
+            }
           }
 
           if (!qArr || qArr.length === 0) {
@@ -8127,17 +8602,28 @@
           return;
         }
 
-        // Full parsha import (both tracks together)
+        // Full parsha import (both tracks together + structured summary)
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !parsed.tracks) {
           throw new Error('לטעינת פרשה מלאה נדרש אובייקט עם שדה tracks (או בחר למעלה מבוגרים/ילדים בלבד)');
         }
 
+        const lockedId = adminState.editingExistingId;
+        const incomingId = parsed.id ? String(parsed.id).trim().toLowerCase() : '';
+        const idKeptLocked = Boolean(lockedId && incomingId && incomingId !== lockedId);
+
+        const nextSummary = {
+          adults: (parsed.summary && parsed.summary.adults !== undefined)
+            ? normalizeAdultsSummaryData(parsed.summary.adults)
+            : adminState.draftParsha.summary.adults,
+          kids: (parsed.summary && parsed.summary.kids !== undefined)
+            ? normalizeSummaryParagraphs(parsed.summary.kids)
+            : adminState.draftParsha.summary.kids
+        };
+
         adminState.draftParsha = {
           ...parsed,
-          summary: {
-            adults: normalizeSummaryParagraphs(parsed.summary && parsed.summary.adults),
-            kids: normalizeSummaryParagraphs(parsed.summary && parsed.summary.kids)
-          },
+          id: lockedId || incomingId,
+          summary: nextSummary,
           tracks: {
             adults: normalizeTrackQuestions(parsed.tracks.adults),
             kids: normalizeTrackQuestions(parsed.tracks.kids)
@@ -8146,7 +8632,9 @@
         syncEditorMetadataToInputs();
         renderAdminQuestionsEditor();
         if (ta) ta.value = '';
-        showToast('הפרשה המלאה (מבוגרים + ילדים) נטענה לעורך החזותי!');
+        showToast(idKeptLocked
+          ? `התוכן נטען! מזהה הפרשה נשאר נעול על ${lockedId} לשמירת הסטטיסטיקות`
+          : 'הפרשה המלאה (מבט על + מבוגרים + ילדים) נטענה לעורך!');
       } catch (e) {
         showToast(`שגיאה בקריאת JSON: ${e.message}`);
       }
@@ -8156,6 +8644,20 @@
       captureEditorMetadataFromInputs();
       const clean = JSON.parse(JSON.stringify(adminState.draftParsha || createBlankParsha()));
       delete clean.fromCloud;
+
+      if (scope === 'full') {
+        const parsedAdults = parseAdultsOverview(clean.summary && clean.summary.adults);
+        clean.summary = {
+          adults: {
+            overview: parsedAdults.overview || '',
+            title: parsedAdults.title || '',
+            verse: parsedAdults.verse || '',
+            source: parsedAdults.source || '',
+            paragraphs: parsedAdults.paragraphs || []
+          },
+          kids: normalizeSummaryParagraphs(clean.summary && clean.summary.kids)
+        };
+      }
 
       const payload = scope === 'track'
         ? (clean.tracks && clean.tracks[adminState.editorTrack] ? clean.tracks[adminState.editorTrack] : [])
@@ -8171,7 +8673,7 @@
         document.execCommand('copy');
         showToast(scope === 'track'
           ? `תבנית JSON של מסלול ${adminState.editorTrack === 'kids' ? 'ילדים' : 'מבוגרים'} הועתקה!`
-          : 'תבנית ה-JSON המלאה של הפרשה הועתקה!');
+          : 'תבנית ה-JSON המלאה (כולל מבט על הפרשה) הועתקה!');
       } catch (e) {
         showToast('לא ניתן להעתיק אוטומטית');
       }
@@ -8219,10 +8721,12 @@
         if (setActive) {
           await window.vayomerCloud.setCurrentParsha(d.id);
         }
+        adminState.editingExistingId = d.id;
         await syncCloudParshiot();
         renderAdminParshiotList();
-        showEditorMsg(`פרשת ${d.name} נשמרה ופורסמה בהצלחה לאתר!`, false);
-        showToast(`פרשת ${d.name} באוויר!`);
+        syncEditorMetadataToInputs(true);
+        showEditorMsg(`פרשת ${d.name} נשמרה ופורסמה בהצלחה לאתר! (כל התוצאות והסטטיסטיקות נשמרו)`, false);
+        showToast(`פרשת ${d.name} עודכנה בענן!`);
       } catch (e) {
         console.warn('Save parsha failed:', e);
         showEditorMsg(`שגיאה בשמירה: ${e && e.message ? e.message : 'בדוק הרשאות ב-Firebase'}`, true);
